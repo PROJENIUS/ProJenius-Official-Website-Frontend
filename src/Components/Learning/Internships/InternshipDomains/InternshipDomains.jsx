@@ -5,17 +5,17 @@ import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
 import { whatsappHref } from "../../../../utils/whatsapp.js";
 import "./InternshipDomains.css";
 
-import reactLogo from "../../../../assets/Internship/TechLogos/react.svg";
-import nodeLogo from "../../../../assets/Internship/TechLogos/nodejs.svg";
-import htmlLogo from "../../../../assets/Internship/TechLogos/html5.svg";
-import pythonLogo from "../../../../assets/Internship/TechLogos/python.svg";
-import javaLogo from "../../../../assets/Internship/TechLogos/java.svg";
-import tensorflowLogo from "../../../../assets/Internship/TechLogos/tensorflow.svg";
-import pandasLogo from "../../../../assets/Internship/TechLogos/pandas.svg";
-import arduinoLogo from "../../../../assets/Internship/TechLogos/arduino.svg";
-import solidityLogo from "../../../../assets/Internship/TechLogos/solidity.svg";
-import figmaLogo from "../../../../assets/Internship/TechLogos/figma.svg";
-import flutterLogo from "../../../../assets/Internship/TechLogos/flutter.svg";
+import reactLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_1.svg";
+import nodeLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_2.svg";
+import htmlLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_3.svg";
+import pythonLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_4.svg";
+import javaLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_5.svg";
+import tensorflowLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_6.svg";
+import pandasLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_7.svg";
+import arduinoLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_8.svg";
+import solidityLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_9.svg";
+import figmaLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_10.svg";
+import flutterLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_11.svg";
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
 
 /* =========================================================

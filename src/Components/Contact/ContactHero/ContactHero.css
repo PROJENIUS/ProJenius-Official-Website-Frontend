@@ -1,4 +1,4 @@
-/* CONTACT HERO — navy, no grid lines: breadcrumb, centred heading, four channel cards */
+/* CONTACT HERO — navy, no grid lines: centred heading and four channel cards */
 
 .pj-contact-hero {
   position: relative;
@@ -16,19 +16,6 @@
 }
 .pj-contact-hero *, .pj-contact-hero *::before, .pj-contact-hero *::after { box-sizing: border-box; }
 .pj-contact-hero > .pjds-container { width: 100%; }
-
-/* Breadcrumb line */
-.pj-contact-hero__crumbs {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  font: 700 0.78rem/1 var(--pjds-font-body); letter-spacing: 0.14em; text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
-}
-.pj-contact-hero__crumbs nav { display: flex; align-items: center; gap: 10px; }
-.pj-contact-hero__crumbs a { color: rgba(255, 255, 255, 0.55); text-decoration: none; }
-.pj-contact-hero__crumbs a:hover { color: #20c8f5; }
-.pj-contact-hero__crumbs [aria-current] { color: #fff; }
-.pj-contact-hero__crumbs-note { color: #20c8f5; }
 
 /* Centred heading */
 .pj-contact-hero__head { display: flex; flex-direction: column; align-items: center; max-width: 820px; margin: clamp(28px, 5vh, 48px) auto 0; text-align: center; }
@@ -93,7 +80,6 @@ main.pjl-page .pj-contact-hero__channel-title { margin: 34px 0 6px; font-size: 1
   .pj-contact-hero__channels { grid-template-columns: minmax(0, 1fr); }
   main.pjl-page .pj-contact-hero__channel-title { margin-top: 18px; }
   .pj-contact-hero__cta { width: 100%; justify-content: center; }
-  .pj-contact-hero__crumbs-note { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pj-contact-hero__channel, .pj-contact-hero__cta, .pj-contact-hero__channel-icon, .pj-contact-hero__channel-link svg { transition: none; }

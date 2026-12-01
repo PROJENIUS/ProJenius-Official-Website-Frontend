@@ -80,11 +80,10 @@ function HeroTypedHighlight({ text, active, reduceMotion }) {
   const shown = animate ? text.slice(0, length) : text;
   return (
     <span className="pjh-hero__title-highlight">
-      <span className="pjds-sr-only">{text}</span>
-      <span className="pjh-hero__title-ghost" aria-hidden="true">{text}</span>
-      <span className="pjh-hero__title-typed" aria-hidden="true">
-        {shown}
-        {animate && <span className="pjh-hero__title-cursor">|</span>}
+      <span className="pjds-sr-only">{" "}{text}</span>
+      <span className="pjh-hero__title-ghost" aria-hidden="true" data-ctext={text} />
+      <span className="pjh-hero__title-typed" aria-hidden="true" data-ctext={shown}>
+        {animate && <span className="pjh-hero__title-cursor" data-ctext="|" />}
       </span>
     </span>
   );

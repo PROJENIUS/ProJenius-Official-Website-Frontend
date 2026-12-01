@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import "./AfterYouWrite.css";
 
 import TypedPhrase from "../../Common/TypedPhrase/TypedPhrase.jsx";
 

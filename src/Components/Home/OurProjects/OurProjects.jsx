@@ -54,11 +54,10 @@ function ProjectsTypingLine({ active }) {
   const shown = reduceMotion ? TITLE_PHRASES[0] : phrase.slice(0, length);
   return (
     <span className="pjh-proj3d__title-cyan">
-      <span className="pjds-sr-only">{TITLE_PHRASES.join(", ")}</span>
-      <span className="pjh-proj3d__title-ghost" aria-hidden="true">{LONGEST_PHRASE}</span>
-      <span className="pjh-proj3d__title-typed" aria-hidden="true">
-        {shown}
-        {!reduceMotion && <span className="pjh-proj3d__cursor">|</span>}
+      <span className="pjds-sr-only">{" "}{TITLE_PHRASES[0]}</span>
+      <span className="pjh-proj3d__title-ghost" aria-hidden="true" data-ctext={LONGEST_PHRASE} />
+      <span className="pjh-proj3d__title-typed" aria-hidden="true" data-ctext={shown}>
+        {!reduceMotion && <span className="pjh-proj3d__cursor" data-ctext="|" />}
       </span>
     </span>
   );
@@ -84,11 +83,12 @@ export default function OurProjects() {
     return () => observer.disconnect();
   }, []);
 
-  /* Autoplay: next project every 3 seconds, looping. The timer restarts
-     whenever the project changes (arrows, dots, swipe or click too), and
-     waits while the mouse is on the carousel or it has keyboard focus. */
+  /* Autoplay: next project every 3 seconds, looping, also while the mouse
+     is on it. The timer restarts whenever the project changes (arrows,
+     dots, swipe or click too). It waits only while a keyboard user is on
+     the carousel; with "reduce motion" the cards switch without sliding. */
   useEffect(() => {
-    if (!isOnScreen || isPaused || TOTAL < 2 || prefersReducedMotion()) return undefined;
+    if (!isOnScreen || isPaused || TOTAL < 2) return undefined;
     const timer = window.setTimeout(() => setActiveIndex((prev) => (prev + 1) % TOTAL), SLIDE_INTERVAL);
     return () => window.clearTimeout(timer);
   }, [activeIndex, isOnScreen, isPaused]);
@@ -170,8 +170,6 @@ export default function OurProjects() {
         {/* Wide 3D Panoramic Curved Carousel Stage (Image 3 Reference) */}
         <div
           className="pjh-proj3d__carousel-wrap"
-          onPointerEnter={(event) => { if (event.pointerType === "mouse") setIsPaused(true); }}
-          onPointerLeave={() => setIsPaused(false)}
           onFocus={(event) => { if (event.target.matches?.(":focus-visible")) setIsPaused(true); }}
           onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setIsPaused(false); }}
           onTouchStart={handleTouchStart}

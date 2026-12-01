@@ -14,7 +14,10 @@ import "./TypedPhrase.css";
      when the longest phrase wraps on phones).
    - Timers run only while the line is on screen.
    - prefers-reduced-motion: the first phrase is shown, nothing animates.
-   - Screen readers get the full list once; the typing itself is aria-hidden.
+   - SEO / screen readers: the heading's real text is the FIRST phrase only
+     (one clean heading for Google and AI answers). The sizer and the typed
+     letters are drawn by CSS (content: attr(data-text)), so they are not
+     part of the page text and never repeat inside the heading.
 
    tone="dark" uses the cyan for dark (navy) backgrounds.
    ============================================================================= */
@@ -69,11 +72,10 @@ export default function TypedPhrase({ phrases, tone = "light", className = "" })
 
   return (
     <span ref={ref} className={`pjtp${tone === "dark" ? " pjtp--dark" : ""}${className ? ` ${className}` : ""}`}>
-      <span className="pjds-sr-only">{phrases.join(", ")}</span>
-      <span className="pjtp__sizer" aria-hidden="true">{longest}|</span>
-      <span className="pjtp__live" aria-hidden="true">
-        {shown}
-        {!reduce && <span className="pjtp__cursor">|</span>}
+      <span className="pjds-sr-only">{" "}{phrases[0]}</span>
+      <span className="pjtp__sizer" aria-hidden="true" data-text={`${longest}|`} />
+      <span className="pjtp__live" aria-hidden="true" data-text={shown}>
+        {!reduce && <span className="pjtp__cursor" data-text="|" />}
       </span>
     </span>
   );

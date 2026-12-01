@@ -4,7 +4,7 @@
  * No inline styles, no CSS modules, no CSS imports in this file.
  */
 import { memo, useCallback, useEffect, useId, useRef, useState } from "react";
-import "./Whowesupport.css";
+import "./WhoWeSupport.css";
 import TypedPhrase from "../../Common/TypedPhrase/TypedPhrase.jsx";
 import SectionTitleLine from "../../Common/SectionTitleLine/SectionTitleLine.jsx";
 
@@ -133,7 +133,7 @@ const StagePanel = memo(function StagePanel({ stage, activeIndex, baseId, ctaHre
 });
 
 /* ============ 6. MAIN SECTION ============ */
-function StageSupport({ ctaHref = "#contact" }) {
+function StageSupport({ ctaHref = "#submit-idea" }) {
   const baseId = useId(); // unique ids even if the component is used twice
   const [activeId, setActiveId] = useState(STAGES[0].id);
   const activeIndex = STAGES.findIndex((s) => s.id === activeId);

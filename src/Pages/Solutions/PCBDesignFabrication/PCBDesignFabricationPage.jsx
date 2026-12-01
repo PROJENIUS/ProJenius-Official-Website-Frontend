@@ -18,21 +18,15 @@ import { useRef } from "react";
 
 import PCBDesignFabricationHero from "../../../Components/Solutions/PCBDesignFabrication/PCBDesignFabricationHero/PCBDesignFabricationHero.jsx";
 import WhatWeDo from "../../../Components/Solutions/PCBDesignFabrication/WhatWeDo/WhatWeDo.jsx";
-import PCBHowWeWork from "../../../Components/Solutions/PCBDesignFabrication/PCBHowWeWork/PCBHowWeWork.jsx";
-import PCBWork from "../../../Components/Solutions/PCBDesignFabrication/PCBWork/PCBWork.jsx";
-import PCBFaq from "../../../Components/Solutions/PCBDesignFabrication/PCBFaq/PCBFaq.jsx";
-import ServiceCTA from "../../../Components/Solutions/Shared/ServiceCTA/ServiceCTA.jsx";
-import { RELATED, contactLink } from "../../../Components/Solutions/Shared/serviceLinks.js";
-import useMetaDescription from "../../../hooks/useMetaDescription.js";
+import HowWeWork from "../../../Components/Solutions/PCBDesignFabrication/HowWeWork/HowWeWork.jsx";
+import OurWorkAndEngineering from "../../../Components/Solutions/PCBDesignFabrication/OurWorkAndEngineering/OurWorkAndEngineering.jsx";
+import Questions from "../../../Components/Solutions/PCBDesignFabrication/Questions/Questions.jsx";
 import useScrollReveal from "../../../hooks/useScrollReveal.js";
 import "../../../styles/pages/SolutionsPages.css";
-
-const DESCRIPTION =
-  "PCB design and fabrication by ProJenius: schematic and circuit design, PCB layout, manufacturing through our partner (one board or many), then testing, a working demo and handover.";
+import StartAPCBRequirement from "../../../Components/Solutions/PCBDesignFabrication/StartAPCBRequirement/StartAPCBRequirement.jsx";
 
 export default function PCBDesignFabricationPage() {
   const pageRef = useRef(null);
-  useMetaDescription(DESCRIPTION);
   useScrollReveal(pageRef);
 
   return (
@@ -41,31 +35,11 @@ export default function PCBDesignFabricationPage() {
 
       <WhatWeDo />
 
-      <PCBHowWeWork />
-      <PCBWork />
-      <PCBFaq />
+      <HowWeWork />
+      <OurWorkAndEngineering />
+      <Questions />
 
-      <ServiceCTA
-        id="pcb-cta"
-        eyebrow="Start a PCB Requirement"
-        title="Share Your Circuit,"
-        typed={["Get a Board Plan", "Get Clear Next Steps"]}
-        text="Whether you have a full schematic or only know what the board must do, tell us about it and we will suggest the right starting point."
-        primary={{ label: "Discuss PCB Requirements", to: contactLink("development", "pcb-design-fabrication") }}
-        checklistTitle="What helps us start"
-        checklist={[
-          "A schematic or block diagram, if you have one",
-          "Key components, or a component list",
-          "Board size, connectors and mounting constraints",
-          "How many boards you need",
-          "Your timeline",
-        ]}
-        related={[
-          { ...RELATED.hardware, question: "Need firmware or electronics integration?" },
-          { ...RELATED.prototyping, question: "Need the whole product built?" },
-          { ...RELATED.startup, question: "Developing a complete product?" },
-        ]}
-      />
+      <StartAPCBRequirement />
     </main>
   );
 }

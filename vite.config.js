@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import { buildSiteLinks, buildSitemap } from './src/siteLinks.js'
 
-const DEFAULT_SITE_URL = 'https://pro-jenius-official-website-fronten.vercel.app'
+const DEFAULT_SITE_URL = 'https://projenius.in'
 
 /* Serves (dev) and writes (build) two files made from src/siteLinks.js:
    /site-links.json — read by the backend for the admin "Opens" list

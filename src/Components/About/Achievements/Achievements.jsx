@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 
 import "./Achievements.css";
 
-import { ACHIEVEMENT_GALLERY as ACHIEVEMENTS } from "../../Home/AchievementsAndRecognition/achievementsData.js";
+import { ABOUT_AWARDS as ACHIEVEMENTS } from "../../Common/Data/achievementsData.js";
 
 const TYPED_WORDS = ["Recognition", "Achievements"];
 const TYPE_SPEED = 110;
@@ -65,9 +65,8 @@ function TypedWord({ words }) {
 
     return (
         <span ref={ref} className="pja-achv__typed" aria-hidden="true">
-            <span className="pja-achv__typed-sizer">{longestWord}</span>
-            <span className="pja-achv__typed-live">
-                {shown}
+            <span className="pja-achv__typed-sizer" data-ctext={longestWord} />
+            <span className="pja-achv__typed-live" data-ctext={shown}>
                 {!reduce && <span className="pja-achv__cursor" />}
             </span>
         </span>
@@ -128,8 +127,8 @@ export default function Achievements() {
                 <header className="pja-achv__header">
                     <p className="pjds-eyebrow" data-reveal="up">Achievements</p>
                     <h2 id="pja-achv-title" className="pja-achv__title" data-reveal="up" data-reveal-delay="1">
-                        <span className="pjds-sr-only">Awards &amp; Recognition. Awards &amp; Achievements.</span>
-                        <span aria-hidden="true">Awards &amp; </span>
+                        <span className="pjds-sr-only">Awards &amp; Recognition</span>
+                        <span aria-hidden="true" data-ctext="Awards &amp; " />
                         <TypedWord words={TYPED_WORDS} />
                     </h2>
                     <span className="pja-achv__line" aria-hidden="true" data-reveal="line" data-reveal-delay="2" />

@@ -1,9 +1,9 @@
-import { Link } from "react-router-dom";
 import { ArrowDown, ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import TypedPhrase from "../../Common/TypedPhrase/TypedPhrase.jsx";
 import SectionTitleLine from "../../Common/SectionTitleLine/SectionTitleLine.jsx";
-import { scrollToHash } from "../../Common/CinematicHero/heroUtils.js";
+import { scrollToHash } from "../../Common/Sections/CinematicHero/heroUtils.js";
+import { MAPS_VIEW_HREF } from "../../Common/OfficeMap/officeLocation.js";
 import { whatsappHref } from "../../../utils/whatsapp.js";
 import "./ContactHero.css";
 
@@ -43,8 +43,9 @@ const CHANNELS = [
     Icon: MapPin,
     title: "Visit us",
     text: "Our office in Madurai, Tamil Nadu.",
-    link: "See office & map",
-    hash: "#pj-contact-direct",
+    link: "View on Google Maps",
+    href: MAPS_VIEW_HREF,
+    external: true,
   },
 ];
 
@@ -52,15 +53,6 @@ export default function ContactHero() {
   return (
     <section className="pj-contact-hero" aria-labelledby="pj-contact-hero-title">
       <div className="pjds-container">
-        <div className="pj-contact-hero__crumbs" data-reveal="up">
-          <nav aria-label="Breadcrumb">
-            <Link to="/">ProJenius</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Contact</span>
-          </nav>
-          <span className="pj-contact-hero__crumbs-note">Phone · WhatsApp · Email</span>
-        </div>
-
         <header className="pj-contact-hero__head">
           <p className="pjds-eyebrow pjds-eyebrow--on-dark" data-reveal="up">Get in Touch</p>
           <h1 id="pj-contact-hero-title" className="pj-contact-hero__title" data-reveal="up" data-reveal-delay="1">

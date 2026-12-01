@@ -1,4 +1,4 @@
-import CourseReceiptContent from "../../Components/Services/CourseReceipt/CourseReceiptContent.jsx";
+import CourseReceiptContent from "../../Components/CourseReceipt/CourseReceiptContent.jsx";
 
 export default function CourseReceipt() {
   return <CourseReceiptContent />;

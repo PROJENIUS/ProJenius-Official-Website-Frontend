@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Award, ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 
 import "./AchievementsAndRecognition.css";
-import { ACHIEVEMENT_GALLERY, ACHIEVEMENT_STATS } from "./achievementsData.js";
+import { ACHIEVEMENT_GALLERY, ACHIEVEMENT_STATS } from "../../Common/Data/achievementsData.js";
 
 /* =============================================================================
    ACHIEVEMENTS & RECOGNITION — a data-driven bento "spotlight":
@@ -57,10 +57,9 @@ function AchievementsTypingLine({ active }) {
   const shown = reduceMotion ? ACHIEVEMENT_PHRASES[0] : phrase.slice(0, length);
   return (
     <span className="pjh-achievements__typed">
-      <span className="pjds-sr-only">{ACHIEVEMENT_PHRASES.join(", ")}</span>
-      <span className="pjh-achievements__typed-text" aria-hidden="true">
-        {shown}
-        {!reduceMotion && <span className="pjh-achievements__cursor">|</span>}
+      <span className="pjds-sr-only">{" "}{ACHIEVEMENT_PHRASES[0]}</span>
+      <span className="pjh-achievements__typed-text" aria-hidden="true" data-ctext={shown}>
+        {!reduceMotion && <span className="pjh-achievements__cursor" data-ctext="|" />}
       </span>
     </span>
   );

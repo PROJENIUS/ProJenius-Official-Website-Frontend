@@ -104,10 +104,9 @@ function TypedJourneyWord({ active }) {
 
   return (
     <span className="journey-heading-word">
-      <span className="pjds-sr-only">{JOURNEY_WORD}</span>
-      <span className="journey-heading-sizer" aria-hidden="true">{JOURNEY_WORD}</span>
-      <span className="journey-heading-live" aria-hidden="true">
-        {shown}
+      <span className="pjds-sr-only">{" "}{JOURNEY_WORD}</span>
+      <span className="journey-heading-sizer" aria-hidden="true" data-ctext={JOURNEY_WORD} />
+      <span className="journey-heading-live" aria-hidden="true" data-ctext={shown}>
         {!reduce && active && <span className="journey-heading-caret" />}
       </span>
     </span>

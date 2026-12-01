@@ -252,7 +252,6 @@ export default function Footer() {
               <li><Link to="/startup">Startup &amp; Innovation</Link></li>
               <li><Link to="/startup#startup-incubate">Incubate at ProJenius</Link></li>
               <li><Link to="/products">Products</Link></li>
-              <li><Link to="/join-our-team">Join Our Team</Link></li>
               <li><Link to="/contact">Contact Us</Link></li>
             </ul>
           </nav>
@@ -270,7 +269,7 @@ export default function Footer() {
           </nav>
 
           {/* GET IN TOUCH */}
-          <div>
+          <div className="pjh-footer__touch-col">
             <h3 className="pjh-footer__col-title">Get in Touch</h3>
             <ul className="pjh-footer__contact">
               <li>
@@ -357,7 +356,7 @@ export default function Footer() {
                 <MapPin size={16} strokeWidth={2.2} aria-hidden="true" />
                 <span>
                   Plot No 3, Erikarai Street, Velmurugan Nagar, Namachivaya Nagar,
-                  Madurai, Tamil Nadu 625003.
+                  Madurai, Tamil Nadu 625016.
                 </span>
               </address>
               <div className="pjh-footer__location-actions">

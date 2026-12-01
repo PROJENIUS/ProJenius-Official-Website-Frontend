@@ -3,13 +3,13 @@ import { ChevronDown } from "lucide-react";
 
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
-import { projectsFor } from "../../../Common/ProjectShowcase/projects.js";
+import { projectsFor } from "../../../Common/Sections/ProjectShowcase/projects.js";
 import "./BuiltWithUs.css";
 
 /* =============================================================================
    BUILT WITH US — "Prototypes we've taken from sketch to hand."
    Real ProJenius projects tagged "prototyping" in projects.js (photos from
-   src/assets/Projects/<id>/). Three are shown; "See all projects" opens
+   src/assets/Common/Projects/). Three are shown; "See all projects" opens
    the rest in place. Only the category is shown (no invented timelines).
    ============================================================================= */
 

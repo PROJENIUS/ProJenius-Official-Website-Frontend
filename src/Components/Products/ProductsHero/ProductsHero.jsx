@@ -2,7 +2,7 @@ import { ArrowDown, ArrowRight, Cpu, Lightbulb, PackageCheck, Plus } from "lucid
 
 import TypedPhrase from "../../Common/TypedPhrase/TypedPhrase.jsx";
 import SectionTitleLine from "../../Common/SectionTitleLine/SectionTitleLine.jsx";
-import { PRODUCTS } from "../productsData.js";
+import { PRODUCTS } from "../../Common/Data/productsData.js";
 import usePageHero from "../../../pageHeroes/usePageHero.js";
 import { HERO_DEFAULTS } from "../../../pageHeroes/heroDefaults.js";
 import "./ProductsHero.css";

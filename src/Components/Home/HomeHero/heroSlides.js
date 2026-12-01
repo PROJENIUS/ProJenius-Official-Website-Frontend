@@ -5,7 +5,7 @@
    These built-in slides are the fallback.
 
    HOW TO REPLACE THE BUILT-IN IMAGES
-   The five images live in:  src/assets/Home/HeroSlides/
+   The five images live in:  src/assets/HomePage/HomeHero/ (HomeHero_1 … _5)
 
        Slide 1  →  hero-slide-1.webp   (Company Introduction)
        Slide 2  →  hero-slide-2.webp   (Startups & Institutions)
@@ -29,11 +29,11 @@
      primary / secondary  CTA label and destination (route or #section anchor)
    ============================================================================= */
 
-import heroSlide1 from "../../../assets/Home/HeroSlides/hero-slide-1.webp";
-import heroSlide2 from "../../../assets/Home/HeroSlides/hero-slide-2.webp";
-import heroSlide3 from "../../../assets/Home/HeroSlides/hero-slide-3.webp";
-import heroSlide4 from "../../../assets/Home/HeroSlides/hero-slide-4.webp";
-import heroSlide5 from "../../../assets/Home/HeroSlides/hero-slide-5.webp";
+import heroSlide1 from "../../../assets/HomePage/HomeHero/HomeHero_1.webp";
+import heroSlide2 from "../../../assets/HomePage/HomeHero/HomeHero_2.webp";
+import heroSlide3 from "../../../assets/HomePage/HomeHero/HomeHero_3.webp";
+import heroSlide4 from "../../../assets/HomePage/HomeHero/HomeHero_4.webp";
+import heroSlide5 from "../../../assets/HomePage/HomeHero/HomeHero_5.webp";
 
 /* Built-in slides: shown at once and whenever the API has nothing saved.
    Admin → Home Hero replaces them. Kept word-for-word equal to

@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Pause, Play } from "lucide-react";
 
-import { contactLink } from "../../Shared/serviceLinks.js";
-import aiVideo from "../../../../assets/Software_Solution/AI & Automation/ProJenius-AI-Automation.mp4";
+import { contactLink } from "../../../Common/serviceLinks.js";
+import aiVideo from "../../../../assets/Solutions/SoftwareDevelopmentPage/AiAndAutomation/AiAndAutomation_1.mp4";
 import "./AiAndAutomation.css";
 
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";

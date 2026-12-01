@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import "./OurMagazine.css";
 
-/* PDF is in src/assets/About/ */
-import magazinePdf from "../../../assets/About/OurMagazine/Magazine.pdf";
+/* PDF and page images: src/assets/AboutPage/OurMagazine/ */
+import magazinePdf from "../../../assets/AboutPage/OurMagazine/OurMagazine.pdf";
 
 /* ======================================================================
    Magazine.jsx
@@ -25,23 +25,22 @@ const MAGAZINE_TITLE = "ProJenius Magazine";
 
 const MAGAZINE_TOTAL_PAGES = 25;
 
-/* Page images are found automatically in src/assets/About/OurMagazine
-   (files must be named page-1.webp ... page-25.webp). */
+/* Page images: OurMagazine_1.webp ... OurMagazine_25.webp in the same folder. */
 const magazineImageModules = import.meta.glob(
-    "../../../assets/About/OurMagazine/Page/*.webp",
+    "../../../assets/AboutPage/OurMagazine/OurMagazine_*.webp",
     { eager: true, import: "default" }
 );
 
 if (Object.keys(magazineImageModules).length === 0) {
     console.warn(
-        "Magazine: no images found. Put page-1.webp ... page-25.webp in src/assets/About/OurMagazine/Page/"
+        "Magazine: no images found. Put OurMagazine_1.webp ... OurMagazine_25.webp in src/assets/AboutPage/OurMagazine/"
     );
 }
 
 const MAGAZINE_PAGES = Array.from(
     { length: MAGAZINE_TOTAL_PAGES },
     (_, i) => {
-        const suffix = `/Page/page-${i + 1}.webp`;
+        const suffix = `/OurMagazine_${i + 1}.webp`;
 
         const key = Object.keys(magazineImageModules).find((k) =>
             k.endsWith(suffix)
@@ -51,7 +50,7 @@ const MAGAZINE_PAGES = Array.from(
     }
 );
 
-/* Your PDF (imported above from src/assets/About). */
+/* Your PDF (imported above). */
 const MAGAZINE_DOWNLOAD_URL = magazinePdf;
 const MAGAZINE_DOWNLOAD_NAME = "ProJenius_Magazine.pdf";
 
@@ -407,14 +406,10 @@ const MagazineHeading = () => {
                 {/* blue part: the sizer reserves the full width so the
                     centered heading never shifts while typing */}
                 <span className="hpmag-head__type" aria-hidden="true">
-                    <span className="hpmag-head__sizer">
-                        {HEADING_BLUE}
-                    </span>
+                    <span className="hpmag-head__sizer" data-ctext={HEADING_BLUE} />
 
                     <span className="hpmag-head__live">
-                        <span className="hpmag-head__accent">
-                            {typed}
-                        </span>
+                        <span className="hpmag-head__accent" data-ctext={typed} />
 
                         <span
                             className={`hpmag-head__cursor${
@@ -443,9 +438,9 @@ const MagazineIntro = () => (
             className="hpmag-intro__headline hpmag-rv hpmag-rv--1"
             id="hpmag-title"
         >
-            <span>Ideas.</span>
-            <span>Technology.</span>
-            <span>People.</span>
+            <span>Ideas.</span>{" "}
+            <span>Technology.</span>{" "}
+            <span>People.</span>{" "}
             <span>Progress.</span>
         </h2>
 

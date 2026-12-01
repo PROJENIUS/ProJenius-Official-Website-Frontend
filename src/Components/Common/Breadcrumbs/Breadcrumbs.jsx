@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import "./Breadcrumbs.css";
 
+import { SITE_ORIGIN } from "../../../utils/siteOrigin.js";
 /* =============================================================================
    BREADCRUMBS — "Home › Solutions › Software Development"
    items: [{ label, to }] from the home page to the current page (the last
@@ -11,8 +12,6 @@ import "./Breadcrumbs.css";
    schema.org BreadcrumbList to the page head, which Google shows in search
    results. tone: "dark" on navy sections (default), "light" on light ones.
    ============================================================================= */
-
-const SITE_ORIGIN = (import.meta.env.VITE_SITE_URL || "https://pro-jenius-official-website-fronten.vercel.app").replace(/\/+$/, "");
 
 export default function Breadcrumbs({ items, tone = "dark", className = "" }) {
   const key = items.map((item) => item.label).join(">");

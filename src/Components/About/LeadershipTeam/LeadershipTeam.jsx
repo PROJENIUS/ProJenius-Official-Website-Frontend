@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import './LeadershipTeam.css';
 
 /* IMAGES */
-import karthickImg from '../../../assets/About/LeadershipTeam/LeadershipTeam_1.webp';
-import harshiniImg from '../../../assets/About/LeadershipTeam/LeadershipTeam_2.webp';
-import karthikaImg from '../../../assets/About/LeadershipTeam/LeadershipTeam_3.webp';
+import karthickImg from '../../../assets/AboutPage/LeadershipTeam/LeadershipTeam_1.webp';
+import harshiniImg from '../../../assets/AboutPage/LeadershipTeam/LeadershipTeam_2.webp';
+import karthikaImg from '../../../assets/AboutPage/LeadershipTeam/LeadershipTeam_3.webp';
 
 const founders = [
   {
@@ -199,16 +199,13 @@ function TypedText({ words }) {
   return (
     <span ref={ref} className="title-highlight typed-wrap">
       {/* real text for screen readers */}
-      <span className="typed-sr">{words[0]}</span>
+      <span className="typed-sr">{" "}{words[0]}</span>
 
       {/* invisible full-size copy keeps the layout steady */}
-      <span className="typed-sizer" aria-hidden="true">
-        {longest}
-      </span>
+      <span className="typed-sizer" aria-hidden="true" data-ctext={longest} />
 
       {/* the visible typed text */}
-      <span className="typed-live" aria-hidden="true">
-        {shown}
+      <span className="typed-live" aria-hidden="true" data-ctext={shown}>
         {!reduce && inView && <span className="typed-caret" />}
       </span>
     </span>

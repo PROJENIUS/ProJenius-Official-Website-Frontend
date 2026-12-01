@@ -43,6 +43,13 @@
   scroll-margin-top: calc(var(--pjds-nav-offset) - 16px);
 }
 
+/* Keep the About hero CTAs clear of the image carousel below them. */
+.pja-hero .pj-cine__carousel-wrap { margin-top: 44px; }
+
+@media (max-width: 600px) {
+  .pja-hero .pj-cine__carousel-wrap { margin-top: 30px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pja-page [data-reveal],
   .pja-page [data-reveal]:not([data-revealed]) {

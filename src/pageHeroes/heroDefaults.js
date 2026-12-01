@@ -5,44 +5,39 @@
    Admin → Page Heroes, and whenever the API is unavailable. Field names and
    shapes match projenius-backend src/modules/pageheroes/pageHero.schemas.js
    (test/pageHeroes.test.js checks the website side). Images are imported
-   files; photos dropped into src/assets/Heroes/<page>/ still replace them.
+   files from each page's folder in src/assets/.
    ============================================================================= */
 
-import { DEFAULT_CINEMATIC_CARDS } from "../Components/Common/CinematicHero/cinematicCards.js";
-import { heroPhotos } from "../Components/Common/HeroPhotoStack/heroPhotos.js";
-import { contactLink } from "../Components/Solutions/Shared/serviceLinks.js";
+import { contactLink } from "../Components/Common/serviceLinks.js";
 
-import teamPhoto from "../assets/Home/Optimized/who-we-are-team-900.webp";
-import labPhoto from "../assets/Home/Optimized/who-we-are-lab-800.webp";
-import recognitionPhoto from "../assets/Home/Optimized/hero-recognition-960.webp";
-import aiEventPhoto from "../assets/Home/Optimized/hero-ai-event-960.webp";
-import handsOnPhoto from "../assets/About/Achievements/Achievements_4.webp";
-import sessionPhoto from "../assets/About/Achievements/Achievements_3.webp";
-import studentsPhoto from "../assets/About/Achievements/Achievements_6.webp";
-import codeBackdrop from "../assets/Home/HeroSlides/hero-slide-1.webp";
-import waterMonitoringImage from "../assets/Home/OurProjects/OurProjects_4.webp";
-import roadSafetyImage from "../assets/Home/OurProjects/OurProjects_5.webp";
-import benchPhoto from "../assets/Home/OurProjects/OurProjects_2.webp";
+/* Each page's built-in photos live in that page's own assets folder. */
+import aboutHero1 from "../assets/AboutPage/AboutHero/AboutHero_1.webp";
+import aboutHero2 from "../assets/AboutPage/AboutHero/AboutHero_2.webp";
+import aboutHero3 from "../assets/AboutPage/AboutHero/AboutHero_3.webp";
+import aboutHero4 from "../assets/AboutPage/AboutHero/AboutHero_4.webp";
+import aboutHero5 from "../assets/AboutPage/AboutHero/AboutHero_5.webp";
+import softwareHero1 from "../assets/Solutions/SoftwareDevelopmentPage/SoftwareDevelopmentHero/SoftwareDevelopmentHero_1.webp";
+import softwareHero2 from "../assets/Solutions/SoftwareDevelopmentPage/SoftwareDevelopmentHero/SoftwareDevelopmentHero_2.webp";
+import softwareHero3 from "../assets/Solutions/SoftwareDevelopmentPage/SoftwareDevelopmentHero/SoftwareDevelopmentHero_3.webp";
+import pcbHero1 from "../assets/Solutions/PCBDesignFabricationPage/PCBDesignFabricationHero/PCBDesignFabricationHero_1.webp";
+import coursesHero1 from "../assets/Learning/CoursesPage/CoursesHero/CoursesHero_1.webp";
+import coursesHero2 from "../assets/Learning/CoursesPage/CoursesHero/CoursesHero_2.webp";
+import coursesHero3 from "../assets/Learning/CoursesPage/CoursesHero/CoursesHero_3.webp";
+import workshopsHero1 from "../assets/Learning/WorkshopsPage/WorkshopsHero/WorkshopsHero_1.webp";
+import workshopsHero2 from "../assets/Learning/WorkshopsPage/WorkshopsHero/WorkshopsHero_2.webp";
+import workshopsHero3 from "../assets/Learning/WorkshopsPage/WorkshopsHero/WorkshopsHero_3.webp";
 
-/* Photos from src/assets/Heroes/<page>/ win over the files above (heroPhotos). */
-function folderPhotos(page, fallback) {
-  const uploaded = heroPhotos(page).cards || [];
-  return uploaded.length >= 3
-    ? uploaded.slice(0, 3).map((photo) => ({ image: photo.image, alt: photo.title || "ProJenius" }))
-    : fallback;
-}
+const coursePhotos = [
+  { image: coursesHero1, alt: "Students working on a hands-on build with the ProJenius team" },
+  { image: coursesHero2, alt: "A learner presenting during a ProJenius session" },
+  { image: coursesHero3, alt: "Students learning in a ProJenius classroom session" },
+];
 
-const coursePhotos = folderPhotos("courses", [
-  { image: handsOnPhoto, alt: "Students working on a hands-on build with the ProJenius team" },
-  { image: studentsPhoto, alt: "Students presenting during a ProJenius session" },
-  { image: sessionPhoto, alt: "Students in a ProJenius lab session" },
-]);
-
-const workshopPhotos = folderPhotos("workshop", [
-  { image: handsOnPhoto, alt: "Students exploring a working prototype at a ProJenius workshop" },
-  { image: studentsPhoto, alt: "Explaining concepts in the classroom" },
-  { image: sessionPhoto, alt: "Students during a hands-on session" },
-]);
+const workshopPhotos = [
+  { image: workshopsHero1, alt: "Students working on computers with ProJenius mentors at a workshop" },
+  { image: workshopsHero2, alt: "Students at computers in a college lab during a workshop" },
+  { image: workshopsHero3, alt: "A ProJenius workshop session in a college hall" },
+];
 
 const threePhotos = (photos) => ({
   photo1: photos[0].image, photo1Alt: photos[0].alt,
@@ -59,11 +54,11 @@ export const HERO_DEFAULTS = {
     primary: { label: "Talk to Our Team", to: "/contact" },
     secondary: { label: "Our Journey", to: "#about-journey" },
     cards: [
-      { image: recognitionPhoto, alt: "ProJenius team receiving recognition", category: "Recognition", title: "Science & Innovation Honours" },
-      { image: aiEventPhoto, alt: "ProJenius founders on stage at CII AI Event", category: "Industry Keynote", title: "CII Connect Madurai AI Summit" },
-      { image: handsOnPhoto, alt: "Students and engineers building prototypes", category: "Hands-on Engineering", title: "Minds Building Solutions" },
-      { image: labPhoto, alt: "Hardware and embedded testing laboratory", category: "R&D Facility", title: "Prototyping & Testing Labs" },
-      { image: teamPhoto, alt: "The ProJenius engineering team", category: "Our Foundation", title: "Multidisciplinary Leadership" },
+      { image: aboutHero1, alt: "ProJenius founders on stage at the CII Connect Madurai AI event", category: "Industry Keynote", title: "CII Connect Madurai AI Summit" },
+      { image: aboutHero2, alt: "Students soldering and building electronics with the ProJenius team", category: "Hands-on Engineering", title: "Minds Building Solutions" },
+      { image: aboutHero3, alt: "Students working on laptops in a ProJenius lab session", category: "Learning Lab", title: "Hands-On Learning Sessions" },
+      { image: aboutHero4, alt: "Recognition moments from the Tech Meraki 4.0 event", category: "Recognition", title: "Tech Meraki 4.0" },
+      { image: aboutHero5, alt: "Students and mentors receiving recognition at a science and innovation event", category: "Recognition", title: "Science & Innovation Honours" },
     ],
   },
 
@@ -74,11 +69,11 @@ export const HERO_DEFAULTS = {
     description: "We design and build websites, web and mobile applications, SaaS platforms, AI solutions and automation tools around what your business actually needs.",
     primary: { label: "Discuss Your Project", to: contactLink("development", "software-development") },
     secondary: { label: "Explore Our Capabilities", to: "#pj-development-build" },
-    backdrop: codeBackdrop,
-    screen1: waterMonitoringImage,
-    screen1Alt: "Screenshot of the AI-Powered Water Health Monitoring web application built by ProJenius",
-    screen2: roadSafetyImage,
-    screen2Alt: "Screenshot of the IRADERS emergency response web application built by ProJenius",
+    backdrop: softwareHero1,
+    screen1: softwareHero2,
+    screen1Alt: "Screenshot of the PSNA Technology Foundation website",
+    screen2: softwareHero3,
+    screen2Alt: "Screenshot of the TEXX clothing shop website",
   },
 
   "pcb-design-fabrication": {
@@ -89,7 +84,7 @@ export const HERO_DEFAULTS = {
     primary: { label: "Start Your PCB Project", to: contactLink("development", "pcb-design-fabrication") },
     secondary: { label: "Explore Capabilities", to: "#pcb-build" },
     tags: ["PCB Design", "Prototyping", "Fabrication"],
-    photo: heroPhotos("pcb", { backdrop: benchPhoto }).backdrop,
+    photo: pcbHero1,
     photoAlt: "A ProJenius hardware build on the bench: a circuit board wired to sensors",
     badgeKicker: "Engineering the next generation",
     badgeTitle: "Hardware Innovation by ProJenius",
@@ -155,15 +150,6 @@ export const HERO_DEFAULTS = {
     lead: "Company news, project updates and practical insights on technology, products and building ideas into reality.",
   },
 
-  "join-our-team": {
-    eyebrow: "Careers at ProJenius",
-    title: "Build the Future",
-    accent: ["With ProJenius"],
-    description: "Join a team that builds software, IoT systems and products, and trains the next generation of engineers. See our open roles and apply in a few minutes.",
-    primary: { label: "See Open Roles", to: "#open-roles" },
-    secondary: { label: "Apply Now", to: "/join-our-team/apply" },
-    cards: DEFAULT_CINEMATIC_CARDS,
-  },
 };
 
 /* One typed phrase shows as fixed blue text, as before; two or more type. */

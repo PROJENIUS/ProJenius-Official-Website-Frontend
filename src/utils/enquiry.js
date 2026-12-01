@@ -28,7 +28,7 @@ export function countWords(value) {
 }
 
 function findReferenceId(body) {
-  const candidates = [body?.data?.referenceId, body?.data?.reference, body?.data?.id, body?.data?._id, body?.referenceId, body?.id];
+  const candidates = [body?.data?.referenceNumber, body?.data?.referenceId, body?.data?.reference, body?.data?.id, body?.data?._id, body?.referenceNumber, body?.referenceId, body?.id];
   const found = candidates.find((value) => typeof value === "string" && value.trim());
   return found ? found.trim() : "";
 }
@@ -41,11 +41,15 @@ export async function submitEnquiry(payload) {
   const body = new FormData();
   body.append("payload", JSON.stringify({ ...payload, timestamp: new Date().toISOString() }));
 
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    throw new Error("You're offline. Your answers are still here; connect to the internet and press Send again.");
+  }
+
   let response;
   try {
     response = await fetch(resolveApiUrl("/api/contact/enquiries", API_BASE, window.location.origin), { method: "POST", body });
   } catch {
-    throw new Error("We could not connect right now. Please try again in a moment.");
+    throw new Error("We could not reach our server. Check your internet connection and try again; your answers are still here.");
   }
 
   const data = await response.json().catch(() => null);

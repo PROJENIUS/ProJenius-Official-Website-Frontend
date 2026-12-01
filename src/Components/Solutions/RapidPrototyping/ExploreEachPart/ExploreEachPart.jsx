@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, Box, Code2, Cpu, Lightbulb, Wifi, Wrench } fr
 
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
-import { SERVICE_ROUTES } from "../../Shared/serviceLinks.js";
+import { SERVICE_ROUTES } from "../../../Common/serviceLinks.js";
 import "./ExploreEachPart.css";
 
 /* =============================================================================

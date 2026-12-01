@@ -3,7 +3,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 
 import TypedPhrase from "../../Common/TypedPhrase/TypedPhrase.jsx";
 import SectionTitleLine from "../../Common/SectionTitleLine/SectionTitleLine.jsx";
-import { FACILITIES, PRICING } from "../../Incubate/incubateData.js";
+import { FACILITIES } from "../../Common/Forms/IncubationForm/incubateData.js";
 import { whatsappHref } from "../../../utils/whatsapp.js";
 import "./IncubateAtProjenius.css";
 
@@ -13,7 +13,7 @@ import "./IncubateAtProjenius.css";
    WhatsApp). There is no separate incubation page; /incubate redirects
    here.
    Right: the six facilities as photo tiles (photos from
-   src/assets/Incubate/<id>/, shared with the Incubate page).
+   src/assets/Common/IncubationFacilities/, shared with the Incubate page).
    ============================================================================= */
 
 export default function IncubateAtProjenius() {
@@ -31,8 +31,8 @@ export default function IncubateAtProjenius() {
             stations, 3D printers, tools, network and mentoring.
           </p>
           <p className="pjsuI__note" data-reveal="up" data-reveal-delay="2">
-            {PRICING.registration} one-time registration when you join. Seat and services are charged separately, based
-            on what you need. 24/7 access is for incubated teams with a seat, as per the incubation rules.
+            Incubation is free. Training, reserved seats and other optional services are charged separately based
+            on what you choose. 24/7 access is available to incubated teams with a reserved seat, subject to the incubation rules.
           </p>
           <div className="pjsuI__actions" data-reveal="up" data-reveal-delay="3">
             <Link className="pjsuI__btn pjsuI__btn--primary" to="/incubate/apply">

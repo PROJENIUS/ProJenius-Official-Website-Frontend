@@ -7,7 +7,7 @@ import "./MobileStickyCta.css";
 /* Phones only: a bottom bar to call, WhatsApp or send an enquiry. Hidden on
    pages that already have their own form or payment bar, and until the
    visitor scrolls past the hero. */
-const HIDE_ON = [/^\/contact/, /^\/services\/courses\/.+/, /^\/incubate\/apply/, /^\/services\/career-guidance/, /^\/join-our-team/];
+const HIDE_ON = [/^\/contact/, /^\/services\/courses\/.+/, /^\/incubate\/apply/, /^\/services\/career-guidance/];
 
 export default function MobileStickyCta() {
   const { pathname } = useLocation();

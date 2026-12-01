@@ -3,7 +3,7 @@ import { Pause, Play } from "lucide-react";
 
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
-import approachVideo from "../../../../assets/Software_Solution/Our Approach/projenius-approach.mp4";
+import approachVideo from "../../../../assets/Solutions/SoftwareDevelopmentPage/OurApproach/OurApproach_1.mp4";
 import "./OurApproach.css";
 
 /* =============================================================================

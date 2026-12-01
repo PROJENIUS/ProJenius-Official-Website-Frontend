@@ -16,34 +16,33 @@ export const COMPANY_DISPLAY_NAME = "ProJenius Innovation Technology";
 
 /* path      the route in App.jsx
    label     short name, used in the admin link list
-   title     browser tab title, when it should differ from "<label> | Company"
+   title        browser tab title and search result title (under 60 chars)
+   description  search result snippet and share text (110–160 chars)
    sitemap   listed for Google
    link      offered as a button destination in the admin panel */
 export const SITE_PAGES = [
-  { path: "/", label: "Home", title: "Software, IoT & Embedded Company in Madurai | ProJenius", sitemap: true, link: true },
-  { path: "/about", label: "About Us", sitemap: true, link: true },
-  { path: "/services/development", label: "Software Development", sitemap: true, link: true },
-  { path: "/services/hardware-embedded-systems", label: "Hardware & Embedded Systems", sitemap: true, link: true },
-  { path: "/services/pcb-design-fabrication", label: "PCB Design & Fabrication", sitemap: true, link: true },
-  { path: "/services/rapid-prototyping", label: "Rapid Prototyping", sitemap: true, link: true },
-  { path: "/services/courses", label: "Courses", title: `Explore Courses | ${COMPANY_DISPLAY_NAME}`, sitemap: true, link: true },
-  { path: "/services/internship", label: "Internships", title: `Technology Internship | ${COMPANY_DISPLAY_NAME}`, sitemap: true, link: true },
-  { path: "/workshop", label: "Workshops", title: `Workshops & Training | ${COMPANY_DISPLAY_NAME}`, sitemap: true, link: true },
-  { path: "/services/career-guidance", label: "Career Guidance", sitemap: true, link: true },
-  { path: "/startup", label: "Startup & Innovation", sitemap: true, link: true },
-  { path: "/incubate/apply", label: "Apply for Incubation", sitemap: true, link: true },
-  { path: "/products", label: "Products", sitemap: true, link: true },
-  { path: "/news-insights", label: "News & Insights", sitemap: true, link: true },
-  { path: "/join-our-team", label: "Join Our Team", sitemap: true, link: true },
-  { path: "/join-our-team/apply", label: "Apply for a Job", title: "Apply for a Job | ProJenius Innovation Technology", sitemap: true, link: true },
-  { path: "/contact", label: "Contact Us", sitemap: true, link: true },
-  { path: "/services/courses/terms", label: "Live Training Refund Policy", sitemap: true, link: false },
-  { path: "/terms", label: "Terms & Conditions", sitemap: true, link: false },
-  { path: "/privacy-policy", label: "Privacy Policy", sitemap: true, link: false },
-  { path: "/cookie-policy", label: "Cookie Policy", sitemap: true, link: false },
+  { path: "/", label: "Home", title: "Software, IoT & Embedded Company in Madurai | ProJenius", description: "ProJenius in Madurai builds software, IoT and embedded systems, PCBs and prototypes, and runs hands-on courses, internships and workshops for students.", sitemap: true, link: true },
+  { path: "/about", label: "About Us", title: "About ProJenius | Technology Company in Madurai", description: "ProJenius Innovation Technology is a Madurai tech company. Meet our founders and see our journey, awards and work from training to product engineering.", sitemap: true, link: true },
+  { path: "/services/development", label: "Software Development", title: "Software Development Company in Madurai | ProJenius", description: "Websites, web and mobile apps, SaaS platforms, AI and automation, built around your business by ProJenius, a software development company in Madurai.", sitemap: true, link: true },
+  { path: "/services/hardware-embedded-systems", label: "Hardware & Embedded Systems", title: "Hardware & Embedded Systems Development | ProJenius", description: "Sensors, microcontroller systems, firmware and connected IoT devices, built by ProJenius in Madurai from the first circuit to a working prototype.", sitemap: true, link: true },
+  { path: "/services/pcb-design-fabrication", label: "PCB Design & Fabrication", title: "PCB Design & Fabrication in Madurai | ProJenius", description: "Schematic design, PCB layout and partner manufacturing for one board or many, then testing, a working demo and handover. PCB services by ProJenius.", sitemap: true, link: true },
+  { path: "/services/rapid-prototyping", label: "Rapid Prototyping", title: "Rapid Prototyping Services in Madurai | ProJenius", description: "Enclosure design, 3D printing, PCB, firmware and app built together, from your idea to a working prototype in about 45 days. Rapid prototyping by ProJenius.", sitemap: true, link: true },
+  { path: "/services/courses", label: "Courses", title: "Technology Courses in Madurai | ProJenius", description: "Hands-on technology courses from ProJenius in Madurai, with live classes and practical projects in software development, AI, data science and more.", sitemap: true, link: true },
+  { path: "/services/internship", label: "Internships", title: "Technology Internship in Madurai | ProJenius", description: "Guided 1, 3 or 6 month technology internships at ProJenius, Madurai, with mentor support and live projects in software, IoT, AI and embedded systems.", sitemap: true, link: true },
+  { path: "/workshop", label: "Workshops", title: "Technology Workshops for Colleges | ProJenius", description: "Hands-on workshops for colleges and institutions in AI, IoT, robotics, software, electronics and rapid prototyping, designed around your students.", sitemap: true, link: true },
+  { path: "/services/career-guidance", label: "Career Guidance", title: "1:1 Tech Career Guidance & Mentoring | ProJenius", description: "1:1 career guidance calls with ProJenius mentors: career roadmaps, resume building, interview preparation and LinkedIn optimization for students and freshers.", sitemap: true, link: true },
+  { path: "/startup", label: "Startup & Innovation", title: "Startup Support & Incubation in Madurai | ProJenius", description: "From just an idea to one complete product: problem understanding, prototyping, PCB design, software building and incubation at ProJenius in Madurai.", sitemap: true, link: true },
+  { path: "/incubate/apply", label: "Apply for Incubation", title: "Apply for Startup Incubation in Madurai | ProJenius", description: "Apply for startup incubation at ProJenius in Madurai. Share your startup idea, team, development stage and support needs through our online application.", sitemap: true, link: true },
+  { path: "/products", label: "Products", title: "Products: Groundnut Machine & IoT Learning Kit | ProJenius", description: "ProJenius products: a groundnut-to-peanut processing machine and the ProJenius IoT Learning Kit, and how we take a product from idea to real-world use.", sitemap: true, link: true },
+  { path: "/news-insights", label: "News & Insights", title: "News, Events & Technology Insights | ProJenius", description: "News and technology insights from ProJenius, Madurai: company updates, events, workshops, AI, IoT and product development stories from our team.", sitemap: true, link: true },
+  { path: "/contact", label: "Contact Us", title: "Contact ProJenius | Technology Company in Madurai", description: "Contact ProJenius in Madurai for software, hardware, PCB, prototyping, courses, internships, workshops or partnerships. Send an enquiry, call or WhatsApp.", sitemap: true, link: true },
+  { path: "/services/courses/terms", label: "Live Training Refund Policy", title: "Live Training Refund Policy | ProJenius", description: "Course registration terms and refund policy for ProJenius live training: payments, schedules, cancellations and how refunds are handled.", sitemap: true, link: false },
+  { path: "/terms", label: "Terms & Conditions", title: "Terms & Conditions | ProJenius", description: "Terms and conditions for using the ProJenius Innovation Technology website, services, training programmes and payments.", sitemap: true, link: false },
+  { path: "/privacy-policy", label: "Privacy Policy", title: "Privacy Policy | ProJenius", description: "How ProJenius Innovation Technology, Madurai, collects, uses, stores and protects personal information shared through our website and forms.", sitemap: true, link: false },
+  { path: "/cookie-policy", label: "Cookie Policy", title: "Cookie Policy | ProJenius", description: "Cookie Policy for the ProJenius website: essential storage, optional analytics, and cookies set by Razorpay, Google Maps and YouTube.", sitemap: true, link: false },
   // Redirects to /startup#startup-incubate; kept for its title only.
-  { path: "/incubate", label: "Startup Incubation", sitemap: false, link: false },
-  { path: "/newsletter/confirm", label: "Newsletter Subscription", sitemap: false, link: false },
+  { path: "/incubate", label: "Startup Incubation", title: "Startup Incubation in Madurai | ProJenius", sitemap: false, link: false },
+  { path: "/newsletter/confirm", label: "Newsletter Subscription", title: "Newsletter Subscription | ProJenius", sitemap: false, link: false },
 ];
 
 /* Places inside a page a button can jump to. `id` must exist on that page. */
@@ -57,15 +56,21 @@ export const SITE_SECTIONS = [
   { to: "/services/courses#course-catalog", id: "course-catalog", label: "Courses · Course catalogue" },
   { to: "/services/internship#internship-domains", id: "internship-domains", label: "Internships · Domains" },
   { to: "/startup#startup-incubate", id: "startup-incubate", label: "Startup · Incubate at ProJenius" },
-  { to: "/join-our-team#open-roles", id: "open-roles", label: "Join Our Team · Open roles" },
+  { to: "/contact?type=incubation#pj-contact-help", id: "pj-contact-help", label: "Contact · Startup incubation" },
   { to: "/contact?type=general#pj-contact-help", id: "pj-contact-help", label: "Contact · General enquiry" },
   { to: "/contact?type=partnership#pj-contact-help", id: "pj-contact-help", label: "Contact · Partnership enquiry" },
 ];
 
 /** Tab titles by path, for App.jsx. */
 export const ROUTE_TITLES = Object.fromEntries([
-  ...SITE_PAGES.map((page) => [page.path, page.title || `${page.label} | ${COMPANY_DISPLAY_NAME}`]),
-  ["/404", `Page Not Found | ${COMPANY_DISPLAY_NAME}`],
+  ...SITE_PAGES.map((page) => [page.path, page.title || `${page.label} | ProJenius`]),
+  ["/404", "Page Not Found | ProJenius"],
+]);
+
+/** Search snippets by path, for App.jsx (meta description, og and twitter). */
+export const ROUTE_DESCRIPTIONS = Object.fromEntries([
+  ...SITE_PAGES.filter((page) => page.description).map((page) => [page.path, page.description]),
+  ["/404", "This page could not be found. Explore ProJenius services, courses, internships and workshops, or contact our team in Madurai."],
 ]);
 
 /** What /site-links.json serves: sections first, then pages A–Z. */

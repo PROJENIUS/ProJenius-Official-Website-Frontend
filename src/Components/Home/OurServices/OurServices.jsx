@@ -89,10 +89,9 @@ function ServicesTypingLine({ active }) {
 
   return (
     <span className="pjh-services__typed">
-      <span className="pjds-sr-only">{SERVICE_PHRASES.join(", ")}</span>
-      <span className="pjh-services__typed-text" aria-hidden="true">
-        {shown}
-        {!reduceMotion && <span className="pjh-services__cursor">|</span>}
+      <span className="pjds-sr-only">{" "}{SERVICE_PHRASES[0]}</span>
+      <span className="pjh-services__typed-text" aria-hidden="true" data-ctext={shown}>
+        {!reduceMotion && <span className="pjh-services__cursor" data-ctext="|" />}
       </span>
     </span>
   );

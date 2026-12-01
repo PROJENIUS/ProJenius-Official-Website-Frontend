@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Boxes, MessageCircle } from "lucide-react";
 
 import "./ProductsAndInnovations.css";
 
-import { PRODUCTS as ALL_PRODUCTS, productWhatsAppHref } from "../../Products/productsData.js";
+import { PRODUCTS as ALL_PRODUCTS, productWhatsAppHref } from "../../Common/Data/productsData.js";
 
 // The homepage shows the products marked showOnHome (see productsData.js).
 const PRODUCTS = ALL_PRODUCTS.filter((product) => product.showOnHome);
@@ -55,10 +55,9 @@ function ProductsTypingLine({ active }) {
   const shown = reduceMotion ? PRODUCT_PHRASES[0] : phrase.slice(0, length);
   return (
     <span className="pjh-products__typed">
-      <span className="pjds-sr-only">{PRODUCT_PHRASES.join(", ")}</span>
-      <span className="pjh-products__typed-text" aria-hidden="true">
-        {shown}
-        {!reduceMotion && <span className="pjh-products__cursor">|</span>}
+      <span className="pjds-sr-only">{" "}{PRODUCT_PHRASES[0]}</span>
+      <span className="pjh-products__typed-text" aria-hidden="true" data-ctext={shown}>
+        {!reduceMotion && <span className="pjh-products__cursor" data-ctext="|" />}
       </span>
     </span>
   );

@@ -24,6 +24,13 @@
   visibility: hidden;
 }
 
+/* The visible letters come from data-text, so they are not page text. */
+.pjtp__sizer::before,
+.pjtp__live::before,
+.pjtp__cursor::before {
+  content: attr(data-text);
+}
+
 .pjtp__cursor {
   display: inline-block;
   margin-left: 3px;

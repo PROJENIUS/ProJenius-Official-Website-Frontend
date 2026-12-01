@@ -28,7 +28,6 @@ const PAGES = {
   workshops: lazy(() => import("../Pages/Learning/Workshops/WorkshopsPage.jsx")),
   products: lazy(() => import("../Pages/Products/ProductsPage.jsx")),
   "news-insights": lazy(() => import("../Pages/NewsInsights/NewsInsightsPage.jsx")),
-  "join-our-team": lazy(() => import("../Pages/JoinOurTeam/JoinOurTeamPage.jsx")),
 };
 
 const DEFAULT_ADMIN_ORIGIN = "https://pro-jenius-admin-website-frontend.vercel.app";

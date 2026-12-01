@@ -9,8 +9,8 @@ import usePageHero from "../../../../pageHeroes/usePageHero.js";
 import { HERO_DEFAULTS } from "../../../../pageHeroes/heroDefaults.js";
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
 import { whatsappHref } from "../../../../utils/whatsapp.js";
-import storyVideo from "../../../../assets/Learning/Carrer Guidance/ProJenius-Career-Guidance.mp4";
-import storyPoster from "../../../../assets/Learning/Carrer Guidance/ProJenius-Career-Guidance-poster.webp";
+import storyVideo from "../../../../assets/Learning/CareerGuidancePage/CareerGuidanceHero/CareerGuidanceHero_1.mp4";
+import storyPoster from "../../../../assets/Learning/CareerGuidancePage/CareerGuidanceHero/CareerGuidanceHero_2.webp";
 import "./CareerGuidanceHero.css";
 
 /* =========================================================

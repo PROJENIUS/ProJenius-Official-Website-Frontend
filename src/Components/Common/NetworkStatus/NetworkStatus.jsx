@@ -33,7 +33,7 @@ export default function NetworkStatus() {
           <strong>You're back online.</strong>
         ) : (
           <>
-            <strong>You're offline.</strong> Pages you've opened still work; forms will send once you reconnect.
+            <strong>You're offline.</strong> Pages you've opened still work. Forms need the internet; what you typed stays on the page, so send it once you're back online.
           </>
         )}
       </span>

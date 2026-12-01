@@ -1,18 +1,18 @@
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
 import "./TechnologiesCovered.css";
 
-import html from "../../../../assets/Internship/TechLogos/html5.svg";
-import css from "../../../../assets/Internship/TechLogos/css3.svg";
-import javascript from "../../../../assets/Internship/TechLogos/javascript.svg";
-import react from "../../../../assets/Internship/TechLogos/react.svg";
-import nodejs from "../../../../assets/Internship/TechLogos/nodejs.svg";
-import express from "../../../../assets/Internship/TechLogos/express.svg";
-import mongodb from "../../../../assets/Internship/TechLogos/mongodb.svg";
-import python from "../../../../assets/Internship/TechLogos/python.svg";
-import java from "../../../../assets/Internship/TechLogos/java.svg";
-import git from "../../../../assets/Internship/TechLogos/git.svg";
-import github from "../../../../assets/Internship/TechLogos/github.svg";
-import postman from "../../../../assets/Internship/TechLogos/postman.svg";
+import html from "../../../../assets/Learning/InternshipsPage/TechnologiesCovered/TechnologiesCovered_1.svg";
+import css from "../../../../assets/Learning/InternshipsPage/TechnologiesCovered/TechnologiesCovered_2.svg";
+import javascript from "../../../../assets/Learning/InternshipsPage/TechnologiesCovered/TechnologiesCovered_3.svg";
+import react from "../../../../assets/Learning/InternshipsPage/TechnologiesCovered/TechnologiesCovered_4.svg";
+import nodejs from "../../../../assets/Learning/InternshipsPage/TechnologiesCovered/TechnologiesCovered_5.svg";
+import express from "../../../../assets/Learning/InternshipsPage/TechnologiesCovered/TechnologiesCovered_6.svg";
+import mongodb from "../../../../assets/Learning/InternshipsPage/TechnologiesCovered/TechnologiesCovered_7.svg";
+import python from "../../../../assets/Learning/InternshipsPage/TechnologiesCovered/TechnologiesCovered_8.svg";
+import java from "../../../../assets/Learning/InternshipsPage/TechnologiesCovered/TechnologiesCovered_9.svg";
+import git from "../../../../assets/Learning/InternshipsPage/TechnologiesCovered/TechnologiesCovered_10.svg";
+import github from "../../../../assets/Learning/InternshipsPage/TechnologiesCovered/TechnologiesCovered_11.svg";
+import postman from "../../../../assets/Learning/InternshipsPage/TechnologiesCovered/TechnologiesCovered_12.svg";
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
 
 /* =========================================================

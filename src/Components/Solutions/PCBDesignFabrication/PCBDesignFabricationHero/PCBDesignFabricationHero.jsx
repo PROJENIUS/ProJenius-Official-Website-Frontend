@@ -1,4 +1,4 @@
-import SplitHero from "../../../Common/SplitHero/SplitHero.jsx";
+import SplitHero from "../../../Common/Sections/SplitHero/SplitHero.jsx";
 import usePageHero from "../../../../pageHeroes/usePageHero.js";
 import { HERO_DEFAULTS } from "../../../../pageHeroes/heroDefaults.js";
 
@@ -6,8 +6,7 @@ import { HERO_DEFAULTS } from "../../../../pageHeroes/heroDefaults.js";
    PCB DESIGN & FABRICATION HERO — split hero: copy on the left, a photo card
    on the right, the four stages along the bottom.
    Content and photo: Admin → Page Heroes → PCB Design & Fabrication
-   (built-in: src/pageHeroes/heroDefaults.js; a photo in
-   src/assets/Heroes/pcb/backdrop.* still replaces the built-in one).
+   (built-in: src/pageHeroes/heroDefaults.js).
    ============================================================================= */
 
 export default function PCBDesignFabricationHero() {
@@ -27,7 +26,6 @@ export default function PCBDesignFabricationHero() {
       photoAlt={hero.photoAlt}
       badge={{ kicker: hero.badgeKicker, title: hero.badgeTitle }}
       steps={hero.steps}
-      breadcrumbs={[{ label: "Home", to: "/" }, { label: "Solutions" }, { label: "PCB Design & Fabrication" }]}
     />
   );
 }

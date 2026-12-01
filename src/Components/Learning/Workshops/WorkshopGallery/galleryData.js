@@ -3,10 +3,9 @@
    -----------------------------------------------------------------------------
    PHOTOS
      The list below holds real ProJenius workshop photos already in the
-     project. To add more, either:
-       - drop the file into src/assets/Workshops/Gallery/ (it is picked up
-         automatically; the file name becomes the caption), or
-       - import it here and add { image, caption, place } to PHOTOS.
+     project. To add one, save it as
+     src/assets/Learning/WorkshopsPage/WorkshopGallery/WorkshopGallery_<n>.webp,
+     import it here and add { image, caption, place } to PHOTOS.
      caption  what is happening (shown on the tile and in the viewer)
      place    optional: college / city / date
      cropTop  optional: true hides the bottom of the photo on its tile (for
@@ -18,42 +17,29 @@
      The "Videos" filter appears only when at least one video is listed.
    ============================================================================= */
 
-import groupSessionPhoto from "../../../../assets/About/Achievements/Achievements_5.webp";
-import studentsSessionPhoto from "../../../../assets/About/Achievements/Achievements_3.webp";
-import handsOnPhoto from "../../../../assets/About/Achievements/Achievements_4.webp";
-import classroomPhoto from "../../../../assets/About/Achievements/Achievements_6.webp";
-import certificatePhotoOne from "../../../../assets/About/Achievements/Achievements_1.webp";
-import certificatePhotoTwo from "../../../../assets/About/Achievements/Achievements_2.webp";
+import galleryPhoto1 from "../../../../assets/Learning/WorkshopsPage/WorkshopGallery/WorkshopGallery_1.webp";
+import galleryPhoto2 from "../../../../assets/Learning/WorkshopsPage/WorkshopGallery/WorkshopGallery_2.webp";
+import galleryPhoto3 from "../../../../assets/Learning/WorkshopsPage/WorkshopGallery/WorkshopGallery_3.webp";
+import galleryPhoto4 from "../../../../assets/Learning/WorkshopsPage/WorkshopGallery/WorkshopGallery_4.webp";
+import galleryPhoto5 from "../../../../assets/Learning/WorkshopsPage/WorkshopGallery/WorkshopGallery_5.webp";
+import galleryPhoto6 from "../../../../assets/Learning/WorkshopsPage/WorkshopGallery/WorkshopGallery_6.webp";
 
+/* In the order of the Assets files: photo 1 is the big one. */
 const PHOTOS = [
-  { image: handsOnPhoto, caption: "Students exploring a working prototype" },
-  { image: classroomPhoto, caption: "Explaining concepts in the classroom" },
-  { image: studentsSessionPhoto, caption: "Students during a hands-on session" },
-  { image: groupSessionPhoto, caption: "Workshop group after the session", place: "Chennai", cropTop: true },
-  { image: certificatePhotoOne, caption: "Certificate presentation" },
-  { image: certificatePhotoTwo, caption: "Recognising participants" },
+  { image: galleryPhoto1, caption: "Certificate presentation at a college workshop" },
+  { image: galleryPhoto2, caption: "A full auditorium for a ProJenius session" },
+  { image: galleryPhoto3, caption: "Ideas wall from a ProJenius workshop" },
+  { image: galleryPhoto4, caption: "Online session with students" },
+  { image: galleryPhoto5, caption: "Recognition at a college department", place: "Pottapalayam, Tamil Nadu", cropTop: true },
+  { image: galleryPhoto6, caption: "Young learners with the ProJenius IoT Learning Kit" },
 ];
 
 const VIDEOS = [
   // { youtubeId: "XXXXXXXXXXX", caption: "IoT workshop highlights", place: "College name" },
 ];
 
-// Photos dropped into src/assets/Workshops/Gallery/, captioned from the file name.
-const DROPPED_PHOTOS = Object.entries(
-  import.meta.glob("../../../../assets/Workshops/Gallery/*.{webp,jpg,jpeg,png,avif}", {
-    eager: true,
-    import: "default",
-  })
-)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([path, image]) => {
-    const words = path.split("/").pop().replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim();
-    return { image, caption: words.charAt(0).toUpperCase() + words.slice(1) };
-  });
-
 export const GALLERY_ITEMS = [
   ...PHOTOS.map((item) => ({ ...item, type: "photo" })),
-  ...DROPPED_PHOTOS.map((item) => ({ ...item, type: "photo" })),
   ...VIDEOS.map((item) => ({
     ...item,
     type: "video",

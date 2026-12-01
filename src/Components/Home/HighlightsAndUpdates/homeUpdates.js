@@ -1,8 +1,8 @@
 import { normalizeApiBase, resolveApiUrl } from "../../../utils/apiUrl.js";
-import newsImg from "../../../assets/Home/Optimized/hero-ai-event-960.webp";
-import coursesImg from "../../../assets/Home/Optimized/training-courses-737.webp";
-import workshopsImg from "../../../assets/Home/Optimized/training-workshops-800.webp";
-import startupImg from "../../../assets/Home/Optimized/hero-recognition-960.webp";
+import newsImg from "../../../assets/HomePage/HighlightsAndUpdates/HighlightsAndUpdates_1.webp";
+import coursesImg from "../../../assets/HomePage/HighlightsAndUpdates/HighlightsAndUpdates_2.webp";
+import workshopsImg from "../../../assets/HomePage/HighlightsAndUpdates/HighlightsAndUpdates_3.webp";
+import startupImg from "../../../assets/HomePage/HighlightsAndUpdates/HighlightsAndUpdates_4.webp";
 
 /* =============================================================================
    HOME UPDATES DATA

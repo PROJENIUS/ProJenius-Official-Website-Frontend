@@ -1,19 +1,18 @@
 ﻿import useJsonLd from "../../../../hooks/useJsonLd.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams, Link } from "react-router-dom";
 import "./ExploreOurCourses.css";
 
 import CourseDetail from "../CourseDetail/CourseDetail.jsx";
 import CoursesHero from "../CoursesHero/CoursesHero.jsx";
 import ProjeniusCourses from "../ProjeniusCourses/ProjeniusCourses.jsx";
 import { PRICE_RANGES } from "../ProjeniusCourses/catalogData.js";
-import ServiceFaq from "../../../Common/ServiceFaq/ServiceFaq.jsx";
+import ServiceFaq from "../../../Common/Sections/ServiceFaq/ServiceFaq.jsx";
 import { COURSE_FAQ } from "../CourseFaq/courseFaqData.jsx";
-import CourseReviews from "../CourseReviews/CourseReviews.jsx";
+import Reviews from "../Reviews/Reviews.jsx";
 import { api } from "../courseApi.js";
 
-const SITE_ORIGIN = (import.meta.env.VITE_SITE_URL || "https://pro-jenius-official-website-fronten.vercel.app").replace(/\/+$/, "");
-
+import { SITE_ORIGIN } from "../../../../utils/siteOrigin.js";
 /* =============================================================================
    COURSES — /services/courses and /services/courses/:slug
    List page (backgrounds alternate navy / light):
@@ -22,105 +21,12 @@ const SITE_ORIGIN = (import.meta.env.VITE_SITE_URL || "https://pro-jenius-offici
    Detail page: CourseDetail.
 
    All published courses are loaded once (the API allows up to 100 per
-   request) so search, filters, sorting and paging are instant. When the
-   course service is unreachable the offline list below is shown; it holds
-   no ratings or review counts.
+   request) so search, filters, sorting and paging are instant. Only real
+   courses from Admin -> Courses are shown: with none published the catalogue
+   says so (with next steps); if the service cannot be reached it shows an
+   error with Retry. An unknown course link shows "course not found".
    ============================================================================= */
 
-const FALLBACK_COURSES = [
-  {
-    _id: "fb-fsd",
-    slug: "full-stack-web-development",
-    title: "Full Stack Web Development",
-    category: "Software Development",
-    shortDescription: "Build modern end-to-end web applications with React, Node.js, Express, databases and real cloud deployments.",
-    badgeLabel: "Popular Track",
-    duration: "8 Weeks",
-    priceMinor: 1499900,
-    listPriceMinor: 2499900,
-    deliveryMode: "hybrid",
-    certificate: { available: true },
-    projects: [
-      { tag: "Full Stack", title: "E-commerce web application", description: "Build a shop with product pages, login, cart and order flow.", technologies: ["React", "Node.js", "MongoDB"] },
-      { tag: "Backend", title: "Task manager with login", description: "REST APIs with secure sign-in and a React front end.", technologies: ["Express", "JWT", "React"] },
-      { tag: "Deployment", title: "Deploy to the cloud", description: "Put your application live with a proper build and hosting setup.", technologies: ["Vercel", "AWS"] },
-    ],
-    curriculum: [
-      { module: "Frontend Engineering", topics: ["HTML5", "CSS3", "JavaScript ES6+", "React Hooks"] },
-      { module: "Backend & APIs", topics: ["Node.js", "Express", "REST APIs", "Auth JWT"] },
-      { module: "Databases & Cloud", topics: ["MongoDB", "PostgreSQL", "AWS / Vercel Deploy"] },
-    ],
-  },
-  {
-    _id: "fb-aiml",
-    slug: "ai-and-machine-learning-mastery",
-    title: "AI & Machine Learning Mastery",
-    category: "Artificial Intelligence",
-    shortDescription: "Master Python data science, neural networks, predictive modelling, and generative AI workflow integration.",
-    badgeLabel: "Trending",
-    duration: "10 Weeks",
-    priceMinor: 1899900,
-    listPriceMinor: 2999900,
-    deliveryMode: "hybrid",
-    certificate: { available: true },
-    projects: [
-      { tag: "Data Science", title: "Sales prediction model", description: "Clean a real dataset and predict future sales.", technologies: ["Python", "Pandas", "scikit-learn"] },
-      { tag: "Deep Learning", title: "Image classifier", description: "Train a model that recognises objects in photos.", technologies: ["Python", "PyTorch"] },
-      { tag: "AI Project", title: "Document Q&A chatbot", description: "A chatbot that answers questions from your own documents.", technologies: ["LLM APIs", "RAG"] },
-    ],
-    curriculum: [
-      { module: "Data Science with Python", topics: ["NumPy", "Pandas", "Matplotlib"] },
-      { module: "Machine Learning Algorithms", topics: ["Regression", "Classification", "Clustering"] },
-      { module: "Deep Learning & GenAI", topics: ["PyTorch Basics", "LLM APIs", "RAG Systems"] },
-    ],
-  },
-  {
-    _id: "fb-iot",
-    slug: "iot-embedded-systems-engineering",
-    title: "IoT & Embedded Systems Engineering",
-    category: "Hardware & IoT",
-    shortDescription: "Design connected smart hardware devices with ESP32, microcontrollers, sensor arrays and MQTT cloud telemetry.",
-    badgeLabel: "Hands-on Lab",
-    duration: "6 Weeks",
-    priceMinor: 1299900,
-    listPriceMinor: 1999900,
-    deliveryMode: "hybrid",
-    certificate: { available: true },
-    projects: [
-      { tag: "IoT", title: "Smart room monitor", description: "Read temperature and humidity and send them to the cloud.", technologies: ["ESP32", "Sensors", "MQTT"] },
-      { tag: "Dashboard", title: "Live sensor dashboard", description: "See your device data on a live web dashboard.", technologies: ["MQTT", "Dashboard"] },
-      { tag: "Embedded", title: "Automatic plant watering", description: "Water a plant when the soil gets dry.", technologies: ["ESP32", "Soil sensor", "Relay"] },
-    ],
-    curriculum: [
-      { module: "Microcontroller Fundamentals", topics: ["ESP32", "Arduino C++", "GPIO & Sensors"] },
-      { module: "IoT Protocols & Cloud", topics: ["MQTT", "HTTP Telemetry", "Dashboard Integration"] },
-      { module: "Hardware Prototyping", topics: ["Breadboarding", "Power Management", "Enclosure Integration"] },
-    ],
-  },
-  {
-    _id: "fb-uiux",
-    slug: "ui-ux-design-product-strategy",
-    title: "UI/UX Design & Product Strategy",
-    category: "Design & UX",
-    shortDescription: "Craft intuitive, accessible user interfaces and design systems with modern Figma workflows and user testing.",
-    badgeLabel: "Industry Standard",
-    duration: "6 Weeks",
-    priceMinor: 999900,
-    listPriceMinor: 1699900,
-    deliveryMode: "hybrid",
-    certificate: { available: true },
-    projects: [
-      { tag: "UX Research", title: "Mobile app redesign", description: "Research users and redesign a real app screen by screen.", technologies: ["Figma", "User research"] },
-      { tag: "UI Design", title: "Design system kit", description: "Colours, type and reusable components for a product.", technologies: ["Figma", "Components"] },
-      { tag: "Prototype", title: "Clickable prototype", description: "A working prototype tested with real users.", technologies: ["Figma", "Usability testing"] },
-    ],
-    curriculum: [
-      { module: "UX Research & Wireframing", topics: ["User Personas", "Journey Maps", "Low-fi Wireframes"] },
-      { module: "Visual Design & Systems", topics: ["Typography", "Color Systems", "Components & Variants"] },
-      { module: "Interactive Prototyping", topics: ["Smart Animate", "Usability Testing", "Dev Handoff"] },
-    ],
-  },
-];
 
 const FILTER_KEYS = ["q", "track", "level", "price", "sort", "page"];
 
@@ -151,28 +57,38 @@ export default function ExploreOurCourses() {
   const [courses, setCourses] = useState([]);
   const [course, setCourse] = useState(null);
   const [loadedKey, setLoadedKey] = useState("");
-  const requestKey = slug ? `slug:${slug}` : "list";
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const requestKey = `${slug ? `slug:${slug}` : "list"}#${attempt}`;
   const loading = loadedKey !== requestKey;
 
   useEffect(() => {
     let active = true;
+    let failed = false;
     /* The list is loaded on the detail page too, for "You may also like". */
-    const list = api("/?page=1&limit=100").then((data) => (data.items?.length ? data.items : FALLBACK_COURSES)).catch(() => FALLBACK_COURSES);
+    const list = api("/?page=1&limit=100").then((data) => data.items || []).catch(() => { failed = true; return []; });
     const detail = slug
       ? api(`/slug/${encodeURIComponent(slug)}`).then((data) => data.item).catch(() => null)
       : Promise.resolve(null);
     Promise.all([list, detail]).then(([items, item]) => {
       if (!active) return;
       setCourses(items);
-      if (slug) setCourse(item || items.find((c) => c.slug === slug) || FALLBACK_COURSES.find((c) => c.slug === slug) || FALLBACK_COURSES[0]);
+      setLoadError(failed);
+      if (slug) setCourse(item || items.find((c) => c.slug === slug) || null);
       setLoadedKey(requestKey);
     });
     return () => { active = false; };
   }, [slug, requestKey]);
 
+  const courseMissing = Boolean(slug) && !loading && !course;
   useEffect(() => {
-    document.title = slug && course ? `${course.title} | ProJenius Innovation Technology` : "Explore Courses | ProJenius Innovation Technology";
-  }, [slug, course]);
+    if (!slug) return;
+    if (course) document.title = `${course.title} | ProJenius`;
+    else if (courseMissing) {
+      document.title = "Course Not Found | ProJenius";
+      document.querySelector('meta[name="robots"]')?.setAttribute("content", "noindex,follow");
+    }
+  }, [slug, course, courseMissing]);
 
   /* Course data for Google (course rich results). */
   useJsonLd(slug && course ? {
@@ -228,7 +144,38 @@ export default function ExploreOurCourses() {
   }, [courses, filters]);
 
   if (slug) {
-    if (loading || !course) return <div className="explore-page"><div className="wrap"><p role="status">Loading course…</p></div></div>;
+    if (courseMissing) {
+      return (
+        <section className="pjcc pjcc--missing" aria-labelledby="course-missing-title">
+          <div className="pjds-container pjcc__empty">
+            <h1 id="course-missing-title" className="pjcc__empty-title">
+              {loadError ? "We couldn’t load this course." : "This course isn’t available."}
+            </h1>
+            <p>
+              {loadError
+                ? "The course service did not respond. Check your internet connection and try again."
+                : "It may have ended or the link may be wrong. See the courses open now, or ask us about it."}
+            </p>
+            <div className="pjcc__empty-actions">
+              {loadError && <button type="button" className="pjcc__clear pjcc__clear--solid" onClick={() => setAttempt((n) => n + 1)}>Try again</button>}
+              <Link className="pjcc__clear pjcc__clear--solid" to="/services/courses">See all courses</Link>
+              <Link className="pjcc__request" to="/contact?type=course#pj-contact-help">Ask about this course</Link>
+            </div>
+            {courses.length > 0 && (
+              <div className="pjcc__open-list">
+                <p className="pjcc__available-title">Courses open now</p>
+                <ul>
+                  {courses.slice(0, 6).map((c) => (
+                    <li key={c._id || c.slug}><Link to={`/services/courses/${encodeURIComponent(c.slug)}`}>{c.title}</Link></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    }
+    if (loading) return <div className="explore-page"><div className="wrap"><p role="status">Loading course…</p></div></div>;
     return <CourseDetail key={course._id} course={course} related={relatedCourses(courses, course)} onBack={() => navigate("/services/courses")} />;
   }
 
@@ -241,6 +188,8 @@ export default function ExploreOurCourses() {
       />
       <ProjeniusCourses
         loading={loading}
+        error={loadError}
+        onRetry={() => setAttempt((n) => n + 1)}
         courses={courses}
         results={results}
         filters={filters}
@@ -255,7 +204,7 @@ export default function ExploreOurCourses() {
         askTo="/contact?type=course&from=courses-faq"
         lead="Not sure which course fits you, or have a doubt before you enrol? Ask us directly."
       />
-      <CourseReviews courses={courses} />
+      <Reviews courses={courses} />
     </>
   );
 }

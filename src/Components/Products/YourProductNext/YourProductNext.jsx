@@ -3,7 +3,7 @@ import { ArrowRight, Building2, GraduationCap, MessageCircle, Rocket } from "luc
 
 import TypedPhrase from "../../Common/TypedPhrase/TypedPhrase.jsx";
 import SectionTitleLine from "../../Common/SectionTitleLine/SectionTitleLine.jsx";
-import { SERVICE_ROUTES } from "../../Solutions/Shared/serviceLinks.js";
+import { SERVICE_ROUTES } from "../../Common/serviceLinks.js";
 import { whatsappHref } from "../../../utils/whatsapp.js";
 import "./YourProductNext.css";
 

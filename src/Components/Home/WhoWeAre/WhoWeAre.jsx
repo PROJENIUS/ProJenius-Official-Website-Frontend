@@ -5,8 +5,8 @@ import { BrainCircuit, Boxes, GraduationCap, RadioTower } from "lucide-react";
 import "./WhoWeAre.css";
 import { WHO_WE_ARE_STATS, WHO_WE_ARE_VIDEO_TITLE, WHO_WE_ARE_VIDEO_URL } from "./whoWeAreConfig.js";
 
-import mainImage from "../../../assets/Home/Optimized/who-we-are-main-452.webp";
-import secondImage from "../../../assets/Home/Optimized/who-we-are-lab-800.webp";
+import mainImage from "../../../assets/HomePage/WhoWeAre/WhoWeAre_1.webp";
+import secondImage from "../../../assets/HomePage/WhoWeAre/WhoWeAre_2.webp";
 
 /* =============================================================================
    WHO WE ARE — the previous homepage layout, restored:
@@ -91,10 +91,9 @@ function TypingLine({ active }) {
 
   return (
     <span className="pjh-about__typed">
-      <span className="pjds-sr-only">{TYPING_TEXTS.join(", ")}</span>
-      <span className="pjh-about__typed-text" aria-hidden="true">
-        {shown}
-        {!reduce && <span className="pjh-about__cursor">|</span>}
+      <span className="pjds-sr-only">{" "}{TYPING_TEXTS[0]}</span>
+      <span className="pjh-about__typed-text" aria-hidden="true" data-ctext={shown}>
+        {!reduce && <span className="pjh-about__cursor" data-ctext="|" />}
       </span>
     </span>
   );

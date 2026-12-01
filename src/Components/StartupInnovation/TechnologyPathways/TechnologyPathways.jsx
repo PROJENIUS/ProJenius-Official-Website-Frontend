@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 import TypedPhrase from "../../Common/TypedPhrase/TypedPhrase.jsx";
 import SectionTitleLine from "../../Common/SectionTitleLine/SectionTitleLine.jsx";
-import { SERVICE_ROUTES } from "../../Solutions/Shared/serviceLinks.js";
+import { SERVICE_ROUTES } from "../../Common/serviceLinks.js";
 import "./TechnologyPathways.css";
 
 /* =============================================================================

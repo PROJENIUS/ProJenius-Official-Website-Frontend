@@ -4,10 +4,12 @@ import { ArrowUpRight } from "lucide-react";
 
 import "./OurTrainingProgram.css";
 
-import coursesImage from "../../../assets/Home/Optimized/training-courses-737.webp";
-import internshipsImage from "../../../assets/Home/Optimized/training-internships-739.webp";
-import workshopsImage from "../../../assets/Home/Optimized/training-workshops-800.webp";
-import careerImage from "../../../assets/career-guidance/everything-you-need/everything-you-need2.jpg";
+import trainingImage1 from "../../../assets/HomePage/OurTrainingProgram/OurTrainingProgram_1.webp";
+import trainingImage2 from "../../../assets/HomePage/OurTrainingProgram/OurTrainingProgram_2.webp";
+import trainingImage3 from "../../../assets/HomePage/OurTrainingProgram/OurTrainingProgram_3.webp";
+import trainingImage4 from "../../../assets/HomePage/OurTrainingProgram/OurTrainingProgram_4.webp";
+import trainingImage5 from "../../../assets/HomePage/OurTrainingProgram/OurTrainingProgram_5.webp";
+import trainingImage6 from "../../../assets/HomePage/OurTrainingProgram/OurTrainingProgram_6.webp";
 
 const PROGRAMS = [
   {
@@ -15,82 +17,62 @@ const PROGRAMS = [
     label: "Future Ready",
     to: "/services/career-guidance",
     shape: "tall",
-    image: careerImage,
-    alt: "Learners receiving guidance for their technology careers",
+    image: trainingImage1,
+    alt: "A ProJenius mentor speaking to a full classroom of students",
   },
   {
     title: "Mentoring Program",
     label: "Skill Growth",
     to: "/services/courses",
     shape: "wide",
-    image: coursesImage,
-    alt: "Learners building practical skills at shared workstations",
+    image: trainingImage2,
+    alt: "Students listening to a ProJenius session in a classroom",
   },
   {
     title: "IoT Workshop",
     label: "Smart Innovation",
     to: "/workshop",
     shape: "standard",
-    image: workshopsImage,
-    alt: "ProJenius IoT workshop introducing connected technologies",
+    image: trainingImage3,
+    alt: "A learner joining an online ProJenius session on a laptop",
   },
   {
     title: "Industry Internships",
     label: "Real Experience",
     to: "/services/internship",
     shape: "standard",
-    image: internshipsImage,
-    alt: "Interns and mentors working with robotics and electronics",
+    image: trainingImage4,
+    alt: "Interns working on laptops and hardware with ProJenius mentors",
   },
   {
     title: "Programming Workshop",
     label: "Coding Skills",
     to: "/workshop",
     shape: "wide",
-    image: coursesImage,
-    alt: "Students learning programming through a practical project",
+    image: trainingImage5,
+    alt: "Students coding together on laptops during a workshop",
   },
   {
     title: "Placement Support",
     label: "Career Launch",
     to: "/services/career-guidance",
     shape: "standard",
-    image: careerImage,
-    alt: "A mentor helping a learner plan their next career step",
+    image: trainingImage6,
+    alt: "A speaker at a one-week skill development training programme",
   },
 ];
 
 const TRAINING_CATEGORIES = [
-  { name: "Career Development", folder: "CareerDevelopment" },
-  { name: "Practical Learning", folder: "PracticalLearning" },
-  { name: "Hands-On Training", folder: "HandsOnTraining" },
-  { name: "Industry Internships", folder: "IndustryInternships" },
-  { name: "Technology Workshops", folder: "TechnologyWorkshops" },
+  { name: "Career Development" },
+  { name: "Practical Learning" },
+  { name: "Hands-On Training" },
+  { name: "Industry Internships" },
+  { name: "Technology Workshops" },
 ];
-const IMAGES_PER_CATEGORY = 5;
 const TYPE_SPEED = 72;
 const DELETE_SPEED = 36;
 const HOLD_AFTER_TYPING = 1500;
 const PAUSE_AFTER_DELETING = 350;
-
-// Category images live in src/assets/Home/TrainingProgram/<Folder>/<Folder>_<1-5>.webp.
-// Vite includes only files that exist, so a missing image falls back to the card's
-// own existing image instead of producing a broken import.
-const TRAINING_IMAGES = import.meta.glob(
-  "../../../assets/Home/TrainingProgram/*/*.webp",
-  { eager: true, import: "default", query: "?url" },
-);
-
-function getCategoryImage(category, imageNumber) {
-  const path = `../../../assets/Home/TrainingProgram/${category.folder}/${category.folder}_${imageNumber}.webp`;
-  return TRAINING_IMAGES[path];
-}
-
-/* Cards 1-5 show the active category's images 1-5; any further card keeps its own image. */
-function getCardImage(category, program, index) {
-  if (index >= IMAGES_PER_CATEGORY) return program.image;
-  return getCategoryImage(category, index + 1) ?? program.image;
-}
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
@@ -157,14 +139,11 @@ export default function OurTrainingProgram() {
           </p>
           <h2 id="pjh-training-title" className="pjh-training__title" data-reveal="up" data-reveal-delay="1">
             <span className="pjh-training__title-static">Build Skills Through</span>
-            <span className="pjds-sr-only">
-              {TRAINING_CATEGORIES.map((item) => item.name).join(", ")}
-            </span>
+            <span className="pjds-sr-only"> Real-World Technology Programs</span>
             <span className="pjh-training__title-rotator" aria-hidden="true">
-              <span className="pjh-training__title-measure">Technology Workshops</span>
-              <span className="pjh-training__title-typed">
-                {visiblePhrase}
-                {!reduceMotion && <span className="pjh-training__cursor">|</span>}
+              <span className="pjh-training__title-measure" data-ctext="Technology Workshops" />
+              <span className="pjh-training__title-typed" data-ctext={visiblePhrase}>
+                {!reduceMotion && <span className="pjh-training__cursor" data-ctext="|" />}
               </span>
             </span>
           </h2>
@@ -188,8 +167,7 @@ export default function OurTrainingProgram() {
               <span className="pjh-training__card">
                 <img
                   className="pjh-training__image"
-                  key={getCardImage(category, program, index)}
-                  src={getCardImage(category, program, index)}
+                  src={program.image}
                   alt={program.alt}
                   loading="lazy"
                   decoding="async"

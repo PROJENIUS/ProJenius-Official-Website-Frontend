@@ -26,10 +26,10 @@ const GOOGLE_REVIEWS_URL =
     "https://www.google.com/maps/place/data=!4m2!3m1!1s0x3b00cfb5c8f13bb3:0xc245f4db34baf398";
 
 const storyHighlights = [
-    { title: "Intern Testimonials", Icon: MessageCircle, href: "#student-stories" },
+    { title: "Intern Testimonials", Icon: MessageCircle, href: "/about#testimonials-section" },
     { title: "Student Reviews", Icon: Star, href: GOOGLE_REVIEWS_URL, external: true },
     { title: "Placement Achievements", Icon: Trophy },
-    { title: "Student Videos", Icon: PlayCircle, href: "#student-stories" },
+    { title: "Student Videos", Icon: PlayCircle },
 ];
 
 const successStats = [

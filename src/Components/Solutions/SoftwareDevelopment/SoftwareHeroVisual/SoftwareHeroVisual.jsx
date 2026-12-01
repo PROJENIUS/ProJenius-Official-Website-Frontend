@@ -1,18 +1,18 @@
 import { LayoutDashboard, MonitorSmartphone } from "lucide-react";
 
-import waterMonitoringImage from "../../../../assets/Home/OurProjects/OurProjects_4.webp";
-import roadSafetyImage from "../../../../assets/Home/OurProjects/OurProjects_5.webp";
+import waterMonitoringImage from "../../../../assets/Solutions/SoftwareDevelopmentPage/SoftwareDevelopmentHero/SoftwareDevelopmentHero_2.webp";
+import roadSafetyImage from "../../../../assets/Solutions/SoftwareDevelopmentPage/SoftwareDevelopmentHero/SoftwareDevelopmentHero_3.webp";
 import "./SoftwareHeroVisual.css";
 
 /* =============================================================================
-   SOFTWARE HERO VISUAL — two real ProJenius web applications in browser
-   frames (the same project screenshots listed in the homepage Projects
-   section: AI-Based Water Quality Monitoring and IRADERS road safety).
+   SOFTWARE HERO VISUAL — two website screenshots in browser frames
+   (Assets software-hero-screen-1 and -2: PSNA Technology Foundation and
+   the TEXX clothing shop). Admin → Page Heroes can replace them.
    ============================================================================= */
 
 const DEFAULT_SCREENS = [
-  { image: waterMonitoringImage, alt: "Screenshot of the AI-Powered Water Health Monitoring web application built by ProJenius" },
-  { image: roadSafetyImage, alt: "Screenshot of the IRADERS emergency response web application built by ProJenius" },
+  { image: waterMonitoringImage, alt: "Screenshot of the PSNA Technology Foundation website" },
+  { image: roadSafetyImage, alt: "Screenshot of the TEXX clothing shop website" },
 ];
 
 export default function SoftwareHeroVisual({ screens = DEFAULT_SCREENS }) {

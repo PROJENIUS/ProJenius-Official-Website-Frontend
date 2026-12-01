@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
-import { buildSiteLinks, buildSitemap, ROUTE_TITLES, SITE_PAGES, SITE_SECTIONS } from "../src/siteLinks.js";
+import { buildSiteLinks, buildSitemap, ROUTE_TITLES, SITE_PAGES, SITE_SECTIONS, ROUTE_DESCRIPTIONS } from "../src/siteLinks.js";
 
 const SRC = new URL("../src/", import.meta.url);
 // Same rule the backend uses for admin button links.
@@ -19,7 +19,8 @@ async function sourceFiles(dir) {
 test("every fixed route in App.jsx is listed in siteLinks.js", async () => {
   const app = await readFile(new URL("App.jsx", SRC), "utf8");
   const routes = [...app.matchAll(/<Route path="([^"]+)"/g)].map((match) => match[1]);
-  const fixed = routes.filter((path) => !path.includes(":") && path !== "*" && path !== "/blog");
+  // Dynamic (":slug") and catch-all ("*", "/old/*" redirects) routes are not pages of their own.
+  const fixed = routes.filter((path) => !path.includes(":") && !path.includes("*") && path !== "/blog");
   const listed = new Set(SITE_PAGES.map((page) => page.path));
   const missing = fixed.filter((path) => !listed.has(path));
   assert.deepEqual(missing, [], `Add these pages to src/siteLinks.js: ${missing.join(", ")}`);
@@ -49,6 +50,15 @@ test("sitemap and titles come from the same list", () => {
   assert.match(sitemap, /<loc>https:\/\/example\.test\/about<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/example\.test\/incubate\/apply<\/loc>/);
   assert.doesNotMatch(sitemap, /newsletter/);
-  assert.equal(ROUTE_TITLES["/about"], "About Us | ProJenius Innovation Technology");
+  assert.equal(ROUTE_TITLES["/about"], "About ProJenius | Technology Company in Madurai");
   assert.equal(ROUTE_TITLES["/"], "Software, IoT & Embedded Company in Madurai | ProJenius");
+});
+
+test("every indexed page has a search-length title and description", () => {
+  for (const page of SITE_PAGES.filter((p) => p.sitemap)) {
+    const title = ROUTE_TITLES[page.path];
+    const description = ROUTE_DESCRIPTIONS[page.path];
+    assert.ok(title && title.length <= 60, `${page.path}: title "${title}" (${title?.length}) must be 1–60 characters`);
+    assert.ok(description && description.length >= 110 && description.length <= 160, `${page.path}: description (${description?.length}) must be 110–160 characters`);
+  }
 });

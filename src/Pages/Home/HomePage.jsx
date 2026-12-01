@@ -1,7 +1,6 @@
 import { useRef } from "react";
 
 import useScrollReveal from "../../hooks/useScrollReveal.js";
-import useMetaDescription from "../../hooks/useMetaDescription.js";
 import "../../styles/pages/HomePage.css";
 
 import HomeHero from "../../Components/Home/HomeHero/HomeHero.jsx";
@@ -12,7 +11,7 @@ import HighlightsAndUpdates from "../../Components/Home/HighlightsAndUpdates/Hig
 import ProductsAndInnovations from "../../Components/Home/ProductsAndInnovations/ProductsAndInnovations.jsx";
 import OurProjects from "../../Components/Home/OurProjects/OurProjects.jsx";
 import AchievementsAndRecognition from "../../Components/Home/AchievementsAndRecognition/AchievementsAndRecognition.jsx";
-import ContactSection from "../../Components/Home/ContactSection/ContactSection.jsx";
+import LetsConnect from "../../Components/Home/LetsConnect/LetsConnect.jsx";
 
 /* Homepage flow: Hero → Who We Are → Services → Training → Highlights & Updates
    → Products & Innovations → Projects → Achievements → Let's Work Together
@@ -20,7 +19,6 @@ import ContactSection from "../../Components/Home/ContactSection/ContactSection.
    [data-reveal] element on the page (see useScrollReveal). */
 export default function Home() {
     const pageRef = useRef(null);
-    useMetaDescription("ProJenius in Madurai builds software, IoT and embedded systems, PCBs and prototypes, and runs hands-on courses, internships and workshops for students.");
     useScrollReveal(pageRef);
 
     return (
@@ -33,7 +31,7 @@ export default function Home() {
             <ProductsAndInnovations />
             <OurProjects />
             <AchievementsAndRecognition />
-            <ContactSection />
+            <LetsConnect />
         </main>
     );
 }

@@ -1,4 +1,4 @@
-import CinematicHero from "../../Common/CinematicHero/CinematicHero.jsx";
+import CinematicHero from "../../Common/Sections/CinematicHero/CinematicHero.jsx";
 import usePageHero from "../../../pageHeroes/usePageHero.js";
 import { accentProp, HERO_DEFAULTS } from "../../../pageHeroes/heroDefaults.js";
 
@@ -14,7 +14,7 @@ export default function AboutHero() {
       description={hero.description}
       primary={hero.primary}
       secondary={hero.secondary}
-      cards={hero.cards}
+      cards={hero.cards?.length >= 3 ? hero.cards : HERO_DEFAULTS.about.cards}
       className="pja-hero"
     />
   );

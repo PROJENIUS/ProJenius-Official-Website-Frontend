@@ -70,9 +70,9 @@ function UpdatesTypingLine({ phrase }) {
 
   return (
     <span className="pjh-updates__typed">
-      <span className="pjh-updates__typed-text">
-        {reduce ? phrase : shown}
-        <span className="pjh-updates__cursor" aria-hidden="true">|</span>
+      <span className="pjds-sr-only">{phrase}</span>
+      <span className="pjh-updates__typed-text" aria-hidden="true" data-ctext={reduce ? phrase : shown}>
+        <span className="pjh-updates__cursor" data-ctext="|" />
       </span>
     </span>
   );

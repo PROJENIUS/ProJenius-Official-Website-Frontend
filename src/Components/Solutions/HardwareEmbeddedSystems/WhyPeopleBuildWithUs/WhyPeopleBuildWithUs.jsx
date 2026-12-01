@@ -4,8 +4,8 @@ import { ArrowRight, Check } from "lucide-react";
 
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
-import { SERVICE_ROUTES, contactLink } from "../../Shared/serviceLinks.js";
-import { PROJECTS } from "../../../Common/ProjectShowcase/projects.js";
+import { SERVICE_ROUTES, contactLink } from "../../../Common/serviceLinks.js";
+import { PROJECTS } from "../../../Common/Sections/ProjectShowcase/projects.js";
 import "./WhyPeopleBuildWithUs.css";
 
 /* =============================================================================

@@ -591,42 +591,21 @@ article > section:nth-of-type(odd) .pjds-eyebrow,
 }
 
 /* =============================================================================
-   LAST SECTION BEFORE THE FOOTER: never navy.
-   The footer is navy, so when a page's last section would also be navy it
-   becomes white instead (like the homepage contact section), and the dark
-   cards inside it stay dark. The light colour tokens are restored for the
-   section, and the dark ones again inside its dark cards.
+   LAST SECTION BEFORE THE FOOTER
+   The cadence stays strict to the end (navy / light / navy ...). When the
+   last section is navy, a cyan hairline separates it from the navy footer,
+   and the dark cards inside it get a lighter navy surface and a cyan edge
+   so they still stand out.
    ============================================================================= */
 main > section:nth-of-type(odd):last-of-type {
-  background-color: #ffffff !important;
-  color: #071426;
-  --pjds-bg-a: #ffffff;
-  --pjds-text: #071426;
-  --pjds-text-muted: #526b7d;
-  --pjds-text-subtle: #6c8299;
-  --pjds-surface: #ffffff;
-  --pjds-surface-muted: #eef3f9;
-  --pjds-border: rgba(7, 20, 38, 0.12);
-  --pjds-border-strong: rgba(7, 20, 38, 0.22);
+  border-bottom: 1px solid rgba(32, 200, 245, 0.22);
 }
 
-main > section:nth-of-type(odd):last-of-type .pjds-eyebrow:not(:is(.pjsv-cta__card, .contact-cta-card, .pj-internship-ready-container) *) {
-  border-color: #0478a8;
-  color: #0478a8;
-  background: rgba(4, 120, 168, 0.08);
+main > section:nth-of-type(odd):last-of-type :is(.pjsv-cta__card, .pj-internship-ready-container, .pjcgc__card, .pjni-enquiry__card) {
+  background: linear-gradient(160deg, #12325a 0%, #0c2340 100%);
+  border: 1px solid rgba(32, 200, 245, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
-
-main > section:nth-of-type(odd):last-of-type :is(.pjsv-cta__card, .contact-cta-card, .pj-internship-ready-container) {
-  color: #ffffff;
-  --pjds-text: #ffffff;
-  --pjds-text-muted: #a0b3c6;
-  --pjds-text-subtle: #7b93ab;
-  --pjds-surface: #0c2340;
-  --pjds-surface-muted: #071426;
-  --pjds-border: rgba(32, 200, 245, 0.18);
-  --pjds-border-strong: rgba(32, 200, 245, 0.35);
-}
-
 
 /* =============================================================================
    FIRST SCREEN SHOWS AT ONCE
@@ -639,4 +618,14 @@ main > section:first-of-type [data-reveal]:not([data-revealed]) {
   opacity: 1 !important;
   transform: none !important;
   transition: none !important;
+}
+
+/* =============================================================================
+   CSS-DRAWN TEXT — typed headings
+   Typing effects draw their animated letters, cursor and layout sizer from
+   data-ctext, so the heading's real text (what Google, AI answers and screen
+   readers read) is one clean phrase with no repeats.
+   ============================================================================= */
+[data-ctext]::before {
+  content: attr(data-ctext);
 }
