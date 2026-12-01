@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
-import { GOOGLE_REVIEWS_URL, fetchGoogleReviews, readCachedReviews } from "../../../About/Testimonials/googleReviews.js";
 import { API, apiUrl } from "../courseApi.js";
 import "./Reviews.css";
 
@@ -11,10 +10,11 @@ import "./Reviews.css";
    REVIEWS — section after the FAQ on the Courses page.
    Sliding card carousel (swipe, arrows, dots, slow autoplay that pauses on
    hover / focus / off screen / "reduce motion").
-   Where the reviews come from, first that has any:
-     1. Admin → Learner Reviews (published ones, in their Order)
+   Course reviews only (no Google reviews: those cover internships and
+   projects too). Where they come from, first that has any:
+     1. Admin → Course Reviews (published ones, in their Order)
      2. Published reviews saved on individual courses
-     3. ProJenius's Google reviews, clearly labelled as Google reviews
+   With none published, the section is not shown.
    ============================================================================= */
 
 const AUTOPLAY_MS = 5500;
@@ -80,7 +80,7 @@ function ReviewCard({ review }) {
       </header>
       <div className="pjcr__meta">
         <Stars rating={review.rating} />
-        <span>{review.source === "google" ? "Google review" : review.date}</span>
+        <span>{review.date}</span>
       </div>
       <p ref={textRef} className={`pjcr__text${open ? " is-open" : ""}`}>{review.text}</p>
       {(long || open) && (
@@ -117,23 +117,11 @@ export default function Reviews({ courses = [] }) {
         photo: r.photoUrl,
       }))), [courses]);
 
-  const own = learner.items.length ? learner.items : courseReviews;
-  const useOwn = own.length > 0;
-
-  /* 3. Google reviews (only when there are none of our own) */
-  const [google, setGoogle] = useState(readCachedReviews);
-  useEffect(() => {
-    if (useOwn || learner.status === "loading") return undefined;
-    const controller = new AbortController();
-    fetchGoogleReviews(controller.signal).then(setGoogle).catch(() => {});
-    return () => controller.abort();
-  }, [useOwn, learner.status]);
-
-  const reviews = useOwn ? own : google.reviews.map((r) => ({ ...r, photo: r.profilePhotoUrl, source: "google" }));
-  const average = useOwn
-    ? Math.round((own.reduce((n, r) => n + r.rating, 0) / own.length) * 10) / 10
-    : google.rating;
-  const total = useOwn ? own.length : google.totalReviews;
+  const reviews = learner.items.length ? learner.items : courseReviews;
+  const average = reviews.length
+    ? Math.round((reviews.reduce((n, r) => n + r.rating, 0) / reviews.length) * 10) / 10
+    : 0;
+  const total = reviews.length;
   const averageText = Number.isFinite(Number(average)) ? Number(average).toFixed(1) : "";
 
   /* ---- Carousel ---- */
@@ -191,10 +179,10 @@ export default function Reviews({ courses = [] }) {
       <div className="pjds-container">
         <div className="pjcr__top">
           <header className="pjcr__head">
-            <p className="pjds-eyebrow" data-reveal="up">{useOwn ? "Student Reviews" : "Reviews"}</p>
+            <p className="pjds-eyebrow" data-reveal="up">Course Reviews</p>
             <h2 id="pjcr-title" className="pjcr__title" data-reveal="up" data-reveal-delay="1">
-              {useOwn ? "What Our " : "What People Say "}
-              <TypedPhrase phrases={useOwn ? ["Students Say.", "Learners Say."] : ["About ProJenius.", "About Our Team."]} />
+              {"What Our "}
+              <TypedPhrase phrases={["Students Say.", "Learners Say."]} />
             </h2>
             <SectionTitleLine />
           </header>
@@ -203,14 +191,8 @@ export default function Reviews({ courses = [] }) {
             <strong>{averageText}</strong>
             <span>
               <Stars rating={average} />
-              <small>{useOwn ? `${total} ${total === 1 ? "review" : "reviews"} from our learners` : `${total} Google reviews`}</small>
+              <small>{`${total} ${total === 1 ? "review" : "reviews"} from our course learners`}</small>
             </span>
-            {!useOwn && (
-              <a href={google.url || GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">
-                Read on Google <ArrowUpRight size={16} aria-hidden="true" />
-                <span className="pjcr__sr"> (opens in a new tab)</span>
-              </a>
-            )}
           </div>
         </div>
 
