@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Maximize2, Play, X } from "lucide-react";
 
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
 import { GALLERY_ITEMS } from "./galleryData.js";
-import "./WorkshopGallery.css";
+import "./WorkshopGallery.css";
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
 
 /* =========================================================
@@ -121,7 +121,7 @@ export default function WorkshopGallery() {
                   setOpenIndex(index);
                 }}
               >
-                <img src={item.image} alt="" loading="lazy" decoding="async" />
+                <img src={item.image} alt="" loading="eager" decoding="async" />
                 <span className="wg-tile__shade" aria-hidden="true" />
                 {item.type === "video" ? (
                   <span className="wg-tile__play" aria-hidden="true"><Play size={26} fill="currentColor" /></span>

@@ -223,7 +223,7 @@ export default function OurProjects() {
                         src={project.image}
                         alt={project.alt || project.title}
                         className="pjh-proj3d__img"
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                       />
                       <div className="pjh-proj3d__category-badge">

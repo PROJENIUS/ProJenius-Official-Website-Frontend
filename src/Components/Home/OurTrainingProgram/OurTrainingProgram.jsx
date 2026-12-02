@@ -169,7 +169,7 @@ export default function OurTrainingProgram() {
                   className="pjh-training__image"
                   src={program.image}
                   alt={program.alt}
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   fetchPriority="low"
                 />

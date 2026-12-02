@@ -54,7 +54,7 @@ export default function IncubateAtProjenius() {
         <ul className="pjsuI__grid">
           {FACILITIES.map(({ id, Icon, title, image }, index) => (
             <li key={id} className="pjsuI__tile" data-reveal="up" data-reveal-delay={String((index % 3) + 1)}>
-              {image && <img src={image} alt="" loading="lazy" decoding="async" />}
+              {image && <img src={image} alt="" loading="eager" decoding="async" />}
               <span className="pjsuI__tile-label">
                 <span className="pjsuI__tile-icon" aria-hidden="true"><Icon size={16} strokeWidth={2.2} /></span>
                 {title}

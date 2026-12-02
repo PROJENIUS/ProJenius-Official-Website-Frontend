@@ -104,7 +104,7 @@ export default function ProjectShowcase({
               <li key={project.id} className="pj-projects__card">
                 <div className="pj-projects__media">
                   {project.image ? (
-                    <img src={project.image} alt={project.confidential ? "" : project.alt || name} loading="lazy" decoding="async" />
+                    <img src={project.image} alt={project.confidential ? "" : project.alt || name} loading="eager" decoding="async" />
                   ) : (
                     <span className="pj-projects__placeholder" aria-hidden="true">
                       <project.Icon size={44} strokeWidth={1.6} />

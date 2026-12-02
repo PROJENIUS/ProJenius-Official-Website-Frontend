@@ -48,7 +48,7 @@ export function CourseCard({ item }) {
     <article className="pjcc-card">
       <Link to={href} className="pjcc-card__media" tabIndex={-1} aria-hidden="true">
         {cover ? (
-          <img src={cover} alt="" loading="lazy" onError={(e) => { e.currentTarget.hidden = true; }} />
+          <img src={cover} alt="" loading="eager" onError={(e) => { e.currentTarget.hidden = true; }} />
         ) : (
           <span className="pjcc-card__art">{trackIcon(item.category, { size: 40, strokeWidth: 1.6 })}</span>
         )}

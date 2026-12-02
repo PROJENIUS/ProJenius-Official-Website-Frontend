@@ -50,7 +50,7 @@ function TechRow({ items, reverse = false }) {
                     <ul key={copy} className="pj-internship-tech__list" aria-hidden={copy > 0 ? "true" : undefined}>
                         {items.map((technology) => (
                             <li key={technology.name} className="pj-internship-tech__card">
-                                <img className="pj-internship-tech__logo" src={technology.logo} alt="" width="32" height="32" loading="lazy" decoding="async" />
+                                <img className="pj-internship-tech__logo" src={technology.logo} alt="" width="32" height="32" loading="eager" decoding="async" />
                                 <span className="pj-internship-tech__name">{technology.name}</span>
                             </li>
                         ))}

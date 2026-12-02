@@ -98,7 +98,7 @@ function WhatsAppLink({ product }) {
    exists. The stage copy is decorative; the list copy carries the alt text. */
 function ProductVisual({ product, decorative = false }) {
   if (product.image) {
-    return <img src={product.image} alt={decorative ? "" : product.alt} loading="lazy" decoding="async" />;
+    return <img src={product.image} alt={decorative ? "" : product.alt} loading="eager" decoding="async" />;
   }
 
   return (

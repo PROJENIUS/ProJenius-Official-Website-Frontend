@@ -14,7 +14,7 @@ import "./BuiltWithUs.css";
    ============================================================================= */
 
 /* Projects with the clearest photos first */
-const FIRST = ["water-quality", "road-hazard", "follower-robot"];
+const FIRST = ["road-hazard", "smart-robot-car", "robotic-arm"];
 
 export default function BuiltWithUs() {
   const all = projectsFor("prototyping");
@@ -57,7 +57,7 @@ export default function BuiltWithUs() {
             <li key={project.id} className="pjrpP__card" data-reveal="up" data-reveal-delay={String((index % 3) + 1)}>
               <div className="pjrpP__media">
                 {project.image ? (
-                  <img src={project.image} alt={project.alt || project.title} loading="lazy" decoding="async" />
+                  <img src={project.image} alt={project.alt || project.title} loading="eager" decoding="async" />
                 ) : (
                   <span className="pjrpP__placeholder" aria-hidden="true"><project.Icon size={40} strokeWidth={1.6} /></span>
                 )}

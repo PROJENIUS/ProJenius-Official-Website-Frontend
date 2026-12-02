@@ -16,10 +16,33 @@ export default function MobileStickyCta() {
 
   useEffect(() => {
     if (hidden) return undefined;
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.6);
-    onScroll();
+    /* Like the navbar: hidden while reading (scrolling down), shown when the
+       visitor scrolls up, and never over the footer (it has the same
+       contact options). */
+    let lastY = window.scrollY;
+    let frame = 0;
+    let footerInView = false;
+    const footer = document.querySelector("footer");
+    const footerObserver = footer && typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver(([entry]) => { footerInView = entry.isIntersecting; if (footerInView) setVisible(false); }, { threshold: 0 })
+      : null;
+    if (footer) footerObserver?.observe(footer);
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const delta = y - lastY;
+      if (Math.abs(delta) < 6) return;
+      lastY = y;
+      setVisible(!footerInView && y > window.innerHeight * 0.6 && delta < 0);
+    };
+    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(update); };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+      footerObserver?.disconnect();
+      setVisible(false);
+    };
   }, [hidden, pathname]);
 
   if (hidden) return null;

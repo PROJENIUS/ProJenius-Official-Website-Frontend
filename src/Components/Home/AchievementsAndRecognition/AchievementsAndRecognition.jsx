@@ -178,7 +178,7 @@ export default function AchievementsAndRecognition() {
               data-reveal-delay={String(index + 1)}
             >
               <button type="button" className="pjh-achievements__tile" onClick={(event) => openViewer(slideIndex + index, event)} aria-label={`View photo: ${item.title}`}>
-                <img key={item.id} src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+                <img key={item.id} src={item.src} alt={item.alt} loading="eager" decoding="async" />
                 <div key={`${item.id}-caption`} className="pjh-achievements__overlay">
                   <span className="pjh-achievements__chip">
                     {index === 0 && <Award size={14} aria-hidden="true" />}

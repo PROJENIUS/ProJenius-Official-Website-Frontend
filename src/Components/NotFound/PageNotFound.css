@@ -110,3 +110,6 @@
     transition: none;
   }
 }
+
+/* Width includes padding and border, so full-width buttons fit on phones. */
+.pj-not-found__button { box-sizing: border-box; max-width: 100%; }

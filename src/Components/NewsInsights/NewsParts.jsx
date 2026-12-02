@@ -9,7 +9,7 @@ import { TYPE_LABEL, articleHref, assetUrl, coverAlt, coverOf, formatDate } from
    ============================================================================= */
 
 /* Cover image; without one (or if it fails) a branded navy panel. */
-export function Cover({ item, className = "", loading = "lazy" }) {
+export function Cover({ item, className = "", loading = "eager" }) {
   const [failed, setFailed] = useState(false);
   const reference = coverOf(item);
   if (!reference || failed) {

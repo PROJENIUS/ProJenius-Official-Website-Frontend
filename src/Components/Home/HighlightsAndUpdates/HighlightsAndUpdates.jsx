@@ -230,7 +230,7 @@ export default function HighlightsAndUpdates() {
                     src={item.image}
                     alt={item.imageAlt || item.title}
                     className="pjh-updates__card-bg"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
 

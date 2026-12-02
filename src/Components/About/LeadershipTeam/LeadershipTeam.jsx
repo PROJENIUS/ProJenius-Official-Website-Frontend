@@ -238,7 +238,7 @@ function PersonCard({
           <img
             src={image}
             alt={`${name}, ${role}`}
-            loading="lazy"
+            loading="eager"
             draggable={false}
           />
         )}

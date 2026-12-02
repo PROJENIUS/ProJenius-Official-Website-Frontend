@@ -641,3 +641,15 @@ main > section:is(.pjh-services, .pjh-training, .pjh-updates, .pjh-proj3d, .pjh-
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+
+/* Every other page: the same for each section after the hero, and the footer.
+   On a phone this roughly halves the first layout. Left out: any section that
+   holds a form, a pop-up or a pinned piece (those use position: fixed, which
+   this setting would trap inside the section). :has() re-checks live, so a
+   pop-up that opens later switches its section back to normal drawing. */
+main.pjl-page > section:not(:first-of-type):not(:has(form, dialog, [role="dialog"], [class*="overlay"], [class*="modal"], [class*="lightbox"], [class*="viewer"], [data-pin], .pjcd-result)),
+main.pjsv-page > section:not(:first-of-type):not(:has(form, dialog, [role="dialog"], [class*="overlay"], [class*="modal"], [class*="lightbox"], [class*="viewer"], [data-pin], .pjcd-result)),
+main.pja-page > section:not(:first-of-type):not(:has(form, dialog, [role="dialog"], [class*="overlay"], [class*="modal"], [class*="lightbox"], [class*="viewer"], [data-pin], .pjcd-result)) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

@@ -149,7 +149,7 @@ function IntroVideo() {
         />
       ) : (
         <button type="button" className="pjh-about__video-poster" onClick={() => setPlaying(true)} aria-label={`Play video: ${WHO_WE_ARE_VIDEO_TITLE}`}>
-          <img src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
+          <img src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`} alt="" loading="eager" decoding="async" />
           <span className="pjh-about__video-play" aria-hidden="true">
             <svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>
           </span>
@@ -205,7 +205,7 @@ export default function WhoWeAre() {
                   width="452"
                   height="639"
                   alt="Team members collaborating over a tablet"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                 />
               </div>
@@ -215,7 +215,7 @@ export default function WhoWeAre() {
                   width="800"
                   height="360"
                   alt="Students working together on a hardware prototype in a lab"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                 />
               </div>

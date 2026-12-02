@@ -36,7 +36,7 @@ function MainAction({ link }) {
 
 function ProductPicture({ product }) {
   if (product.image) {
-    return <img src={product.image} alt={product.alt} loading="lazy" decoding="async" />;
+    return <img src={product.image} alt={product.alt} loading="eager" decoding="async" />;
   }
   return (
     <div className="pjpr-placeholder" role="img" aria-label="Product picture coming soon">

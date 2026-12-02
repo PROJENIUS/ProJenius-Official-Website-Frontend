@@ -50,7 +50,7 @@ export default function WorkshopHero() {
         <div className="pjwh__photos" data-reveal="up" data-reveal-delay="2">
           {PHOTOS.map((photo, index) => (
             <figure key={index} className={`pjwh__photo pjwh__photo--${index + 1}`}>
-              <img src={photo.image} alt={photo.alt} loading={index ? "lazy" : "eager"} />
+              <img src={photo.image} alt={photo.alt} loading="eager" />
             </figure>
           ))}
           {hero.floats.map((float, index) => {

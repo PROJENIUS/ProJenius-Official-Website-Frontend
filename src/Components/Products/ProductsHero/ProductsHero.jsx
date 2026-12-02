@@ -66,7 +66,7 @@ export default function ProductsHero() {
               onClick={scrollTo(product.id)}
               className={`pjph__tile pjph__tile--${index + 1}`}
             >
-              <img src={product.image} alt={product.alt || product.title} loading={index ? "lazy" : "eager"} />
+              <img src={product.image} alt={product.alt || product.title} loading="eager" />
               <span className="pjph__tile-label">
                 <small>{product.category}</small>
                 {product.title.length > 34 ? `${product.title.slice(0, 32)}…` : product.title}

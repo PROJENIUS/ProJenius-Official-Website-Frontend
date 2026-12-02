@@ -627,11 +627,11 @@
     hyphens: none;
   }
 
-  /* Body copy follows the requested editorial, justified alignment. */
+  /* Phones: normal left alignment. Justified text on a narrow column
+     leaves big gaps between words ("electronics,      and      software"). */
   .journey-card .journey-description {
-    text-align: justify;
-    text-justify: inter-word;
-    text-align-last: left;
+    text-align: left;
+    hyphens: auto;
   }
 
   .journey-tag {

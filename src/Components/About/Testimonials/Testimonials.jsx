@@ -58,7 +58,7 @@ function ReviewCard({ review }) {
             </p>
             <footer className="pja-testi__author">
                 {review.profilePhotoUrl ? (
-                    <img className="pja-testi__avatar" src={review.profilePhotoUrl} alt="" width="44" height="44" loading="lazy" referrerPolicy="no-referrer" />
+                    <img className="pja-testi__avatar" src={review.profilePhotoUrl} alt="" width="44" height="44" loading="eager" referrerPolicy="no-referrer" />
                 ) : (
                     <span className="pja-testi__avatar" aria-hidden="true">
                         {review.name.trim().charAt(0).toUpperCase()}

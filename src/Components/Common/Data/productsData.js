@@ -2,7 +2,7 @@
    PRODUCTS — SHARED DATA
    -----------------------------------------------------------------------------
    One list for the homepage showcase (OurProducts) and the Products page.
-   Five product slots: two real products and three slots to fill in later.
+   Three products; the homepage shows the ones with showOnHome: true.
 
    Fields
      id           anchor id on the Products page (/products#id)
@@ -29,6 +29,7 @@
 
 import groundnutMachineImage from "../../../assets/Common/Products/Products_1.webp";
 import iotKitImage from "../../../assets/Common/Products/Products_2.webp";
+import babyCareImage from "../../../assets/Common/Products/Products_3.webp";
 import { whatsappHref } from "../../../utils/whatsapp.js";
 
 /* IoT Learning Kit has its own page. Put its address here when it is ready
@@ -38,22 +39,6 @@ const IOT_KIT_PAGE = "";
 export function productWhatsAppHref(product) {
   return whatsappHref(`Hi ProJenius, I'm interested in the ${product.title}. Could you please share more details?`);
 }
-
-const placeholder = (n) => ({
-  // PLACEHOLDER — replace with the real product.
-  id: `product-0${n}`,
-  category: "Coming Soon",
-  title: `ProJenius Product 0${n}`,
-  problem: "A new ProJenius product is on its way.",
-  description: "Details of this product will be published here soon. Message us on WhatsApp to know more about it.",
-  features: [],
-  tags: [],
-  image: null,
-  alt: "",
-  link: { label: "Ask About This Product", href: "/contact" },
-  showOnHome: false,
-  placeholder: true,
-});
 
 const PRODUCT_LIST = [
   {
@@ -96,9 +81,25 @@ const PRODUCT_LIST = [
       : { label: "Ask About This Kit", href: "/contact" },
     showOnHome: true,
   },
-  placeholder(3),
-  placeholder(4),
-  placeholder(5),
+  {
+    id: "smart-baby-care-system",
+    category: "Smart Healthcare IoT",
+    title: "ProJenius Smart Baby Care & Auto-Rocking System",
+    problem: "Working parents find it hard to watch a baby's crying, movement and comfort all day while they work.",
+    description:
+      "An IoT smart baby cradle that detects crying and movement, monitors the baby's activity and gently rocks the cradle automatically, with real-time alerts on the parents' phone.",
+    features: [
+      "Baby cry and movement detection",
+      "Automatic, gentle cradle rocking",
+      "Real-time baby activity monitoring",
+      "IoT mobile alerts for parents",
+    ],
+    tags: ["Healthcare", "IoT", "Smart Automation"],
+    image: babyCareImage,
+    alt: "Illustration of the ProJenius Smart Baby Care & Auto-Rocking System: an IoT smart cradle detecting a baby's cry and sending an alert to the parents' phone",
+    link: { label: "Ask About This Product", href: "/contact" },
+    showOnHome: false,
+  },
 ];
 
 export const PRODUCTS = PRODUCT_LIST;

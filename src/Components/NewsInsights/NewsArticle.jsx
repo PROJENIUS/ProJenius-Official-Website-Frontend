@@ -206,7 +206,7 @@ export default function NewsArticle({ contentType, slug }) {
                 <div className="pjni-gallery__grid">
                   {gallery.map((img) => (
                     <a key={img.filename} href={assetUrl(img.url || img.filename)} target="_blank" rel="noopener noreferrer">
-                      <img src={assetUrl(img.url || img.filename)} alt={img.alt || ""} loading="lazy" />
+                      <img src={assetUrl(img.url || img.filename)} alt={img.alt || ""} loading="eager" />
                     </a>
                   ))}
                 </div>

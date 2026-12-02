@@ -388,3 +388,13 @@
     main.pjl-page .pj-internship-ready-content h2 { font-size: clamp(28px, 2.5vw, 36px) !important; }
 }
 
+
+/* Buttons include their padding and border in their width, so a full-width
+   button on a phone never spills past the card's edge. */
+.pj-internship-ready-apply,
+.pj-internship-ready-contact { box-sizing: border-box; max-width: 100%; }
+@media (max-width: 700px) {
+    .pj-internship-ready-apply, .pj-internship-ready-contact { min-width: 0; }
+    .pj-internship-ready-heading { width: 100%; text-align: center; }
+    .pj-internship-ready-heading .pjds-eyebrow { margin-inline: auto; }
+}

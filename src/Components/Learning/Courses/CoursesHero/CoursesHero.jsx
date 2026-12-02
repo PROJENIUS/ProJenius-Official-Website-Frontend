@@ -67,7 +67,7 @@ export default function CoursesHero({ query = "", onQueryChange, onSearch }) {
           <div className="pjch__photos" data-reveal="up" data-reveal-delay="2">
             {PHOTOS.map((photo, index) => (
               <figure key={index} className={`pjch__photo pjch__photo--${index + 1}`}>
-                <img src={photo.image} alt={photo.alt} loading={index ? "lazy" : "eager"} />
+                <img src={photo.image} alt={photo.alt} loading="eager" />
                 {photo.caption && <figcaption>{photo.caption}</figcaption>}
               </figure>
             ))}

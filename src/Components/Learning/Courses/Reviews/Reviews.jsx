@@ -71,7 +71,7 @@ function ReviewCard({ review, hidden = false }) {
     <article className="pjcr__review">
       <header className="pjcr__person">
         {review.photo
-          ? <img src={review.photo} alt="" loading="lazy" referrerPolicy="no-referrer" />
+          ? <img src={review.photo} alt="" loading="eager" referrerPolicy="no-referrer" />
           : <span className="pjcr__avatar" aria-hidden="true">{review.name.trim().charAt(0).toUpperCase()}</span>}
         <span className="pjcr__who">
           <strong>{review.name}</strong>

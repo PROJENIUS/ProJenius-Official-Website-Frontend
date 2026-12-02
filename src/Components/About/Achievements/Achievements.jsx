@@ -157,7 +157,7 @@ export default function Achievements() {
                                     alt={item.alt}
                                     width={item.width}
                                     height={item.height}
-                                    loading="lazy"
+                                    loading="eager"
                                     decoding="async"
                                     draggable="false"
                                 />

@@ -84,7 +84,7 @@ export default function OurWorkAndEngineering() {
               data-reveal="up"
               data-reveal-delay={String((index % 3) + 1)}
             >
-              {image && <img className="pjpcb-work__img" src={image} alt={alt} loading="lazy" decoding="async" />}
+              {image && <img className="pjpcb-work__img" src={image} alt={alt} loading="eager" decoding="async" />}
               <span className="pjpcb-work__tag">{tag}</span>
               <div className="pjpcb-work__copy">
                 <h3 className="pjpcb-work__name">{title}</h3>

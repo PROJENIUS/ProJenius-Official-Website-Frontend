@@ -822,7 +822,7 @@ export default function CourseDetail({ course, related = [], onBack }) {
                       </p>
                       <blockquote>{review.testimonial}</blockquote>
                       <p className="pjcd-review__by">
-                        {review.photoUrl && <img src={review.photoUrl} alt="" loading="lazy" />}
+                        {review.photoUrl && <img src={review.photoUrl} alt="" loading="eager" />}
                         <strong>{review.studentName}</strong>
                         {review.reviewDate && <time dateTime={new Date(review.reviewDate).toISOString()}>{formatDate(review.reviewDate)}</time>}
                       </p>

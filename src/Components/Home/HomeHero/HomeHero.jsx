@@ -224,7 +224,7 @@ export default function HomeHero() {
             className={`pjh-hero__backdrop-image${index === activeIndex ? " is-active" : ""}`}
             src={slide.image}
             alt=""
-            loading={index === 0 ? "eager" : "lazy"}
+            loading="eager"
             fetchPriority={index === 0 ? "high" : "low"}
             decoding="async"
             draggable="false"
@@ -300,7 +300,7 @@ export default function HomeHero() {
                   src={slide.image}
                   alt={isActive ? slide.alt : ""}
                   aria-hidden={!isActive}
-                  loading={index === 0 ? "eager" : "lazy"}
+                  loading="eager"
                   fetchPriority={index === 0 ? "high" : "low"}
                   decoding="async"
                   draggable="false"
@@ -331,7 +331,7 @@ export default function HomeHero() {
                       onClick={() => goTo(index)}
                       onKeyDown={handleThumbKeyDown}
                     >
-                      <img src={slide.image} alt="" loading="lazy" fetchPriority="low" decoding="async" draggable="false" />
+                      <img src={slide.image} alt="" loading="eager" fetchPriority="low" decoding="async" draggable="false" />
                       <span className="pjh-hero__thumb-caption" aria-hidden="true">{slide.caption}</span>
                       {isActive && autoplayEnabled && (
                         <span

@@ -15,7 +15,7 @@ import pandasLogo from "../../../../assets/Learning/InternshipsPage/InternshipDo
 import arduinoLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_8.svg";
 import solidityLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_9.svg";
 import figmaLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_10.svg";
-import flutterLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_11.svg";
+import flutterLogo from "../../../../assets/Learning/InternshipsPage/InternshipDomains/InternshipDomains_11.svg";
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
 
 /* =========================================================
@@ -58,7 +58,7 @@ const filters = ["All", "Development", "AI & Data", "Hardware", "Design", "Emerg
 
 function TrackLogos({ logos, size }) {
     return logos.map((logo) => (
-        <img key={logo} src={logo} alt="" width={size} height={size} loading="lazy" decoding="async" />
+        <img key={logo} src={logo} alt="" width={size} height={size} loading="eager" decoding="async" />
     ));
 }
 

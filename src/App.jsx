@@ -149,7 +149,46 @@ function RouteLoadingFallback() {
   );
 }
 
+/* Once the first page has finished loading and the browser is idle, fetch the
+   other main pages in the background so menu clicks open instantly instead of
+   waiting on a download. Skipped on Data Saver and very slow connections. */
+const PAGE_IMPORTS = [
+  () => import("./Pages/Home/HomePage.jsx"),
+  () => import("./Pages/About/AboutPage.jsx"),
+  () => import("./Pages/Contact/ContactPage.jsx"),
+  () => import("./Pages/Solutions/SoftwareDevelopment/SoftwareDevelopmentPage.jsx"),
+  () => import("./Pages/Solutions/HardwareEmbeddedSystems/HardwareEmbeddedSystemsPage.jsx"),
+  () => import("./Pages/Solutions/RapidPrototyping/RapidPrototypingPage.jsx"),
+  () => import("./Pages/Solutions/PCBDesignFabrication/PCBDesignFabricationPage.jsx"),
+  () => import("./Pages/Learning/Courses/CoursesPage.jsx"),
+  () => import("./Pages/Learning/Internships/InternshipsPage.jsx"),
+  () => import("./Pages/Learning/CareerGuidance/CareerGuidancePage.jsx"),
+  () => import("./Pages/Learning/Workshops/WorkshopsPage.jsx"),
+  () => import("./Pages/StartupInnovation/StartupInnovationPage.jsx"),
+  () => import("./Pages/Products/ProductsPage.jsx"),
+  () => import("./Pages/NewsInsights/NewsInsightsPage.jsx"),
+];
+
+function usePrefetchPages() {
+  useEffect(() => {
+    const connection = navigator.connection;
+    if (connection?.saveData || /2g/.test(connection?.effectiveType || "")) return undefined;
+    let cancelled = false;
+    let timer;
+    const idle = window.requestIdleCallback || ((fn) => window.setTimeout(fn, 200));
+    const next = (index) => {
+      if (cancelled || index >= PAGE_IMPORTS.length) return;
+      PAGE_IMPORTS[index]().catch(() => {}).finally(() => idle(() => next(index + 1)));
+    };
+    const start = () => { timer = window.setTimeout(() => idle(() => next(0)), 1500); };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => { cancelled = true; window.clearTimeout(timer); window.removeEventListener("load", start); };
+  }, []);
+}
+
 function App() {
+  usePrefetchPages();
   return (
     <BrowserRouter>
       <RouteTitle />
