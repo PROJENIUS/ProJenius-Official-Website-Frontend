@@ -601,7 +601,7 @@ main > section:nth-of-type(odd):last-of-type {
   border-bottom: 1px solid rgba(32, 200, 245, 0.22);
 }
 
-main > section:nth-of-type(odd):last-of-type :is(.pjsv-cta__card, .pj-internship-ready-container, .pjcgc__card, .pjni-enquiry__card) {
+main > section:nth-of-type(odd):last-of-type :is(.pj-internship-ready-container, .pjcgc__card, .pjni-enquiry__card) {
   background: linear-gradient(160deg, #12325a 0%, #0c2340 100%);
   border: 1px solid rgba(32, 200, 245, 0.28);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);

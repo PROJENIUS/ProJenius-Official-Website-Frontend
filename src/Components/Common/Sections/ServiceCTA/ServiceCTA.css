@@ -28,6 +28,7 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+
 .pjsv-cta__card::before {
   content: "";
   position: absolute;
@@ -319,3 +320,47 @@
 @media (max-width:900px){.pjsv-cta .pjsv-cta__related{grid-template-columns:minmax(0,1fr)}}
 /* One row whatever the count (3 cards on most pages, 4 on Startup). */
 .pjsv-cta .pjsv-cta__related{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+/* =============================================================================
+   SAME LOOK AS THE HOME "LET'S CONNECT": white section, blue box, yellow
+   main button. Overrides the navy / light cadence for this section only, on
+   every Solutions page.
+   ============================================================================= */
+main > section.pjsv-cta {
+  background-color: #ffffff !important;
+  color: #071426;
+  --pjds-text: #071426;
+  --pjds-text-muted: #526b7d;
+}
+.pjsv-cta .pjsv-cta__card {
+  background: #127aa8;
+  border: 0;
+  box-shadow: 0 24px 56px rgba(12, 90, 128, 0.2);
+}
+.pjsv-cta .pjsv-cta__card::before { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent); }
+.pjsv-cta .pjsv-cta__card .pjds-eyebrow {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+.pjsv-cta .pjsv-cta__card .pjtp { color: #ffffff; }
+.pjsv-cta .pjsv-cta__text { color: #ffffff !important; opacity: 0.94; }
+/* Navy panel, like the Let's Connect icon circles: crisp white text on it. */
+.pjsv-cta .pjsv-cta__checklist {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(7, 26, 53, 0.55);
+  backdrop-filter: none;
+  box-shadow: 0 16px 34px rgba(7, 20, 38, 0.22);
+}
+.pjsv-cta .pjsv-cta__checklist-title { color: #ffd21f; }
+.pjsv-cta .pjsv-cta__checklist li { color: #ffffff !important; font-weight: 500; }
+.pjsv-cta .pjsv-cta__checklist svg { color: #5ad6f8; }
+.pjsv-cta .pjsv-cta__btn {
+  background: #ffd21f;
+  border-color: #ffd21f;
+  color: #071426;
+  box-shadow: 0 10px 22px rgba(7, 20, 38, 0.18);
+}
+.pjsv-cta .pjsv-cta__btn:hover { background: #ffdc46; border-color: #ffdc46; color: #071426; }
+.pjsv-cta .pjsv-cta__btn:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+.pjsv-cta .pjsv-cta__card .pj-title-line::before { width: 76px; height: 4px; background: #5ad6f8; }

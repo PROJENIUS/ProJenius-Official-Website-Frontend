@@ -14,6 +14,7 @@ import {
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
 import "./SuccessStories.css";
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
+import { INTERN_VIDEOS } from "../HearFromOurInterns/internVideos.js";
 
 /* =========================================================
    SUCCESS STORIES
@@ -29,7 +30,7 @@ const storyHighlights = [
     { title: "Intern Testimonials", Icon: MessageCircle, href: "/about#testimonials-section" },
     { title: "Student Reviews", Icon: Star, href: GOOGLE_REVIEWS_URL, external: true },
     { title: "Placement Achievements", Icon: Trophy },
-    { title: "Student Videos", Icon: PlayCircle },
+    { title: "Student Videos", Icon: PlayCircle, href: INTERN_VIDEOS.some((video) => video.file) ? "#intern-videos" : undefined },
 ];
 
 const successStats = [

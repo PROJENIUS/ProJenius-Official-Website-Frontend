@@ -12,7 +12,6 @@
    5 After you submit             (navy)
    6 Submit your idea             the Contact page's startup form,
                                   locked to startup (light)
-   7 Questions                    (navy)
 ========================================================= */
 
 import { useRef } from "react";
@@ -24,7 +23,6 @@ import IncubateAtProjenius from "../../Components/StartupInnovation/IncubateAtPr
 import useScrollReveal from "../../hooks/useScrollReveal.js";
 import "../../styles/pages/SolutionsPages.css";
 import AfterYouSubmit from "../../Components/StartupInnovation/AfterYouSubmit/AfterYouSubmit.jsx";
-import Questions from "../../Components/StartupInnovation/Questions/Questions.jsx";
 import SubmitYourIdea from "../../Components/StartupInnovation/SubmitYourIdea/SubmitYourIdea.jsx";
 
 export default function StartupInnovationPage() {
@@ -47,8 +45,6 @@ export default function StartupInnovationPage() {
           (same fields, required rules, attachment and backend), locked to
           startup. Edit it once in Common/Forms/EnquiryForm. */}
       <SubmitYourIdea />
-
-      <Questions />
     </main>
   );
 }

@@ -1,0 +1,71 @@
+/* HEAR FROM OUR INTERNS — playing video reviews. Scoped beneath .pjiv.
+   Section colour comes from the site-wide navy / light cadence. */
+
+.pjiv { padding-block: var(--pjds-section-space); font-family: var(--pjds-font-body); overflow: hidden; }
+.pjiv *, .pjiv *::before, .pjiv *::after { box-sizing: border-box; }
+
+.pjiv__head { margin-bottom: 30px; }
+.pjiv__title { margin: 0; font: 800 clamp(2rem, 3.4vw, 2.9rem)/1.12 var(--pjds-font-heading); letter-spacing: -0.02em; color: #ffffff; }
+.pjiv__head [class*="title-line"] { margin-top: 16px; }
+.pjiv__lead { margin: 16px 0 0; max-width: 58ch; color: #a9bfd4; line-height: 1.6; }
+
+/* Row: endless right → left glide (like the course reviews). */
+.pjiv__rail { position: relative; padding: 6px 0 10px; }
+.pjiv__rail.is-moving {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+}
+.pjiv__track { display: flex; margin: 0; padding: 0; list-style: none; }
+.pjiv__rail:not(.is-moving) .pjiv__track { flex-wrap: wrap; justify-content: center; gap: 18px; padding-inline: 16px; }
+.pjiv__rail.is-moving .pjiv__track { width: max-content; animation: pjiv-glide var(--pjiv-duration, 60s) linear infinite; }
+.pjiv__rail.is-moving .pjiv__track > li { margin-right: 18px; }
+.pjiv__rail.is-moving:hover .pjiv__track,
+.pjiv__rail.is-moving:focus-within .pjiv__track,
+.pjiv__rail.is-paused .pjiv__track { animation-play-state: paused; }
+@keyframes pjiv-glide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Card: the video fills a 9:16 frame. Same size for every video. */
+.pjiv__card {
+  position: relative;
+  width: clamp(200px, 15vw, 232px);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #000;
+  border: 1px solid rgba(32, 200, 245, 0.2);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  transition: border-color 200ms, transform 200ms;
+}
+.pjiv__card:hover { border-color: rgba(32, 200, 245, 0.6); transform: translateY(-3px); }
+.pjiv__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pjiv__shade { position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(180deg, transparent, rgba(7, 20, 38, 0.92)); pointer-events: none; }
+
+.pjiv__controls { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+.pjiv__controls button {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0;
+  border: 0; border-radius: 50%; background: rgba(7, 20, 38, 0.65); color: #ffffff; cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background-color 160ms, color 160ms;
+}
+.pjiv__controls button:hover { background: #20c8f5; color: #071426; }
+.pjiv__controls button[aria-pressed="true"] { background: #20c8f5; color: #071426; }
+.pjiv__controls button:focus-visible { outline: 2px solid #20c8f5; outline-offset: 2px; }
+
+.pjiv__info { position: absolute; inset: auto 0 0; display: grid; gap: 4px; padding: 12px 14px 14px; }
+.pjiv__domain {
+  justify-self: start; padding: 3px 9px; border-radius: 999px;
+  background: rgba(32, 200, 245, 0.18); color: #7fdcf8; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.02em;
+}
+.pjiv__name { color: #ffffff; font: 700 0.95rem/1.3 var(--pjds-font-heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pjiv__ig { display: inline-flex; align-items: center; gap: 5px; justify-self: start; color: #c4d3e2; font-size: 0.74rem; font-weight: 600; text-decoration: none; }
+.pjiv__ig:hover { color: #20c8f5; text-decoration: underline; }
+.pjiv__ig:focus-visible { outline: 2px solid #20c8f5; outline-offset: 2px; border-radius: 4px; }
+
+@media (max-width: 640px) {
+  .pjiv__card { width: 58vw; }
+  .pjiv__rail.is-moving .pjiv__track > li { margin-right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pjiv__rail.is-moving .pjiv__track { animation: none; }
+  .pjiv__card, .pjiv__controls button { transition: none; }
+}
