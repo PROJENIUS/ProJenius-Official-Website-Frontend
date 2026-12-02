@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Star } from "lucide-react";
 
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
@@ -8,8 +8,9 @@ import "./Reviews.css";
 
 /* =============================================================================
    REVIEWS — section after the FAQ on the Courses page.
-   Sliding card carousel (swipe, arrows, dots, slow autoplay that pauses on
-   hover / focus / off screen / "reduce motion").
+   Continuous carousel: the cards glide from right to left in an endless
+   loop (pauses on hover, keyboard focus, an opened "Read more" and off
+   screen; "reduce motion" or fewer than 4 reviews: still, centred cards).
    Course reviews only (no Google reviews: those cover internships and
    projects too). Where they come from, first that has any:
      1. Admin → Course Reviews (published ones, in their Order)
@@ -17,7 +18,6 @@ import "./Reviews.css";
    With none published, the section is not shown.
    ============================================================================= */
 
-const AUTOPLAY_MS = 5500;
 
 const formatDate = (value) => {
   const date = new Date(value);
@@ -54,7 +54,7 @@ async function fetchLearnerReviews(signal) {
 
 /* One compact card: person first, then rating, then the review clamped to
    four lines with "Read more" when it is longer. */
-function ReviewCard({ review }) {
+function ReviewCard({ review, hidden = false }) {
   const [open, setOpen] = useState(false);
   const textRef = useRef(null);
   const [long, setLong] = useState(false);
@@ -84,7 +84,7 @@ function ReviewCard({ review }) {
       </div>
       <p ref={textRef} className={`pjcr__text${open ? " is-open" : ""}`}>{review.text}</p>
       {(long || open) && (
-        <button type="button" className="pjcr__more" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        <button type="button" className="pjcr__more" aria-expanded={open} tabIndex={hidden ? -1 : undefined} onClick={() => setOpen((v) => !v)}>
           {open ? "Show less" : "Read more"}
         </button>
       )}
@@ -137,55 +137,22 @@ export default function Reviews({ courses = [] }) {
   const total = reviews.length;
   const averageText = Number.isFinite(Number(average)) ? Number(average).toFixed(1) : "";
 
-  /* ---- Carousel ---- */
-  const trackRef = useRef(null);
+  /* ---- Continuous carousel: cards glide right to left in an endless loop ---- */
   const sectionRef = useRef(null);
-  const [pages, setPages] = useState(1);
-  const [page, setPage] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [onScreen, setOnScreen] = useState(false);
-
-  const measure = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const count = Math.max(1, Math.round(track.scrollWidth / track.clientWidth));
-    setPages(count);
-    setPage(Math.min(count - 1, Math.round(track.scrollLeft / track.clientWidth)));
-  }, []);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return undefined;
-    measure();
-    const resize = new ResizeObserver(measure);
-    resize.observe(track);
-    track.addEventListener("scroll", measure, { passive: true });
-    return () => { resize.disconnect(); track.removeEventListener("scroll", measure); };
-  }, [measure, reviews.length]);
+  const [reduceMotion] = useState(prefersReducedMotion);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section || typeof IntersectionObserver === "undefined") return undefined;
-    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.3 });
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.15 });
     observer.observe(section);
     return () => observer.disconnect();
   }, [reviews.length]);
 
-  const goTo = useCallback((target) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const next = ((target % pages) + pages) % pages;
-    track.scrollTo({ left: next * track.clientWidth, behavior: prefersReducedMotion() ? "auto" : "smooth" });
-  }, [pages]);
-
-  useEffect(() => {
-    if (pages < 2 || paused || !onScreen || prefersReducedMotion()) return undefined;
-    const timer = window.setTimeout(() => goTo(page + 1), AUTOPLAY_MS);
-    return () => window.clearTimeout(timer);
-  }, [page, pages, paused, onScreen, goTo]);
-
   if (!reviews.length) return null;
-  const few = reviews.length < 3;
+  const moving = reviews.length >= 4 && !reduceMotion;
+  const summary = isPreview ? "Happy learners, happy learning" : `Happy learners, happy learning · ${total} ${total === 1 ? "review" : "reviews"}`;
 
   return (
     <section ref={sectionRef} id="course-reviews" className="pjcr" aria-labelledby="pjcr-title">
@@ -204,43 +171,34 @@ export default function Reviews({ courses = [] }) {
             <strong>{averageText}</strong>
             <span>
               <Stars rating={average} />
-              <small>{isPreview ? "Preview data — local development only, never shown on the live site" : `${total} ${total === 1 ? "review" : "reviews"} from our course learners`}</small>
+              <small>{summary}</small>
             </span>
           </div>
         </div>
+      </div>
 
-        <div
-          className="pjcr__carousel"
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Reviews"
-          onPointerEnter={(e) => { if (e.pointerType === "mouse") setPaused(true); }}
-          onPointerLeave={() => setPaused(false)}
-          onFocus={() => setPaused(true)}
-          onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false); }}
-          onTouchStart={() => setPaused(true)}
-        >
-          <ul ref={trackRef} className={`pjcr__track${few ? " is-few" : ""}`}>
-            {reviews.map((review, index) => (
-              <li key={review.id} className="pjcr__card" aria-roledescription="slide" aria-label={`${index + 1} of ${reviews.length}`}>
-                <ReviewCard review={review} />
-              </li>
+      {moving ? (
+        <div className={`pjcr__marquee${onScreen ? "" : " is-paused"}`} role="region" aria-label="Course reviews, moving. Hover or focus to pause.">
+          <ul className="pjcr__marquee-track" style={{ "--pjcr-duration": `${reviews.length * 6}s` }}>
+            {[...reviews, ...reviews].map((review, index) => {
+              const copy = index >= reviews.length;
+              return (
+                <li key={`${review.id}-${copy ? "b" : "a"}`} className="pjcr__card" aria-hidden={copy || undefined}>
+                  <ReviewCard review={review} hidden={copy} />
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : (
+        <div className="pjds-container">
+          <ul className="pjcr__static" aria-label="Course reviews">
+            {reviews.map((review) => (
+              <li key={review.id} className="pjcr__card"><ReviewCard review={review} /></li>
             ))}
           </ul>
-
-          {pages > 1 && (
-            <div className="pjcr__nav">
-              <button type="button" onClick={() => goTo(page - 1)} aria-label="Previous reviews"><ChevronLeft size={20} aria-hidden="true" /></button>
-              <div className="pjcr__dots" role="group" aria-label="Choose reviews">
-                {Array.from({ length: pages }, (_, i) => (
-                  <button key={i} type="button" className={i === page ? "is-on" : undefined} aria-current={i === page ? "true" : undefined} aria-label={`Reviews page ${i + 1} of ${pages}`} onClick={() => goTo(i)} />
-                ))}
-              </div>
-              <button type="button" onClick={() => goTo(page + 1)} aria-label="Next reviews"><ChevronRight size={20} aria-hidden="true" /></button>
-            </div>
-          )}
         </div>
-      </div>
+      )}
     </section>
   );
 }

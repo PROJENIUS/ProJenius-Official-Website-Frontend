@@ -96,3 +96,52 @@
 @media (max-width: 640px) { .pjcr__track { grid-auto-columns: 88%; } .pjcr__track.is-few { grid-auto-columns: 100%; } .pjcr__summary a { margin-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .pjcr__nav .pjcr__dots button { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .pjcr__review { transition: none; } }
+
+/* ---- Continuous carousel (right → left, endless) ---- */
+.pjcr__marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 6px 0 14px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+.pjcr__marquee-track {
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: pjcr-glide var(--pjcr-duration, 60s) linear infinite;
+}
+.pjcr__marquee-track > .pjcr__card {
+  flex: 0 0 clamp(268px, 23vw, 318px);
+  margin-right: 18px;
+}
+/* Pause: mouse over, keyboard inside, a card opened with "Read more", off screen. */
+.pjcr__marquee:hover .pjcr__marquee-track,
+.pjcr__marquee:focus-within .pjcr__marquee-track,
+.pjcr__marquee:has(.pjcr__text.is-open) .pjcr__marquee-track,
+.pjcr__marquee.is-paused .pjcr__marquee-track { animation-play-state: paused; }
+@keyframes pjcr-glide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+/* Still layout: few reviews, or "reduce motion". */
+.pjcr__static {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin: 0;
+  padding: 4px 0 12px;
+  list-style: none;
+}
+.pjcr__static > .pjcr__card { flex: 0 1 318px; }
+@media (max-width: 640px) {
+  .pjcr__marquee-track > .pjcr__card { flex-basis: 82vw; margin-right: 14px; }
+  .pjcr__static > .pjcr__card { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pjcr__marquee-track { animation: none; }
+}
