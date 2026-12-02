@@ -117,7 +117,20 @@ export default function Reviews({ courses = [] }) {
         photo: r.photoUrl,
       }))), [courses]);
 
-  const reviews = learner.items.length ? learner.items : courseReviews;
+  const realReviews = learner.items.length ? learner.items : courseReviews;
+  /* Local development only: fictional preview data when nothing real is
+     published. The import sits inside an import.meta.env.DEV branch, which
+     the production build removes, so the live site never contains it. */
+  const [previewReviews, setPreviewReviews] = useState([]);
+  const wantPreview = realReviews.length === 0 && learner.status === "ready";
+  useEffect(() => {
+    if (!import.meta.env.DEV || !wantPreview) return undefined;
+    let active = true;
+    import("./previewReviews.js").then((m) => { if (active) setPreviewReviews(m.PREVIEW_REVIEWS); });
+    return () => { active = false; };
+  }, [wantPreview]);
+  const isPreview = wantPreview && previewReviews.length > 0;
+  const reviews = isPreview ? previewReviews : realReviews;
   const average = reviews.length
     ? Math.round((reviews.reduce((n, r) => n + r.rating, 0) / reviews.length) * 10) / 10
     : 0;
@@ -191,7 +204,7 @@ export default function Reviews({ courses = [] }) {
             <strong>{averageText}</strong>
             <span>
               <Stars rating={average} />
-              <small>{`${total} ${total === 1 ? "review" : "reviews"} from our course learners`}</small>
+              <small>{isPreview ? "Preview data — local development only, never shown on the live site" : `${total} ${total === 1 ? "review" : "reviews"} from our course learners`}</small>
             </span>
           </div>
         </div>
