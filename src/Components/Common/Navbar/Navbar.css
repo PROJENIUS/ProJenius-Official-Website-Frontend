@@ -74,8 +74,8 @@
   box-shadow:
     0 15px 35px rgba(0, 0, 0, 0.28);
 
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  /* No backdrop blur: the bar is near-solid, and blurring what scrolls
+     under it every frame is the costliest thing on phones. */
 
   box-sizing: border-box;
 
@@ -395,8 +395,8 @@
 
   z-index: 2000;
 
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  /* No backdrop blur: the bar is near-solid, and blurring what scrolls
+     under it every frame is the costliest thing on phones. */
 
   box-sizing: border-box;
 }

@@ -128,23 +128,33 @@ function AnimatedNumber({ end, suffix, active }) {
   );
 }
 
-/* Keep the native YouTube player visible so its thumbnail, channel details,
-   title, and playback controls remain YouTube's own. */
+/* Lite YouTube player: the video's own thumbnail and a play button; the
+   YouTube player (about 1 MB of scripts) loads only when Play is pressed,
+   so it never slows the page or the scrolling. */
 function IntroVideo() {
   const videoId = getYouTubeId(WHO_WE_ARE_VIDEO_URL);
+  const [playing, setPlaying] = useState(false);
 
   if (!videoId) return null;
 
   return (
     <div className="pjh-about__video">
-      <iframe
-        src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&playsinline=1`}
-        title={WHO_WE_ARE_VIDEO_TITLE}
-        loading="lazy"
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerPolicy="strict-origin-when-cross-origin"
-        allowFullScreen
-      />
+      {playing ? (
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&playsinline=1&autoplay=1`}
+          title={WHO_WE_ARE_VIDEO_TITLE}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+      ) : (
+        <button type="button" className="pjh-about__video-poster" onClick={() => setPlaying(true)} aria-label={`Play video: ${WHO_WE_ARE_VIDEO_TITLE}`}>
+          <img src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
+          <span className="pjh-about__video-play" aria-hidden="true">
+            <svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>
+          </span>
+        </button>
+      )}
     </div>
   );
 }

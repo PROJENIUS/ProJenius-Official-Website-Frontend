@@ -85,7 +85,7 @@ export const EXPLORE_FALLBACK = [
     id: "explore-courses",
     title: "Industry Technology Courses",
     summary: "Hands-on engineering curriculum in AI, Full-Stack, IoT, and embedded firmware.",
-    href: "/services/courses",
+    href: "/services/courses#course-catalog",
     cta: "Explore Courses",
     icon: "courses",
     category: "Learning",

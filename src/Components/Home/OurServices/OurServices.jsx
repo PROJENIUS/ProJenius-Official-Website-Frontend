@@ -14,7 +14,7 @@ const SERVICES = [
   {
     title: "Software Development",
     description: "Websites, mobile apps, and custom software built for businesses and organizations.",
-    to: "/services/development",
+    to: "/services/development#pj-development-build",
     Icon: CodeXml,
     featured: true,
   },
@@ -34,7 +34,7 @@ const SERVICES = [
   {
     title: "Courses",
     description: "Practical technology courses for students, professionals, teams, and institutions.",
-    to: "/services/courses",
+    to: "/services/courses#course-catalog",
     Icon: GraduationCap,
   },
   {

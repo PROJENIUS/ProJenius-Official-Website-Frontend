@@ -216,12 +216,19 @@ export default function Navbar() {
   useEffect(() => {
     lastScrollY.current = window.scrollY;
 
+    /* The page height is measured when it changes, not on every scroll
+       frame: reading scrollHeight there forces a full layout each frame,
+       which made scrolling stutter on phones. */
+    let maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const measure = () => { maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight); };
+    const sizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    sizeObserver?.observe(document.body);
+
     const processScroll = () => {
       scrollFrame.current = null;
 
       // Clamp so iOS rubber-band overscroll at the bottom of the page
       // is not read as an upward scroll.
-      const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       const currentScrollY = Math.min(Math.max(window.scrollY, 0), maxScrollY);
       const previousScrollY = lastScrollY.current;
 
@@ -309,13 +316,15 @@ export default function Navbar() {
       passive: true,
     });
 
-    window.addEventListener("resize", handleScroll);
+    const handleResize = () => { measure(); handleScroll(); };
+    window.addEventListener("resize", handleResize);
 
     processScroll();
 
     return () => {
+      sizeObserver?.disconnect();
       window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
+      window.removeEventListener("resize", handleResize);
 
       clearNavbarTimer();
 

@@ -21,9 +21,9 @@ const PROGRAMS = [
     alt: "A ProJenius mentor speaking to a full classroom of students",
   },
   {
-    title: "Mentoring Program",
+    title: "Technology Courses",
     label: "Skill Growth",
-    to: "/services/courses",
+    to: "/services/courses#course-catalog",
     shape: "wide",
     image: trainingImage2,
     alt: "Students listening to a ProJenius session in a classroom",

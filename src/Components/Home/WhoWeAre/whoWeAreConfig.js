@@ -18,7 +18,7 @@ export const WHO_WE_ARE_VIDEO_URL = "https://www.youtube.com/watch?v=1adzVmNh078
 export const WHO_WE_ARE_VIDEO_TITLE = "ProJenius introduction video";
 
 export const WHO_WE_ARE_STATS = [
-  { value: 1000, suffix: "+", label: "Satisfied Clients" },
-  { value: 30, suffix: "+", label: "Projects Delivered" },
+  { value: 300, suffix: "+", label: "Satisfied Clients" },
+  { value: 500, suffix: "+", label: "Projects Delivered" },
   { value: 2, suffix: "+", label: "Years of Excellence" },
 ];

@@ -10,7 +10,10 @@ import ErrorBoundary from "./Components/Common/ErrorBoundary/ErrorBoundary.jsx";
 import { COMPANY_DISPLAY_NAME, ROUTE_TITLES, ROUTE_DESCRIPTIONS } from "./siteLinks.js";
 
 import { SITE_ORIGIN } from "./utils/siteOrigin.js";
-const HomePage = lazy(() => import("./Pages/Home/HomePage.jsx"));
+/* On the home page, start downloading its code at once (in parallel with the
+   app), instead of after the app has started: faster first paint. */
+const homePageImport = typeof window !== "undefined" && window.location.pathname === "/" ? import("./Pages/Home/HomePage.jsx") : null;
+const HomePage = lazy(() => homePageImport || import("./Pages/Home/HomePage.jsx"));
 const NotFoundPage = lazy(() => import("./Pages/NotFound/NotFoundPage.jsx"));
 const AboutPage = lazy(() => import("./Pages/About/AboutPage.jsx"));
 const ContactPage = lazy(() => import("./Pages/Contact/ContactPage.jsx"));

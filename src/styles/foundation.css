@@ -629,3 +629,15 @@ main > section:first-of-type [data-reveal]:not([data-revealed]) {
 [data-ctext]::before {
   content: attr(data-ctext);
 }
+
+/* =============================================================================
+   HOME — DRAW SECTIONS ONLY WHEN THEY COME NEAR THE SCREEN
+   The browser skips layout and painting of these below-the-fold sections
+   until they are close to view: a much shorter first load on phones and
+   lighter scrolling. Sections with full-screen pieces (the achievements
+   photo viewer, the pinned products stage) are left out on purpose.
+   ============================================================================= */
+main > section:is(.pjh-services, .pjh-training, .pjh-updates, .pjh-proj3d, .pjh-home-contact) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
