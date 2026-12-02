@@ -57,7 +57,17 @@ const SITUATIONS = [
 ];
 
 /* Real ProJenius builds tagged for hardware */
-const BUILDS = PROJECTS.filter((p) => p.services.includes("hardware") && !p.confidential).map((p) => p.title);
+const PROJECT_BUILDS = PROJECTS.filter((p) => p.services.includes("hardware") && !p.confidential).map((p) => p.title);
+/* More real ProJenius builds: two projects waiting for their photos (not yet
+   shown as project cards) and our own products, in short form. */
+const MORE_BUILDS = [
+  "AI Water Quality Monitoring System",
+  "Autonomous Follower Robot",
+  "Groundnut Sorting & Grading Machine",
+  "Smart Baby Care Auto-Rocking System",
+  "ProJenius IoT Learning Kit",
+];
+const BUILDS = [...new Set([...PROJECT_BUILDS, ...MORE_BUILDS])];
 
 export default function WhyPeopleBuildWithUs() {
   /* Which card of the deck is in front: "get" or "need" */

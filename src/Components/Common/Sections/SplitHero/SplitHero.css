@@ -220,6 +220,10 @@
      ends cleanly like the other page heroes. */
 }
 
+.pj-split.pjpcb-hero .pj-split__strip {
+  transform: translateY(-22px);
+}
+
 .pj-split__steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

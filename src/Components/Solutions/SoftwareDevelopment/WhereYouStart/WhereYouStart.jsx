@@ -371,9 +371,9 @@ export default function WhereYouStart() {
           className="pj-development-wherever-merge"
         >
           <div className="pj-development-wherever-merge-labels">
-            <span className="pj-development-wherever-merge-left">New build</span>
+            <span className="pj-development-wherever-merge-left">Existing product</span>
             <span className="pj-development-wherever-merge-or">or</span>
-            <span className="pj-development-wherever-merge-right">Existing product</span>
+            <span className="pj-development-wherever-merge-right">New build</span>
           </div>
           <svg className="pj-development-wherever-merge-svg" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true">
             <defs>

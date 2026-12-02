@@ -26,11 +26,11 @@ import galleryPhoto6 from "../../../../assets/Learning/WorkshopsPage/WorkshopGal
 
 /* In the order of the Assets files: photo 1 is the big one. */
 const PHOTOS = [
-  { image: galleryPhoto1, caption: "Certificate presentation at a college workshop" },
-  { image: galleryPhoto2, caption: "A full auditorium for a ProJenius session" },
+  { image: galleryPhoto1, caption: "Students receive recognition at a ProJenius workshop", place: "SRM, Chennai" },
+  { image: galleryPhoto2, caption: "Students attend a packed ProJenius workshop auditorium", place: "GTN Arts, Dindigul" },
   { image: galleryPhoto3, caption: "Ideas wall from a ProJenius workshop" },
   { image: galleryPhoto4, caption: "Online session with students" },
-  { image: galleryPhoto5, caption: "Recognition at a college department", place: "Pottapalayam, Tamil Nadu", cropTop: true },
+  { image: galleryPhoto5, caption: "Certificate presentation at a ProJenius workshop", place: "KLNCET, Madurai", cropTop: true },
   { image: galleryPhoto6, caption: "Young learners with the ProJenius IoT Learning Kit" },
 ];
 

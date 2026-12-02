@@ -70,7 +70,8 @@
   --pjds-text-display: clamp(2.25rem, 1.35rem + 3.4vw, 4rem);
   --pjds-text-h2: clamp(1.875rem, 1.35rem + 1.9vw, 2.75rem);
   --pjds-text-h3: clamp(1.1875rem, 1.08rem + 0.4vw, 1.375rem);
-  --pjds-text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --pjds-text-lead: clamp(1rem, 0.96rem + 0.12vw, 1.0625rem); /* section intros: 16px phone → 17px desktop */
+  --pjds-leading-lead: 1.55;
   --pjds-text-body: 1rem;
   --pjds-text-small: 0.875rem;
   --pjds-text-eyebrow: 0.8125rem;
@@ -313,7 +314,7 @@ body {
   color: var(--pjds-text-muted);
   font-family: var(--pjds-font-body);
   font-size: var(--pjds-text-lead);
-  line-height: var(--pjds-leading-body);
+  line-height: var(--pjds-leading-lead);
   text-wrap: pretty;
 }
 
@@ -652,4 +653,25 @@ main.pjsv-page > section:not(:first-of-type):not(:has(form, dialog, [role="dialo
 main.pja-page > section:not(:first-of-type):not(:has(form, dialog, [role="dialog"], [class*="overlay"], [class*="modal"], [class*="lightbox"], [class*="viewer"], [data-pin], .pjcd-result)) {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
+}
+
+/* =============================================================================
+   SECTION INTRO PARAGRAPHS — one size for the whole site
+   The short paragraph under each section heading: 16px on phones, 17px on
+   desktop, with slightly tighter line spacing. Listed here because several
+   sections had their own (larger) size.
+   ============================================================================= */
+main section :is(
+  .pjds-lead, .pjh-about__description, .pjh-training__intro, .pjh-proj3d__lead,
+  .section-description, .pja-achv__intro, .hpmag-intro__lede,
+  .pjsw-appr__lead, .pjsw-ai__lead, .pj-development-build-head-text,
+  .pj-development-wherever-head-text, .pj-development-already-built-head-text,
+  .pj-internship-real-world-intro, .pj-internship-learning-intro, .pj-internship-domains-intro,
+  .asf-description, .cgaud-subtitle, .njac-intro,
+  .pj-workshop-explore__lead, .pj-workshop-explore__cta-text, .pj-workshop-institution__lead,
+  .pj-workshop-requirement__lead, .wg-desc,
+  .pjsv-process__intro, .pjpr-head__lead, .pjpi__lead, .pj-contact-help__description
+) {
+  font-size: var(--pjds-text-lead) !important;
+  line-height: var(--pjds-leading-lead) !important;
 }

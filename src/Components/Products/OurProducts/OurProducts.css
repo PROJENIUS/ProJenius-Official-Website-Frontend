@@ -18,7 +18,7 @@ main .pjpr-head__title { margin: 0; color: #0b1a2e !important; }
 
 /* Quick-jump index */
 .pjpr-index {
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
   margin: 36px 0 44px;
 }
 .pjpr-index a {

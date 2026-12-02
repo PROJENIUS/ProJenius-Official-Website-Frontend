@@ -82,7 +82,7 @@ main > section:nth-of-type(odd).pjhw-svc {
 .pjhw-svc__num {
   color: var(--pjhw-accent);
   font-family: var(--pjds-font-heading);
-  font-size: clamp(1.4rem, 1rem + 1.2vw, 2.1rem);
+  font-size: clamp(1.15rem, 0.9rem + 0.7vw, 1.6rem);
   font-weight: 800;
   line-height: 1;
   opacity: 0.55;
@@ -101,7 +101,7 @@ main > section:nth-of-type(odd).pjhw-svc {
   margin: 0;
   color: var(--pjds-text);
   font-family: var(--pjds-font-heading);
-  font-size: clamp(1.15rem, 0.95rem + 0.75vw, 1.6rem);
+  font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.25rem);
   font-weight: 800;
   letter-spacing: -0.015em;
   line-height: 1.25;
@@ -117,7 +117,7 @@ main > section:nth-of-type(odd).pjhw-svc {
   max-width: 96ch;
   margin: 4px 0 0;
   color: var(--pjds-text-muted);
-  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+  font-size: clamp(0.875rem, 0.85rem + 0.12vw, 0.95rem);
   line-height: 1.6;
 }
 
@@ -125,8 +125,8 @@ main > section:nth-of-type(odd).pjhw-svc {
 .pjhw-svc__go {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
   border: 1.5px solid var(--pjds-border-strong);
   border-radius: 50%;
   color: var(--pjhw-accent);

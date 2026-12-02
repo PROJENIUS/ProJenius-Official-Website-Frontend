@@ -13,15 +13,8 @@ const API_BASE = normalizeApiBase(import.meta.env.VITE_API_BASE_URL?.trim(), imp
 export const ENQUIRY_UNAVAILABLE_MESSAGE =
   "Online submission is temporarily unavailable. Please contact us by phone or WhatsApp instead.";
 
-/* Same phone rule the API applies: Indian mobile or +international. */
-export function isValidPhone(value) {
-  const cleaned = String(value || "").replace(/[\s().-]/g, "");
-  return /^(?:\+91|91|0)?[6-9]\d{9}$/.test(cleaned) || /^\+\d{7,15}$/.test(cleaned);
-}
-
-export function isValidEmail(value) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(value || "").trim());
-}
+/* Phone and email rules live in validation.js (same as the backend). */
+export { isValidEmail, isValidPhone } from "./validation.js";
 
 export function countWords(value) {
   return String(value || "").trim().split(/\s+/).filter(Boolean).length;

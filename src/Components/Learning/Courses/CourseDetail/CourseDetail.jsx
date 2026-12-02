@@ -12,6 +12,7 @@ import { whatsappHref } from "../../../../utils/whatsapp.js";
 import { CourseCard } from "../ProjeniusCourses/ProjeniusCourses.jsx";
 import { CareerArt, ProjectArt } from "./CourseArt.jsx";
 import "./CourseDetail.css";
+import { NAME_HINT, PHONE_HINT, isValidEmail, isValidName, isValidPhone } from "../../../../utils/validation.js";
 
 /* =============================================================================
    COURSE DETAIL PAGE
@@ -249,6 +250,10 @@ export default function CourseDetail({ course, related = [], onBack }) {
   const buy = async (event) => {
     event.preventDefault(); setMessage(""); setResult(null); setBusy(true);
     try {
+      // Same rules as the enrolment API, checked before the payment window opens.
+      if (!isValidName(student.name)) throw new Error(NAME_HINT);
+      if (!isValidEmail(student.email)) throw new Error("Enter a valid email address.");
+      if (!isValidPhone(student.phone)) throw new Error(PHONE_HINT);
       if (!terms) throw new Error("The required registration terms could not be loaded. Please try again.");
       if (!accepted) throw new Error("Please accept the Terms & Conditions to continue.");
       const RazorpayCheckout = await loadRazorpayCheckout();
@@ -903,9 +908,9 @@ export default function CourseDetail({ course, related = [], onBack }) {
 
                 <form className="pjcd-form" onSubmit={buy}>
                   <label className="pjcd-field"><span>Course</span><input name="course" value={course.title} disabled readOnly aria-readonly="true" /></label>
-                  <label className="pjcd-field"><span>Full name</span><input required maxLength="120" name="name" value={student.name} onChange={update} autoComplete="name" /></label>
+                  <label className="pjcd-field"><span>Full name</span><input required maxLength="60" name="name" value={student.name} onChange={update} autoComplete="name" /></label>
                   <label className="pjcd-field"><span>Email</span><input required type="email" maxLength="254" name="email" value={student.email} onChange={update} autoComplete="email" /></label>
-                  <label className="pjcd-field"><span>Phone</span><input required type="tel" maxLength="30" name="phone" value={student.phone} onChange={update} autoComplete="tel" /></label>
+                  <label className="pjcd-field"><span>Phone</span><input required type="tel" inputMode="tel" maxLength="16" name="phone" value={student.phone} onChange={update} autoComplete="tel" /></label>
                   <fieldset className="pjcd-mode">
                     <legend>How do you want to attend?</legend>
                     {[["online", "Online", "Live classes from home"], ["offline", "Offline", "At our Madurai centre"]].map(([value, label, hint]) => (

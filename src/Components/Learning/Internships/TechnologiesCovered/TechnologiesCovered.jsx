@@ -27,7 +27,7 @@ const ROW_ONE = [
     { name: "HTML", logo: html },
     { name: "CSS", logo: css },
     { name: "JavaScript", logo: javascript },
-    { name: "React JS", logo: react },
+    { name: "React.js", logo: react },
     { name: "Node.js", logo: nodejs },
     { name: "Express.js", logo: express },
 ];

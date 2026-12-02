@@ -9,6 +9,7 @@ import { normalizeApiBase, resolveApiUrl } from "../../../utils/apiUrl.js";
 import "./Footer.css";
 import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "../../../utils/googleRating.js";
 import { openCookieSettings } from "../CookieNotice/cookieConsent.js";
+import { isValidEmail } from "../../../utils/validation.js";
 
 /* =============================================================================
    FOOTER
@@ -132,6 +133,10 @@ export default function Footer() {
     const form = e.currentTarget;
     const email = form.elements.email.value;
     const consent = form.elements.namedItem("consent");
+    if (!isValidEmail(email)) {
+      setNewsletterState({ busy: false, message: "Enter a valid email address to subscribe.", error: true });
+      return;
+    }
     if (!consent?.checked) {
       setNewsletterState({ busy: false, message: "Please agree to receive email updates before subscribing.", error: true });
       return;

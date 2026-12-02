@@ -146,3 +146,37 @@ main > section:nth-of-type(odd).pjrpP {
     transform: none;
   }
 }
+
+/* Card descriptions: slightly tighter line spacing. */
+.pjrpP .pjrpP__text { line-height: 1.5; -webkit-line-clamp: 3; line-clamp: 3; }
+
+/* "Your idea next" card that fills a short last row. */
+.pjrpP__next {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.pjrpP__next > span { display: block; }
+.pjrpP__next .pjrpP__next-media {
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed rgba(90, 214, 248, 0.45);
+  background: linear-gradient(135deg, rgba(32, 200, 245, 0.16), rgba(18, 122, 168, 0.08));
+  color: #5ad6f8;
+  transition: border-color 200ms ease, background 200ms ease;
+}
+.pjrpP__next .pjrpP__text { display: -webkit-box; }
+.pjrpP__next-cta {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: #5ad6f8;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.pjrpP__next:hover .pjrpP__next-media,
+.pjrpP__next:focus-visible .pjrpP__next-media { border-color: #5ad6f8; background: linear-gradient(135deg, rgba(32, 200, 245, 0.26), rgba(18, 122, 168, 0.12)); }
+.pjrpP__next:focus-visible { outline: 2px solid #5ad6f8; outline-offset: 6px; border-radius: 12px; }

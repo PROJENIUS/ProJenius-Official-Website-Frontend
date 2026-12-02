@@ -105,6 +105,10 @@
   font-weight: 800;
 }
 
+.pjinc-apply__online .pjinc-apply__group:nth-of-type(3) .pjinc-apply__group-title {
+  margin-bottom: 8px;
+}
+
 .pjinc-apply__group-title span {
   display: grid;
   place-items: center;
@@ -190,7 +194,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: 18px;
 }
 
 .pjinc-apply__choice {
@@ -519,3 +523,50 @@
     flex: 1;
   }
 }
+
+/* Page title centred above the form and the confirmation card. */
+.pjinc-apply__head { padding-left: 0; text-align: center; }
+.pjinc-apply__title { margin-inline: auto; }
+
+/* Confirmation: the application ID in its own labelled box, with Copy. */
+.pjinc-apply__ref {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: min(100%, 460px);
+  margin: 18px auto 22px;
+  padding: 16px 18px;
+  border: 1px dashed rgba(18, 122, 168, 0.45);
+  border-radius: 14px;
+  background: #f1f9fd;
+}
+.pjinc-apply__ref-label {
+  color: #127aa8;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pjinc-apply__ref-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.pjinc-apply__ref-id {
+  color: #071426;
+  font: 800 clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem)/1.2 ui-monospace, "Cascadia Code", Consolas, monospace;
+  letter-spacing: 0.02em;
+  word-break: break-all;
+}
+.pjinc-apply__ref-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid rgba(18, 122, 168, 0.35);
+  border-radius: 999px;
+  background: #fff;
+  color: #127aa8;
+  font: 700 0.8125rem/1 var(--pjds-font-body);
+  cursor: pointer;
+}
+.pjinc-apply__ref-copy:hover { border-color: #127aa8; }
+.pjinc-apply__ref-copy:focus-visible { outline: 2px solid #127aa8; outline-offset: 2px; }
+.pjinc-apply__ref-note { max-width: 40ch; color: #5b6b80; font-size: 0.8125rem; line-height: 1.5; text-align: center; }

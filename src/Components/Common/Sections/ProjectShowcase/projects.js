@@ -65,10 +65,10 @@ const RAW = [
     title: "Smart Robot Car",
     category: "IoT & Robotics",
     description:
-      "A wheeled robot platform with motor control, a motion sensor, an LCD display and smart light control, built for hands-on IoT and robotics.",
+      "An IoT robot car featuring an eye-blink control system, motor control, a motion sensor and an LCD display, built for hands-on robotics and assistive technology learning.",
     image: robotCarPhoto,
-    alt: "Smart robot car with yellow wheels, motor driver, motion sensor, LCD display and a smart bulb",
-    tech: ["Motor control", "Sensors", "IoT"],
+    alt: "Smart robot car prototype with an eye-blink control system, motor driver, motion sensor and LCD display",
+    tech: ["Eye-blink Control", "Motor Control", "IoT"],
     services: ["hardware", "prototyping"],
     Icon: Car,
     rating: 5,
@@ -92,10 +92,11 @@ const RAW = [
     title: "Industrial Multi-Sensor Edge Gateway",
     category: "Embedded & Edge AI",
     description:
-      "High-reliability multi-sensor telemetry gateway designed for machine health diagnostics, predictive maintenance, and cloud sync.",
+      // TO CONFIRM (ProJenius team): written from the CHINRASU photo.
+      "Our 3D-printed CHINRASU unit uses ultrasonic sensors to read its surroundings and share live data.",
     image: edgeGatewayPhoto,
-    alt: "CHINRASU, the ProJenius multi-sensor unit",
-    tech: ["Custom board", "Edge AI", "Cloud sync"],
+    alt: "CHINRASU, the ProJenius 3D-printed multi-sensor unit with two ultrasonic sensors",
+    tech: ["Ultrasonic sensors", "Embedded control", "Cloud sync"],
     services: ["hardware", "prototyping", "pcb"],
     Icon: Cpu,
     rating: 5,

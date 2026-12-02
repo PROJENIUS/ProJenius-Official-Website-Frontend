@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Lightbulb } from "lucide-react";
+import { Link } from "react-router-dom";
 
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
 import { projectsFor } from "../../../Common/Sections/ProjectShowcase/projects.js";
+import { contactLink } from "../../../Common/serviceLinks.js";
 import "./BuiltWithUs.css";
 
 /* =============================================================================
@@ -67,6 +69,21 @@ export default function BuiltWithUs() {
               <p className="pjrpP__text">{project.description}</p>
             </li>
           ))}
+          {/* Fills the last row when it would be left short (e.g. 5 projects in
+              a 3-column grid): an invitation to start the next prototype. */}
+          {showAll && visible.length % 3 !== 0 && (
+            <li className="pjrpP__card pjrpP__card--next">
+              <Link to={contactLink("development", "prototyping-projects")} className="pjrpP__next">
+                <span className="pjrpP__media pjrpP__next-media" aria-hidden="true">
+                  <Lightbulb size={44} strokeWidth={1.6} />
+                </span>
+                <span className="pjrpP__meta">Your idea next</span>
+                <span className="pjrpP__name">Have a product idea?</span>
+                <span className="pjrpP__text">Tell us what it should do. We design, 3D print and build the prototype with you.</span>
+                <span className="pjrpP__next-cta">Start your prototype <ArrowRight size={16} aria-hidden="true" /></span>
+              </Link>
+            </li>
+          )}
         </ul>
       </div>
     </section>

@@ -34,7 +34,7 @@ const internshipDomains = [
       description: "Create responsive, interactive, and modern user interfaces using current frontend technologies." },
     { id: "backend", title: "Backend Development", category: "Development", logos: [nodeLogo],
       description: "Learn server-side development, APIs, databases, authentication, and scalable backend systems." },
-    { id: "react", title: "React JS", category: "Development", logos: [reactLogo],
+    { id: "react", title: "React.js", category: "Development", logos: [reactLogo],
       description: "Build reusable and dynamic web interfaces using React components, hooks, state, and modern patterns." },
     { id: "python", title: "Python Development", category: "Development", logos: [pythonLogo],
       description: "Develop practical applications using Python programming, automation, APIs, and backend development." },

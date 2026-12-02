@@ -20,7 +20,7 @@ const POINTS = [
 ];
 
 const VIDEO_SRC =
-    "https://www.youtube-nocookie.com/embed/1adzVmNh078?rel=0&modestbranding=1";
+    "https://www.youtube-nocookie.com/embed/KQU0tjEevoY?rel=0&modestbranding=1&playsinline=1"; // YouTube Short (vertical 9:16)
 
 const WatchTheOverview = () => (
     <section className="pj-internship-real-world" aria-labelledby="pj-internship-real-world-title">

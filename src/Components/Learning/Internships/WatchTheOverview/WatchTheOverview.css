@@ -199,3 +199,22 @@
     .pj-internship-real-world-cta { margin-top: 18px; min-height: 50px; }
 }
 
+
+/* =========================================================
+   VERTICAL VIDEO (YouTube Short, 9:16)
+   A tall phone-shaped frame instead of the wide 16:9 one, sized so the
+   whole video fits on one screen.
+========================================================= */
+.pj-internship-real-world-frame { aspect-ratio: 9 / 16; }
+.pj-internship-real-world-video {
+    width: min(100%, 360px, calc((100svh - 140px) * 9 / 16));
+    margin-inline: auto;
+}
+@media (min-width: 1025px) {
+    .pj-internship-real-world-container { grid-template-columns: minmax(0, 1fr) auto; }
+    .pj-internship-real-world-video {
+        width: min(400px, calc((100svh - 140px) * 9 / 16));
+        max-width: none;
+        margin: 0 auto;
+    }
+}

@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2, Loader2, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Copy, Loader2, MessageCircle } from "lucide-react";
 
 import { countWords, isValidEmail, isValidPhone, submitEnquiry } from "../../../../utils/enquiry.js";
 import { whatsappHref } from "../../../../utils/whatsapp.js";
+import { NAME_HINT, PHONE_HINT, isValidName, isValidShortText } from "../../../../utils/validation.js";
 import { QUESTION_GROUPS, QUESTIONS } from "./incubateData.js";
 import "./IncubationForm.css";
 
@@ -48,7 +49,11 @@ function validate(values, agreed) {
     if (q.required && empty) errors[q.id] = q.type === "checkbox" ? "Please choose at least one." : "Please answer this question.";
   });
   if (!errors.email && !isValidEmail(values.email)) errors.email = "Please enter a valid email address.";
-  if (!errors.phone && !isValidPhone(values.phone)) errors.phone = "Please enter a valid mobile number (Indian, or +country code).";
+  if (!errors.phone && !isValidPhone(values.phone)) errors.phone = PHONE_HINT;
+  if (!errors.name && !isValidName(values.name)) errors.name = NAME_HINT;
+  for (const id of ["city", "organisation", "startupName"]) {
+    if (!errors[id] && !isValidShortText(values[id], id === "city" ? 80 : 120)) errors[id] = "Please enter a real answer (letters, up to 120 characters).";
+  }
   const words = countWords(`${values.problem} ${values.solution}`);
   if (!errors.problem && !errors.solution && words < MIN_WORDS) {
     errors.solution = `Please describe the problem and your solution in at least ${MIN_WORDS} words together.`;
@@ -61,6 +66,7 @@ function validate(values, agreed) {
 export default function IncubationForm({ embedded = false, sourcePage = "incubate-apply" } = {}) {
   const [values, setValues] = useState(EMPTY);
   const [agreed, setAgreed] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | sent
   const [submitError, setSubmitError] = useState("");
@@ -150,8 +156,10 @@ export default function IncubationForm({ embedded = false, sourcePage = "incubat
     if (q.type === "radio" || q.type === "checkbox") {
       return (
         <fieldset key={q.id} className="pjinc-apply__field pjinc-apply__field--full" aria-describedby={describedBy}>
-          <legend className="pjinc-apply__label">{label}</legend>
-          {q.hint && <span id={`${fieldId}-hint`} className="pjinc-apply__hint">{q.hint}</span>}
+          <legend className="pjinc-apply__label">
+            {label}
+            {q.hint && <> <span id={`${fieldId}-hint`} className="pjinc-apply__hint">{q.hint}</span></>}
+          </legend>
           <div className="pjinc-apply__choices">
             {q.options.map((option, i) => {
               const checked = q.type === "checkbox" ? values[q.id].includes(option) : values[q.id] === option;
@@ -198,7 +206,13 @@ export default function IncubationForm({ embedded = false, sourcePage = "incubat
             {q.options.map((option) => <option key={option} value={option}>{option}</option>)}
           </select>
         ) : (
-          <input {...common} type={q.type} autoComplete={q.autoComplete} />
+          <input
+            {...common}
+            type={q.type}
+            autoComplete={q.autoComplete}
+            inputMode={q.type === "tel" ? "tel" : undefined}
+            maxLength={q.type === "tel" ? 16 : q.type === "email" ? 254 : q.id === "name" ? 60 : 120}
+          />
         )}
         {errorFor(q.id)}
       </div>
@@ -245,10 +259,32 @@ export default function IncubationForm({ embedded = false, sourcePage = "incubat
           <div id="inc-done" className="pjinc-apply__done" role="status">
             <CheckCircle2 size={40} aria-hidden="true" />
             <h3>Application received</h3>
-            <p>
-              Thank you. The ProJenius team will review it and contact you.
-              {referenceId && <> Your reference: <strong>{referenceId}</strong>.</>}
-            </p>
+            <p>Thank you. The ProJenius team will review your application and contact you.</p>
+            {referenceId && (
+              <div className="pjinc-apply__ref">
+                <span className="pjinc-apply__ref-label">Your application ID</span>
+                <div className="pjinc-apply__ref-row">
+                  <strong className="pjinc-apply__ref-id">{referenceId}</strong>
+                  <button
+                    type="button"
+                    className="pjinc-apply__ref-copy"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(referenceId).then(() => {
+                        setCopied(true);
+                        window.setTimeout(() => setCopied(false), 2000);
+                      }).catch(() => {});
+                    }}
+                    aria-label="Copy application ID"
+                  >
+                    {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+                    {copied ? "Copied" : "Copy"}
+                  </button>
+                </div>
+                <span className="pjinc-apply__ref-note">
+                  Keep this ID and mention it when you contact us about your application. We have also sent it to your email.
+                </span>
+              </div>
+            )}
             <Link className="pjds-btn pjds-btn--primary" to="/startup#startup-incubate">
               Back to Incubate at ProJenius <ArrowRight size={18} aria-hidden="true" />
             </Link>

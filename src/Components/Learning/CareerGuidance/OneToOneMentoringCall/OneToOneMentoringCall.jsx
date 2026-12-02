@@ -27,6 +27,7 @@ import "./ClockTimePicker.css";
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
 
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
+import { NAME_HINT, PHONE_HINT, isValidEmail, isValidName, isValidPhone } from "../../../../utils/validation.js";
 
 /* Booking = payment. The student picks a slot, pays the fee set by the admin
    (Razorpay), and the slot is locked for them. The confirmation email carries
@@ -290,17 +291,17 @@ const OneToOneMentoringCall = () => {
   const validateForm = () => {
     const errors = {};
     if (!formData.name.trim()) errors.name = "Full name is required";
+    else if (!isValidName(formData.name)) errors.name = NAME_HINT;
     if (!formData.email.trim()) {
       errors.email = "Email address is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+    } else if (!isValidEmail(formData.email)) {
       errors.email = "Please enter a valid email address";
     }
-    const cleanedPhone = formData.phone.replace(/[\s().-]/g, "");
     if (!formData.phone.trim()) {
       errors.phone = "Phone/WhatsApp number is required";
-    } else if (!/^(?:\+91|91|0)?[6-9]\d{9}$/.test(cleanedPhone) && !/^\+\d{7,15}$/.test(cleanedPhone)) {
-      // Same rule the enquiry API applies (Indian mobile or +international).
-      errors.phone = "Please enter a valid mobile number";
+    } else if (!isValidPhone(formData.phone)) {
+      // Same rule the booking API applies.
+      errors.phone = PHONE_HINT;
     }
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
@@ -797,6 +798,7 @@ const OneToOneMentoringCall = () => {
                     aria-describedby={formErrors.name ? "asf-name-error" : undefined}
                     type="text"
                     placeholder="e.g. Rahul Sharma"
+                    maxLength={60}
                     value={formData.name}
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
@@ -820,6 +822,7 @@ const OneToOneMentoringCall = () => {
                     aria-describedby={formErrors.email ? "asf-email-error" : undefined}
                     type="email"
                     placeholder="e.g. rahul@example.com"
+                    maxLength={254}
                     value={formData.email}
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
@@ -844,6 +847,8 @@ const OneToOneMentoringCall = () => {
                     aria-describedby={formErrors.phone ? "asf-phone-error" : undefined}
                     type="tel"
                     placeholder="e.g. 9876543210"
+                    maxLength={16}
+                    inputMode="tel"
                     value={formData.phone}
                     onChange={(e) =>
                       setFormData({ ...formData, phone: e.target.value })

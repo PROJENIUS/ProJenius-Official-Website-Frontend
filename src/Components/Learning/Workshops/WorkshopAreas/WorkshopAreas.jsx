@@ -24,6 +24,8 @@ const WORKSHOP_AREAS = [
     icon: "ai",
     title: "AI & Machine Learning",
     span: 5,
+    description:
+      "Explore how intelligent systems learn from data, interpret images and generate useful content through practical artificial intelligence applications.",
     topics: ["Artificial Intelligence", "Machine Learning", "Computer Vision", "Generative AI", "Practical AI Applications"],
   },
   {
@@ -54,6 +56,8 @@ const WORKSHOP_AREAS = [
     icon: "proto",
     title: "Product & Rapid Prototyping",
     span: 5,
+    description:
+      "Move from an early idea to a testable prototype through product design, 3D printing and hands-on hardware integration.",
     topics: ["3D printing", "Product design", "Rapid prototyping", "MVP concepts", "Hardware integration"],
   },
   {
@@ -166,6 +170,7 @@ function AreaCard({ area, index }) {
         <p className="pj-workshop-explore__desc">{area.description}</p>
       ) : (
         <>
+          {area.description && <p className="pj-workshop-explore__desc">{area.description}</p>}
           <p className="pj-workshop-explore__sub">Topics may include</p>
           <ul className="pj-workshop-explore__topics">
             {area.topics.map((topic) => (

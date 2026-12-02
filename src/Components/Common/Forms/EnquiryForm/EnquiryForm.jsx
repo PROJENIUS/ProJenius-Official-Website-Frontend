@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./EnquiryForm.css";
+import { NAME_HINT, PHONE_HINT, isValidEmail, isValidName, isValidPhone, isValidShortText, todayInIndia } from "../../../../utils/validation.js";
 
 import TypedPhrase from "../../TypedPhrase/TypedPhrase.jsx";
 
@@ -917,16 +918,25 @@ function validateField(field, value, file) {
   }
 
   const stringValue = String(value).trim();
-  if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(stringValue)) {
+  if (field.type === "email" && !isValidEmail(stringValue)) {
     return "Enter a valid email address.";
   }
 
-  if (field.type === "tel") {
-    const cleanedPhone = stringValue.replace(/[\s().-]/g, "");
-    const isIndianNumber = /^(?:\+91|91|0)?[6-9]\d{9}$/.test(cleanedPhone);
-    const isInternationalNumber = /^\+\d{7,15}$/.test(cleanedPhone);
-    if (!isIndianNumber && !isInternationalNumber) return "Enter a valid phone number.";
+  if (field.type === "tel" && !isValidPhone(stringValue)) return PHONE_HINT;
+
+  if (field.id === "name" && !isValidName(stringValue)) return NAME_HINT;
+
+  // Short typed answers (organisation, city, department, skills…).
+  if (field.type === "text" && field.id !== "name" && !field.minWords && !isValidShortText(stringValue)) {
+    return "Please enter a real answer (letters, up to 120 characters).";
   }
+
+  if (field.type === "number") {
+    const count = Number(stringValue);
+    if (!Number.isInteger(count) || count < 1 || count > 10000) return "Enter a whole number from 1 to 10,000.";
+  }
+
+  if (field.type === "date" && stringValue < todayInIndia()) return "Please choose a date from today onwards.";
 
   if (field.minWords || field.maxWords) {
     const words = countWords(stringValue);
@@ -1354,6 +1364,14 @@ function renderFormField({ field, value, fileValue, error, onChange, onFileChang
         placeholder={field.placeholder}
 
         autoComplete={field.autoComplete}
+
+        /* Limits in the field itself: phone keypad and length, a sensible
+           number range, no past dates, and a cap on short text. */
+        inputMode={field.type === "tel" ? "tel" : field.type === "number" ? "numeric" : undefined}
+        maxLength={field.type === "tel" ? 16 : field.type === "email" ? 254 : field.type === "text" && !field.minWords ? (field.id === "name" ? 60 : 120) : undefined}
+        min={field.type === "number" ? 1 : field.type === "date" ? todayInIndia() : undefined}
+        max={field.type === "number" ? 10000 : undefined}
+        step={field.type === "number" ? 1 : undefined}
 
         /* The "Other" box opens on a click, so put the cursor straight in it. */
 
