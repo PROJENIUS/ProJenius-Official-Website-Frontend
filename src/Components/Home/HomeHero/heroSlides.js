@@ -115,13 +115,17 @@ export const BUILTIN_HERO_IMAGES = Object.freeze({
   "hero-slide-5": heroSlide5,
 });
 
-/* Technology capability strip shown under the hero copy. */
+/* What ProJenius offers, shown under the hero copy. Each item opens the page
+   that covers it. */
 export const HERO_CAPABILITIES = [
-  "Web",
-  "Mobile Apps",
-  "Software",
-  "AI/ML",
-  "IoT",
-  "Product Engineering",
-  "3D Design",
+  { label: "Web Development", to: "/services/development" },
+  { label: "Mobile Apps", to: "/services/development" },
+  { label: "Software", to: "/services/development" },
+  { label: "AI/ML", to: "/services/development" },
+  { label: "IoT & Embedded", to: "/services/hardware-embedded-systems" },
+  { label: "PCB Design", to: "/services/pcb-design-fabrication" },
+  { label: "3D Prototyping", to: "/services/rapid-prototyping" },
+  { label: "Courses", to: "/services/courses" },
+  { label: "Startup Support", to: "/startup" },
+  { label: "Patent Support", to: "/startup" },
 ];

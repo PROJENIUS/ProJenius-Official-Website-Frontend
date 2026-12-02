@@ -5,7 +5,9 @@
 ========================================================= */
 
 import ServiceHero from "../../../Common/Sections/ServiceHero/ServiceHero.jsx";
-import SoftwareHeroVisual from "../SoftwareHeroVisual/SoftwareHeroVisual.jsx";
+/* Option C: animated "code → live product" visual. The earlier screenshot
+   visual (../SoftwareHeroVisual) is kept for the laptop + phone option. */
+import SoftwareBuildVisual from "../SoftwareBuildVisual/SoftwareBuildVisual.jsx";
 import usePageHero from "../../../../pageHeroes/usePageHero.js";
 import { HERO_DEFAULTS } from "../../../../pageHeroes/heroDefaults.js";
 
@@ -24,7 +26,7 @@ export default function SoftwareDevelopmentHero() {
       primary={hero.primary}
       secondary={hero.secondary}
       backdrop={hero.backdrop}
-      visual={<SoftwareHeroVisual screens={[{ image: hero.screen1, alt: hero.screen1Alt }, { image: hero.screen2, alt: hero.screen2Alt }]} />}
+      visual={<SoftwareBuildVisual />}
       className="pjsv-hero--software"
     />
   );

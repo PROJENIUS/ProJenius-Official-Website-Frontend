@@ -22,13 +22,13 @@ const SERVICES = [
     title: "Rapid Prototyping",
     description:
       "Rapid prototyping and 3D printing for product concepts, custom components, functional parts and development-ready prototypes.",
-    to: "/services/rapid-prototyping",
+    to: "/services/rapid-prototyping#prototyping-build",
     Icon: Boxes,
   },
   {
     title: "PCB Design & Fabrication",
     description: "PCB design and fabrication for electronic systems and product development.",
-    to: "/services/pcb-design-fabrication",
+    to: "/services/pcb-design-fabrication#pcb-workflow",
     Icon: CircuitBoard,
   },
   {
@@ -40,7 +40,7 @@ const SERVICES = [
   {
     title: "Internships",
     description: "Gain hands-on technical experience through guided projects and practical learning.",
-    to: "/services/internship",
+    to: "/services/internship#internship-domains",
     Icon: BriefcaseBusiness,
   },
 ];

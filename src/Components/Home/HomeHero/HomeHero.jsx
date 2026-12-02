@@ -274,11 +274,21 @@ export default function HomeHero() {
             })}
           </div>
 
-          <ul className="pjh-hero__capabilities" aria-label="What we build">
-            {HERO_CAPABILITIES.map((capability) => (
-              <li key={capability}>{capability}</li>
-            ))}
-          </ul>
+          {/* One line that glides right to left; the list is drawn twice so
+              the loop is seamless (the copy is hidden from screen readers). */}
+          <nav className="pjh-hero__capabilities" aria-label="What we offer">
+            <div className="pjh-hero__cap-track">
+              {[0, 1].map((copy) => (
+                <ul key={copy} className="pjh-hero__cap-list" aria-hidden={copy ? "true" : undefined}>
+                  {HERO_CAPABILITIES.map((capability) => (
+                    <li key={capability.label}>
+                      <Link to={capability.to} tabIndex={copy ? -1 : undefined}>{capability.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </nav>
         </div>
 
         {/* Right column: featured image + three thumbnails --------------- */}

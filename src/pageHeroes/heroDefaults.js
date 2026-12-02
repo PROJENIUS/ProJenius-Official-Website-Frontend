@@ -57,7 +57,7 @@ export const HERO_DEFAULTS = {
       { image: aboutHero1, alt: "ProJenius founders on stage at the CII Connect Madurai AI event", category: "Industry Keynote", title: "CII Connect Madurai AI Summit" },
       { image: aboutHero2, alt: "Students soldering and building electronics with the ProJenius team", category: "Hands-on Engineering", title: "Minds Building Solutions" },
       { image: aboutHero3, alt: "Students working on laptops in a ProJenius lab session", category: "Learning Lab", title: "Hands-On Learning Sessions" },
-      { image: aboutHero4, alt: "Recognition moments from the Tech Meraki 4.0 event", category: "Recognition", title: "Tech Meraki 4.0" },
+      { image: aboutHero4, alt: "ProJenius founders receiving awards for innovation and entrepreneurship", category: "Recognition", title: "Founders Honoured for Innovation" },
       { image: aboutHero5, alt: "Students and mentors receiving recognition at a science and innovation event", category: "Recognition", title: "Science & Innovation Honours" },
     ],
   },

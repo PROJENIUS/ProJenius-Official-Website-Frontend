@@ -1,4 +1,4 @@
-import { Bot, Car, Cpu, Droplets, Recycle, TriangleAlert } from "lucide-react";
+import { Bot, Car, Cpu, Droplets, Scale, TriangleAlert } from "lucide-react";
 
 /* Each project names its own photo (src/assets/Common/Projects/), so a photo
    can never slide onto the wrong project. */
@@ -48,15 +48,15 @@ const RAW = [
   },
   {
     id: "smart-waste",
-    title: "Smart Waste Classification Unit",
-    category: "IoT & Automation",
+    title: "Load Cell Weight Measurement System",
+    category: "IoT & Instrumentation",
     description:
-      "Automated sensor-based segregation and capacity monitoring unit to streamline waste classification and urban sustainability.",
+      "A load cell and HX711 amplifier measure an object's weight, with the reading displayed on an LCD.",
     image: smartWastePhoto,
-    alt: "Smart waste unit: a bin tray on a load cell with an ESP32 and an LCD weight display",
-    tech: ["Sensors", "Automation", "IoT"],
+    alt: "A load-cell weight measurement prototype connected to an HX711 amplifier and LCD display",
+    tech: ["Load Cell", "HX711", "LCD Display"],
     services: ["hardware", "prototyping"],
-    Icon: Recycle,
+    Icon: Scale,
     rating: 5,
   },
   {

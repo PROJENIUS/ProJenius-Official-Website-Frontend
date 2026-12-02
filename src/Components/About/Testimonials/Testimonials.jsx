@@ -151,6 +151,10 @@ export default function Testimonials() {
                                 <span className="pjds-sr-only">: rated {rating.toFixed(1)} out of 5</span>
                             </p>
 
+                            <p className="pja-testi__note">
+                                Real reviews, shown live from Google.
+                            </p>
+
                             <div className="pja-testi__summary-actions">
                                 <a className="pjds-btn pjds-btn--primary" href={reviewsUrl} target="_blank" rel="noopener noreferrer">
                                     Read all reviews

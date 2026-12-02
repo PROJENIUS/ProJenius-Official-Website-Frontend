@@ -189,9 +189,11 @@
 
 .journey-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 600px; /* was 480px */
-  min-height: 0;
+  min-height: 374px;
   padding: 25px 28px 23px;
   overflow: visible;
   border: 1px solid rgba(148, 163, 184, 0.15);
@@ -292,7 +294,8 @@
   max-width: 100%;
   overflow-x: auto;
   gap: 6px;
-  margin-top: 18px;
+  margin-top: auto;
+  padding-top: 18px;
   overscroll-behavior-inline: contain;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -589,7 +592,6 @@
 
   .journey-card {
     max-width: none;
-    min-height: 0;
     padding: 20px 20px 19px;
     border-radius: 13px;
   }

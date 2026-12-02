@@ -12,49 +12,48 @@ import "./OurStory.css";
 
 const JOURNEY_DATA = [
   {
-    year: "Jan-2024",
-    title: "Identifying the Technology Gap",
-    subtitle:
-      "Bridging the Gap Between Classroom Learning and Real-World Innovation",
+    year: "2023",
+    title: "G-Nut Innovation Begins",
+    subtitle: "From an Engineering Idea to an Innovation Project",
     description:
-      "ProJenius Innovation Technology Private Limited began with a vision to bridge the gap between academic learning and real-world technology application. We recognised that students in schools and colleges needed more opportunities for hands-on experience, practical engineering, and technology-driven problem-solving. Our mission was to create an environment where learners could move beyond theoretical knowledge and explore innovation through real-world projects and emerging technologies.",
-    tags: ["Technology Innovation", "Practical Learning", "Technical Skills"],
+      "ProJenius began with G-Nut, an engineering innovation project launched in 2023. The initiative grew from an idea into a practical project, giving us an early opportunity to explore product development, test engineering concepts and consider how technology can address real-world needs. This first step laid the foundation for our continued work in innovation, experimentation and building useful engineering solutions.",
+    tags: ["G-Nut Innovation", "Engineering", "Project Development"],
     icon: Target,
   },
   {
-    year: "Jun-2024",
-    title: "Technical Training & Mentorship",
-    subtitle: "Empowering Students Through Hands-On Technology Education",
+    year: "2024",
+    title: "Product Development & Refinement",
+    subtitle: "Developing and Improving Innovative Ideas",
     description:
-      "To address this gap, we focused on technical training, student mentorship, and practical technology education. By encouraging learners to work with emerging technologies, we aimed to strengthen their technical skills and problem-solving abilities. Our approach connects theoretical knowledge with practical implementation, helping students explore fields such as Artificial Intelligence (AI), the Internet of Things (IoT), embedded systems, electronics, and software development.",
-    tags: ["Technical Training", "Student Mentorship", "Emerging Technologies"],
+      "Building on our early innovation efforts, we focused on developing and refining ideas into practical product concepts. Through engineering design, experimentation and prototyping, we worked to improve how ideas function and solve problems. This stage strengthened our product development process and gave ProJenius a clearer direction for turning early concepts into more complete and useful technology solutions.",
+    tags: ["Product Development", "Prototyping", "Innovation"],
     icon: GraduationCap,
   },
   {
-    year: "Jan-2025",
-    title: "Product Development & Rapid Prototyping",
-    subtitle: "Transforming Innovative Ideas into Working Prototypes",
+    year: "2025",
+    title: "ProJenius Freelancing Journey",
+    subtitle: "Turning Technical Skills into Client Solutions",
     description:
-      "Through mentoring and collaborative learning, we encountered ideas with the potential to solve real-world problems. This inspired us to expand beyond training into product development, research, and rapid prototyping. By combining hardware engineering, embedded systems, PCB design, software development, and IoT technologies, we began exploring ways to transform concepts into functional prototypes and practical technology solutions.",
-    tags: ["Product Development", "Rapid Prototyping", "Research & Development"],
+      "In 2025, ProJenius began its freelancing journey, applying software, hardware and engineering skills to client requirements. Working on real-world client projects helped us understand business needs, shape practical solutions and deliver technology services. This experience strengthened our ability to collaborate with clients and laid the groundwork for ProJenius's growth as a technology services company.",
+    tags: ["Freelancing", "Client Projects", "Technology Services"],
     icon: Cpu,
   },
   {
-    year: "Jun-2025",
-    title: "AI, IoT & Emerging Technology Solutions",
-    subtitle: "Engineering Smarter Solutions for Real-World Challenges",
+    year: "2025",
+    title: "Innovation & Industry Achievements",
+    subtitle: "Recognizing Innovation, Ideas & Technical Excellence",
     description:
-      "Our focus expanded towards developing technology-driven solutions using Artificial Intelligence, Machine Learning, IoT, embedded systems, and intelligent automation. We explored applications across agriculture, accessibility, safety, and resource management, demonstrating how emerging technologies can support practical problem-solving. Through experimentation, interdisciplinary engineering, and continuous development, we continued strengthening our approach to innovation and product engineering.",
-    tags: ["Artificial Intelligence", "IoT Solutions", "Embedded Systems"],
+      "Alongside client work, ProJenius took part in innovation challenges, technical competitions and industry initiatives. These experiences gave our ideas opportunities to be presented, reviewed and recognized, while exposing the team to new engineering challenges. Participation strengthened our focus on practical problem-solving, technical excellence and developing innovative solutions with real-world potential.",
+    tags: ["Innovation Challenges", "Recognition", "Technical Excellence"],
     icon: Brain,
   },
   {
-    year: "Jan-2026",
-    title: "Innovation, Recognition & Growth",
-    subtitle: "Advancing Research, Product Engineering & Startup Innovation",
+    year: "2026",
+    title: "Company Incorporation",
+    subtitle: "Establishing ProJenius as a Technology Company",
     description:
-      "As ProJenius continued its journey, we strengthened our focus on research and development, technology projects, innovation challenges, and practical product engineering. These activities helped us explore new ideas, improve technical capabilities, and encourage students and innovators to develop solutions beyond the classroom. We continue to pursue opportunities that connect technology development with entrepreneurship, collaborative innovation, and startup support.",
-    tags: ["Innovation & R&D", "Product Engineering", "Startup Support"],
+      "In 2026, ProJenius Innovation Technology Private Limited was formally incorporated as a company. This milestone established a structured foundation for our work across technology services, product engineering and innovation. Building on our early G-Nut project, product development, freelancing experience and industry achievements, incorporation marked our transition into a technology company focused on delivering practical solutions and supporting new ideas.",
+    tags: ["Company Incorporation", "Technology Company", "Growth"],
     icon: Rocket,
   },
   {
@@ -62,7 +61,7 @@ const JOURNEY_DATA = [
     title: "Building an Innovation & Technology Ecosystem",
     subtitle: "Connecting Students, Startups, Academia & Industry",
     description:
-      "Our long-term vision is to build a collaborative innovation ecosystem that connects students, innovators, startups, academic institutions, and industry. Through hands-on technology training, mentorship, hackathons, research collaboration, rapid prototyping, and startup support, we aim to help promising ideas progress from concept validation to product development. ProJenius aspires to make technology innovation more accessible by connecting education, engineering, entrepreneurship, and real-world implementation.",
+      "Our long-term vision is to build a collaborative innovation ecosystem connecting students, innovators, startups, academic institutions and industry. Through hands-on technology training, mentorship, hackathons, research collaboration, rapid prototyping and startup support, we aim to help promising ideas progress from concept validation to product development. ProJenius aspires to make technology innovation more accessible by connecting education, engineering, entrepreneurship and real-world implementation.",
     tags: [
       "Academia–Industry Collaboration",
       "Technology Incubation",

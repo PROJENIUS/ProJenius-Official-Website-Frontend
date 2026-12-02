@@ -359,3 +359,6 @@ main > section:nth-of-type(odd).pjpcbA {
   .pjpcbA__stage-label { display: none; }
   .pjpcbA__scroller .pjpcbA__pulse path { animation: none; }
 }
+
+/* Links to #pcb-workflow stop just below the fixed navbar. */
+#pcb-workflow { scroll-margin-top: calc(var(--pjds-nav-offset, 96px) - 16px); }

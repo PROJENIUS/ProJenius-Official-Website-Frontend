@@ -421,3 +421,6 @@ main > section:nth-of-type(odd).pjrpA {
     animation: none;
   }
 }
+
+/* Links to #prototyping-build stop just below the fixed navbar. */
+#prototyping-build { scroll-margin-top: calc(var(--pjds-nav-offset, 96px) - 16px); }

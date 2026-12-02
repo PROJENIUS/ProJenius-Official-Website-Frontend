@@ -1,0 +1,229 @@
+/* =============================================================================
+   SOFTWARE BUILD VISUAL — every rule is scoped beneath .pjsb
+   Fixed sizes throughout, so typing and filling-in never shift the layout.
+   ============================================================================= */
+
+.pjsb {
+  position: relative;
+  margin: 0;
+  padding: 24px 0 0 24px;
+}
+
+.pjsb__window {
+  overflow: hidden;
+  border: 1px solid rgba(90, 214, 248, 0.22);
+  border-radius: 14px;
+  background: #0a1628;
+  box-shadow: 0 30px 70px rgba(2, 8, 18, 0.5);
+  transition: opacity 450ms ease, transform 450ms var(--pjds-ease);
+}
+
+.pjsb.is-fading .pjsb__window { opacity: 0.35; }
+
+.pjsb__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(7, 20, 38, 0.95);
+}
+.pjsb__bar span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+.pjsb__bar span:nth-child(1) { background: #ff6b6b; }
+.pjsb__bar span:nth-child(2) { background: #ffd21f; }
+.pjsb__bar span:nth-child(3) { background: #3ddc97; }
+.pjsb__bar i {
+  margin-left: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(226, 232, 240, 0.7);
+  font: 500 0.6875rem/1.2 ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-style: normal;
+}
+
+/* ---- Editor -------------------------------------------------------------- */
+.pjsb__window--editor { width: 84%; }
+
+.pjsb__code {
+  height: 252px;
+  margin: 0;
+  padding: 14px 0 10px;
+  overflow: hidden;
+  font: 500 0.8125rem/1.85 ui-monospace, "Cascadia Code", Consolas, monospace;
+  color: #cbd5e1;
+  white-space: pre;
+}
+.pjsb__line { display: flex; min-height: 1.85em; }
+.pjsb__num {
+  flex: 0 0 38px;
+  padding-right: 14px;
+  color: rgba(148, 163, 184, 0.4);
+  font-weight: 400;
+  text-align: right;
+  user-select: none;
+}
+.pjsb__line code { font: inherit; }
+.pjsb-tok--k { color: #c792ea; }
+.pjsb-tok--f { color: #5ad6f8; }
+.pjsb-tok--s { color: #c3e88d; }
+.pjsb-tok--a { color: #ffcb6b; }
+.pjsb-tok--t { color: #e2e8f0; }
+
+.pjsb__cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: -0.18em;
+  background: #5ad6f8;
+  animation: pjsb-blink 0.9s steps(1) infinite;
+}
+@keyframes pjsb-blink { 50% { opacity: 0; } }
+
+.pjsb__terminal {
+  height: 38px;
+  padding: 0 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(2, 8, 18, 0.55);
+  color: rgba(203, 213, 225, 0.8);
+  font: 500 0.75rem/38px ui-monospace, "Cascadia Code", Consolas, monospace;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.pjsb__terminal.is-on { opacity: 1; }
+.pjsb__prompt { color: #5ad6f8; }
+.pjsb__terminal em { color: #3ddc97; font-style: normal; }
+
+/* ---- Live preview -------------------------------------------------------- */
+.pjsb__window--preview {
+  position: absolute;
+  right: 0;
+  bottom: 44px;
+  width: 52%;
+  background: #f5f8fc;
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+}
+.pjsb.is-live .pjsb__window--preview { opacity: 1; transform: none; }
+.pjsb.is-live.is-fading .pjsb__window--preview { opacity: 0.35; }
+
+.pjsb__app { padding: 14px 14px 12px; }
+.pjsb__app-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  color: #071a35;
+  font: 800 0.875rem/1.2 var(--pjds-font-heading, inherit);
+}
+.pjsb__app-title svg { color: #127aa8; }
+
+.pjsb__kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pjsb__kpi {
+  padding: 8px 9px;
+  border: 1px solid rgba(7, 26, 53, 0.07);
+  border-radius: 9px;
+  background: #fff;
+}
+.pjsb__kpi strong {
+  display: block;
+  color: #071a35;
+  font: 800 0.9375rem/1.15 var(--pjds-font-heading, inherit);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pjsb__kpi small { display: block; margin-top: 2px; color: #64748b; font-size: 0.625rem; white-space: nowrap; }
+
+.pjsb__chart {
+  position: relative;
+  height: 92px;
+  margin-top: 10px;
+  padding: 8px;
+  border: 1px solid rgba(7, 26, 53, 0.07);
+  border-radius: 9px;
+  background: #fff;
+}
+.pjsb__bars { display: flex; align-items: flex-end; gap: 6px; height: 100%; }
+.pjsb__bars span {
+  flex: 1;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #5ad6f8, #127aa8);
+  opacity: 0.85;
+  transition: height 260ms var(--pjds-ease);
+}
+.pjsb__line-chart { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); overflow: visible; }
+.pjsb__line-chart path {
+  fill: none;
+  stroke: #ffb020;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+
+}
+
+.pjsb__toast {
+  position: absolute;
+  right: 12px;
+  top: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #0f9d63;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(15, 157, 99, 0.35);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 300ms ease, transform 300ms var(--pjds-ease);
+}
+.pjsb__toast.is-on { opacity: 1; transform: none; }
+
+/* ---- Chips and caption --------------------------------------------------- */
+.pjsb__chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid rgba(90, 214, 248, 0.3);
+  border-radius: 999px;
+  background: rgba(7, 20, 38, 0.92);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(2, 8, 18, 0.45);
+}
+.pjsb__chip svg { color: #5ad6f8; }
+.pjsb__chip--one { top: 0; left: 0; }
+.pjsb__chip--two { top: 0; right: 0; }
+
+.pjsb__caption {
+  max-width: 46%;
+  margin-top: 18px;
+  color: rgba(203, 213, 225, 0.72);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* ---- Phones -------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .pjsb { padding: 18px 0 0; }
+  .pjsb__window--editor { width: 100%; }
+  .pjsb__code { height: 214px; font-size: 0.6875rem; }
+  .pjsb__num { flex-basis: 28px; padding-right: 10px; }
+  .pjsb__window--preview { position: relative; right: auto; bottom: auto; width: 88%; margin: -40px 0 0 auto; }
+  .pjsb__chip--one { left: 8px; }
+  .pjsb__chip--two { display: none; }
+  .pjsb__caption { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pjsb__window, .pjsb__terminal, .pjsb__toast, .pjsb__bars span { transition: none; }
+  .pjsb__cursor { animation: none; }
+}

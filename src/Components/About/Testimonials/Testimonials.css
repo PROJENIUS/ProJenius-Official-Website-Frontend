@@ -426,3 +426,16 @@ img.pja-testi__avatar {
   }
 }
 
+
+/* Rating card: as tall as its content (no empty middle), lined up with the
+   top of the review cards. On phones it stacks above them as before. */
+.pja-testi__layout > .pja-testi__summary { align-self: start; }
+.pja-testi__summary .pja-testi__summary-actions { margin-top: 0; padding-top: 18px; gap: 10px; }
+.pja-testi__note {
+  margin: 16px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(7, 26, 53, 0.08);
+  color: #5b6b80;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
