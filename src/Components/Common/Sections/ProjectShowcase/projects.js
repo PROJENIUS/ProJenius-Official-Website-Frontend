@@ -60,7 +60,7 @@ const RAW = [
     rating: 5,
   },
   {
-    // TO CONFIRM (ProJenius team): name and description written from the photo.
+    // Confirmed by the ProJenius team: eye-blink control for people with paralysis.
     id: "smart-robot-car",
     title: "Eye-Blink Controlled Assistive Robot",
     category: "Assistive Technology",
