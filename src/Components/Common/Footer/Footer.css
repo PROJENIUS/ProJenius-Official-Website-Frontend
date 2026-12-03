@@ -874,3 +874,9 @@
 .pjh-footer__cookie-btn { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
 .pjh-footer__cookie-btn:hover { color: #20c8f5; text-decoration: underline; }
 .pjh-footer__cookie-btn:focus-visible { outline: 2px solid #20c8f5; outline-offset: 2px; }
+
+/* Clear space between "Learning & Development" and "Get in Touch":
+   the long heading ran almost into the next column. */
+@media (min-width: 900px) {
+  .pjh-footer__touch-col { padding-left: clamp(20px, 2.4vw, 40px); }
+}

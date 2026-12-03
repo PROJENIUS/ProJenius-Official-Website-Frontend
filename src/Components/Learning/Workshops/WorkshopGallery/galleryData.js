@@ -29,9 +29,9 @@ const PHOTOS = [
   { image: galleryPhoto1, caption: "Students receive recognition at a ProJenius workshop", place: "SRM, Chennai" },
   { image: galleryPhoto2, caption: "Students attend a packed ProJenius workshop auditorium", place: "GTN Arts, Dindigul" },
   { image: galleryPhoto3, caption: "Ideas wall from a ProJenius workshop" },
-  { image: galleryPhoto4, caption: "Online session with students" },
-  { image: galleryPhoto5, caption: "Certificate presentation at a ProJenius workshop", place: "KLNCET, Madurai", cropTop: true },
   { image: galleryPhoto6, caption: "Young learners with the ProJenius IoT Learning Kit" },
+  { image: galleryPhoto5, caption: "Certificate presentation at a ProJenius workshop", place: "KLNCET, Madurai", cropTop: true },
+  { image: galleryPhoto4, caption: "Online session with students" },
 ];
 
 const VIDEOS = [

@@ -62,13 +62,13 @@ const RAW = [
   {
     // TO CONFIRM (ProJenius team): name and description written from the photo.
     id: "smart-robot-car",
-    title: "Smart Robot Car",
-    category: "IoT & Robotics",
+    title: "Eye-Blink Controlled Assistive Robot",
+    category: "Assistive Technology",
     description:
-      "An IoT robot car featuring an eye-blink control system, motor control, a motion sensor and an LCD display, built for hands-on robotics and assistive technology learning.",
+      "Built for people with paralysis: deliberate eye blinks become commands that drive the robot and switch on the light, with an LCD showing each command.",
     image: robotCarPhoto,
-    alt: "Smart robot car prototype with an eye-blink control system, motor driver, motion sensor and LCD display",
-    tech: ["Eye-blink Control", "Motor Control", "IoT"],
+    alt: "Eye-blink controlled assistive robot with wheels, motor driver, sensor, LCD display and a smart bulb",
+    tech: ["Eye-blink control", "Assistive tech", "Motor control"],
     services: ["hardware", "prototyping"],
     Icon: Car,
     rating: 5,

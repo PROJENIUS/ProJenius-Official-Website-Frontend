@@ -30,7 +30,7 @@ const storyHighlights = [
     { title: "Intern Testimonials", Icon: MessageCircle, href: "/about#testimonials-section" },
     { title: "Student Reviews", Icon: Star, href: GOOGLE_REVIEWS_URL, external: true },
     { title: "Placement Achievements", Icon: Trophy },
-    { title: "Student Videos", Icon: PlayCircle, href: INTERN_VIDEOS.some((video) => video.file) ? "#intern-videos" : undefined },
+    { title: "Student Videos", Icon: PlayCircle, href: INTERN_VIDEOS.length ? "#intern-videos" : undefined },
 ];
 
 const successStats = [
