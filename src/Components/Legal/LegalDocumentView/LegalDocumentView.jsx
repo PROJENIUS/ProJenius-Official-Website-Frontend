@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import LegalLayout from "../LegalLayout/LegalLayout.jsx";
+import { renderLegalBody } from "../legalText.jsx";
 import { openCookieSettings } from "../../Common/CookieNotice/cookieConsent.js";
 import {
   fetchLegalDocument,
@@ -12,69 +12,6 @@ const DOCUMENT_TITLES = {
   "privacy-policy": "Privacy Policy",
   "cookie-policy": "Cookie Policy",
 };
-
-/* A paragraph whose lines all start with "• " is shown as a bullet list. */
-function renderBlock(text, key) {
-  const lines = String(text || "").split("\n").map((line) => line.trim()).filter(Boolean);
-  if (lines.length && lines.every((line) => line.startsWith("• "))) {
-    return <ul key={key}>{lines.map((line, index) => <li key={index}>{renderParagraph(line.slice(2), `${key}-${index}`).props.children}</li>)}</ul>;
-  }
-  return renderParagraph(lines.join(" "), key);
-}
-
-function renderParagraph(text, key) {
-  const pieces = String(text || "").split(
-    /(teamprojenius@gmail\.com|Privacy Policy|Cookie Policy|Live Training Refund Policy|live-training terms page|Contact page)/g,
-  );
-
-  return (
-    <p key={key}>
-      {pieces.map((part, index) => {
-        if (part === "teamprojenius@gmail.com") {
-          return (
-            <a key={index} href="mailto:teamprojenius@gmail.com">
-              {part}
-            </a>
-          );
-        }
-
-        if (part === "Privacy Policy") {
-          return (
-            <Link key={index} to="/privacy-policy">
-              {part}
-            </Link>
-          );
-        }
-
-        if (part === "Cookie Policy") {
-          return <Link key={index} to="/cookie-policy">{part}</Link>;
-        }
-
-        if (part === "Live Training Refund Policy") {
-          return <Link key={index} to="/services/courses/terms">{part}</Link>;
-        }
-
-        if (part === "live-training terms page") {
-          return (
-            <Link key={index} to="/services/courses/terms">
-              {part}
-            </Link>
-          );
-        }
-
-        if (part === "Contact page") {
-          return (
-            <Link key={index} to="/contact">
-              {part}
-            </Link>
-          );
-        }
-
-        return part;
-      })}
-    </p>
-  );
-}
 
 function LegalMessage({ title, message, onRetry }) {
   return (
@@ -146,23 +83,24 @@ export default function LegalDocumentView({ documentKey }) {
     .slice()
     .sort((first, second) => first.order - second.order);
 
+  const contents = orderedSections.map((section, index) => ({ id: `section-${index + 1}`, number: index + 1, heading: section.heading }));
+
   return (
     <LegalLayout
       title={document.title}
       lastUpdated={formatLegalDate(document.lastUpdated)}
+      contents={contents}
     >
       <div className="pj-legal-document">
-        {renderParagraph(document.introduction, "intro")}
+        {document.introduction && <div className="pj-legal-document__intro">{renderLegalBody(document.introduction, "intro")}</div>}
         {orderedSections.map((section, index) => (
-          <section key={`${section.order}-${section.heading}`}>
-            <h2>{index + 1}. {section.heading}</h2>
-            {String(section.body)
-              .split(/\n\s*\n/)
-              .filter(Boolean)
-              .map((paragraph, paragraphIndex) => renderBlock(
-                paragraph,
-                `${section.order}-${paragraphIndex}`,
-              ))}
+          <section key={`${section.order}-${section.heading}`} id={`section-${index + 1}`} className="pj-legal-document__section" aria-labelledby={`section-${index + 1}-title`}>
+            <h2 id={`section-${index + 1}-title`}>
+              <span className="pj-legal-document__num" aria-hidden="true">{index + 1}</span>
+              <span className="pjds-sr-only">{index + 1}. </span>
+              {section.heading}
+            </h2>
+            {renderLegalBody(section.body, `s${index}`)}
           </section>
         ))}
         {documentKey === "cookie-policy" && (

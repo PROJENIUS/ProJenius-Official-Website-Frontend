@@ -116,3 +116,58 @@
     overflow-y: auto;
   }
 }
+
+/* ---- Colourful menu + "On this page" ------------------------------------ */
+.pj-legal-sidebar { border-right-color: #e3edf5; }
+.pj-legal-sidebar__heading { color: #102846; }
+.pj-legal-sidebar__link { border-radius: 10px; transition: background-color 160ms ease, color 160ms ease; }
+.pj-legal-sidebar__link:hover { background: #f1f9fd; color: #0b77a3; }
+.pj-legal-sidebar__link.is-active {
+  background: linear-gradient(90deg, #e3f6fd, #f3fbff);
+  color: #0b5f86;
+  box-shadow: inset 4px 0 0 #20c8f5;
+}
+
+.pj-legal-sidebar__contents { margin-top: 26px; padding-top: 18px; border-top: 1px solid #e3edf5; }
+.pj-legal-sidebar__contents-title {
+  margin: 0 0 10px;
+  color: #127aa8;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.pj-legal-sidebar__contents ol { margin: 0; padding: 0; list-style: none; }
+.pj-legal-sidebar__contents a {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: #4a5d75;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.pj-legal-sidebar__contents a:hover { background: #f1f9fd; color: #0b5f86; }
+.pj-legal-sidebar__contents a.is-current { background: #e3f6fd; color: #071a35; font-weight: 700; }
+.pj-legal-sidebar__contents-num {
+  display: inline-grid;
+  place-items: center;
+  height: 22px;
+  border-radius: 6px;
+  background: #eef4f9;
+  color: #127aa8;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.pj-legal-sidebar__contents a.is-current .pj-legal-sidebar__contents-num { background: #20c8f5; color: #ffffff; }
+.pj-legal-sidebar__contents a:focus-visible,
+.pj-legal-sidebar__link:focus-visible { outline: 2px solid #20c8f5; outline-offset: 2px; }
+
+/* Phones: the section list would push the text far down; the numbered
+   headings in the page do that job there. */
+@media (max-width: 760px) {
+  .pj-legal-sidebar__contents { display: none; }
+}

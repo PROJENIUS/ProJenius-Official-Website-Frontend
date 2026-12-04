@@ -5,6 +5,7 @@ import {
   formatLegalDate,
 } from "../../../utils/legalDocuments.js";
 import "./CourseTermsContent.css";
+import { renderLegalBody } from "../legalText.jsx";
 
 export default function CourseTermsContent() {
   const [loaded, setLoaded] = useState(null);
@@ -79,19 +80,18 @@ export default function CourseTermsContent() {
                 it.
               </p>
             )}
-            <p className="pj-course-terms__intro">
-              {document.introduction}
-            </p>
+            <div className="pj-course-terms__intro">
+              {renderLegalBody(document.introduction, "intro")}
+            </div>
             <div className="pj-course-terms__sections">
               {orderedSections.map((section, index) => (
                 <section key={`${section.order}-${section.heading}`}>
-                  <h2>{index + 1}. {section.heading}</h2>
-                  {String(section.body)
-                    .split(/\n\s*\n/)
-                    .filter(Boolean)
-                    .map((paragraph, paragraphIndex) => (
-                      <p key={paragraphIndex}>{paragraph}</p>
-                    ))}
+                  <h2>
+                    <span className="pj-legal-document__num" aria-hidden="true">{index + 1}</span>
+                    <span className="pjds-sr-only">{index + 1}. </span>
+                    {section.heading}
+                  </h2>
+                  {renderLegalBody(section.body, `s${index}`)}
                 </section>
               ))}
             </div>

@@ -97,3 +97,38 @@
   -webkit-hyphens: auto;
   overflow-wrap: break-word;
 }
+
+/* ---- Colourful legal page ----------------------------------------------- */
+.pj-legal-document__intro {
+  margin: 0 0 34px;
+  padding: 22px 26px;
+  border: 1px solid #cfeffb;
+  border-left: 5px solid #20c8f5;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f2fbff, #ffffff 70%);
+  color: #1e3550;
+}
+.pj-legal-document__intro p:last-child { margin-bottom: 0; }
+
+.pj-legal-document__section {
+  scroll-margin-top: 120px;
+  margin: 0 0 14px;
+  padding: 22px 0 8px;
+  border-top: 1px solid #e6edf4;
+}
+.pj-legal-document__section:first-of-type { border-top: 0; padding-top: 0; }
+.pj-legal-document__section h2 {
+  display: flex;
+  align-items: center;
+  margin: 0 0 14px;
+  color: #102846;
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  line-height: 1.3;
+}
+.pj-legal-document__section p { color: #34465e; }
+
+@media (max-width: 760px) {
+  .pj-legal-document__intro { padding: 18px; border-radius: 14px; }
+  .pj-legal-document__num { min-width: 30px; height: 30px; margin-right: 10px; border-radius: 9px; font-size: 0.85rem; }
+  .pj-legal-document__section { scroll-margin-top: 84px; }
+}

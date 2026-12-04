@@ -1,0 +1,65 @@
+/* =============================================================================
+   LEGAL TEXT THEME — shared by every legal page
+   Navy text, ProJenius cyan accents, numbered section badges, bold that
+   stands out, coloured bullets.
+   ============================================================================= */
+
+.pj-legal-document__num {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  min-width: 34px;
+  height: 34px;
+  margin-right: 12px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #20c8f5, #127aa8);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  box-shadow: 0 6px 14px rgba(18, 122, 168, 0.28);
+  vertical-align: middle;
+}
+
+.pj-legal-document strong,
+.pj-course-terms strong {
+  color: #071a35;
+  font-weight: 750;
+  background: linear-gradient(transparent 62%, rgba(32, 200, 245, 0.18) 62%);
+}
+
+.pj-legal-document ul,
+.pj-course-terms ul {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.pj-legal-document li,
+.pj-course-terms li {
+  position: relative;
+  margin: 0 0 8px;
+  padding-left: 26px;
+}
+.pj-legal-document li::before,
+.pj-course-terms li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: #20c8f5;
+  transform: rotate(45deg);
+}
+
+.pj-legal-document a,
+.pj-course-terms a:not(.pj-course-terms__back) {
+  color: #0b77a3;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(11, 119, 163, 0.35);
+  text-underline-offset: 3px;
+}
+.pj-legal-document a:hover,
+.pj-course-terms a:not(.pj-course-terms__back):hover { text-decoration-color: currentColor; }

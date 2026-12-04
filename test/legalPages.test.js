@@ -29,7 +29,8 @@ test("legal routes share a layout and fetch document content", async () => {
   assert.match(terms, /<LegalDocumentView documentKey="terms" \/>/);
   assert.match(privacy, /<LegalDocumentView documentKey="privacy-policy" \/>/);
   assert.doesNotMatch(terms + privacy, /LAST_UPDATED|Terms describe|This Privacy Policy explains/);
-  assert.match(layout, /<LegalSidebar \/>/);
+  assert.match(layout, /<LegalSidebar contents=\{contents\} \/>/);
+  assert.match(sidebar, /On this page/);
   assert.match(sidebar, /to: "\/terms"/);
   assert.match(sidebar, /to: "\/privacy-policy"/);
   assert.match(sidebar, /Terms &amp; Policies/);
@@ -63,4 +64,16 @@ test("legal layout clears the fixed navbar and styles adapt to narrow screens", 
 
   const publicApi = await readSource("../src/utils/legalDocuments.js");
   assert.match(publicApi, /key === "course-terms"[\s\S]*?"\/api\/courses\/terms"/);
+});
+
+test("legal text: **bold**, bullets and links come from plain text, never raw HTML", async () => {
+  const source = await readFile(new URL("../src/Components/Legal/legalText.jsx", import.meta.url), "utf8");
+  assert.ok(source.includes("export function renderInline"), "**bold** renderer exists");
+  assert.ok(source.includes("piece.slice(2, -2)"), "the ** markers are removed from bold text");
+  assert.match(source, /<strong /);
+  assert.doesNotMatch(source, /dangerouslySetInnerHTML|innerHTML/);
+  for (const page of ["LegalDocumentView/LegalDocumentView.jsx", "CourseTerms/CourseTermsContent.jsx"]) {
+    const view = await readFile(new URL(`../src/Components/Legal/${page}`, import.meta.url), "utf8");
+    assert.match(view, /renderLegalBody\(/, `${page} uses the shared renderer`);
+  }
 });
