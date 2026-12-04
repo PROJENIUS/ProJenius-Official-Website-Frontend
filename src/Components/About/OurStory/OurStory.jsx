@@ -31,11 +31,11 @@ const JOURNEY_DATA = [
   },
   {
     year: "2025",
-    title: "ProJenius Freelancing Journey",
-    subtitle: "Turning Technical Skills into Client Solutions",
+    title: "First Client Engineering Projects",
+    subtitle: "Turning Technical Expertise into Client Solutions",
     description:
-      "In 2025, ProJenius began its freelancing journey, applying software, hardware and engineering skills to client requirements. Working on real-world client projects helped us understand business needs, shape practical solutions and deliver technology services. This experience strengthened our ability to collaborate with clients and laid the groundwork for ProJenius's growth as a technology services company.",
-    tags: ["Freelancing", "Client Projects", "Technology Services"],
+      "In 2025, ProJenius began delivering engineering and software projects for clients, applying product design, hardware and software expertise to real business requirements. These projects sharpened how we understand client needs, plan practical solutions and deliver them to a professional standard, and laid the foundation for ProJenius as a product development company.",
+    tags: ["Client Projects", "Engineering Services", "Product Solutions"],
     icon: Cpu,
   },
   {

@@ -50,7 +50,7 @@ test("sitemap and titles come from the same list", () => {
   assert.match(sitemap, /<loc>https:\/\/example\.test\/about<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/example\.test\/incubate\/apply<\/loc>/);
   assert.doesNotMatch(sitemap, /newsletter/);
-  assert.equal(ROUTE_TITLES["/about"], "About ProJenius | Technology Company in Madurai");
+  assert.equal(ROUTE_TITLES["/about"], "About ProJenius | Product Development & EdTech, Madurai");
   assert.equal(ROUTE_TITLES["/"], "Product Development, IoT & Software in Madurai | ProJenius");
 });
 
