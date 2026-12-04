@@ -86,3 +86,14 @@
     font-size: 18px;
   }
 }
+
+/* Legal text justified (both edges straight). Hyphenation keeps the word
+   gaps even on narrow phone screens. */
+.pj-legal-document p,
+.pj-legal-document li {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
