@@ -18,7 +18,8 @@ export const COMPANY_DISPLAY_NAME = "ProJenius Innovation Technology";
    label     short name, used in the admin link list
    title        browser tab title and search result title (under 60 chars)
    description  search result snippet and share text (110–160 chars)
-   sitemap   listed for Google
+   sitemap   listed for Google (and given its own pre-built HTML page)
+   parent    path of the page it sits under, for the Google breadcrumb
    link      offered as a button destination in the admin panel */
 export const SITE_PAGES = [
   { path: "/", label: "Home", title: "Software, IoT & Embedded Company in Madurai | ProJenius", description: "ProJenius in Madurai builds software, IoT and embedded systems, PCBs and prototypes, and runs hands-on courses, internships and workshops for students.", sitemap: true, link: true },
@@ -32,11 +33,11 @@ export const SITE_PAGES = [
   { path: "/workshop", label: "Workshops", title: "Technology Workshops for Colleges | ProJenius", description: "Hands-on workshops for colleges and institutions in AI, IoT, robotics, software, electronics and rapid prototyping, designed around your students.", sitemap: true, link: true },
   { path: "/services/career-guidance", label: "Career Guidance", title: "1:1 Tech Career Guidance & Mentoring | ProJenius", description: "1:1 career guidance calls with ProJenius mentors: career roadmaps, resume building, interview preparation and LinkedIn optimization for students and freshers.", sitemap: true, link: true },
   { path: "/startup", label: "Startup & Innovation", title: "Startup Support & Incubation in Madurai | ProJenius", description: "From just an idea to one complete product: problem understanding, prototyping, PCB design, software building and incubation at ProJenius in Madurai.", sitemap: true, link: true },
-  { path: "/incubate/apply", label: "Apply for Incubation", title: "Apply for Startup Incubation in Madurai | ProJenius", description: "Apply for startup incubation at ProJenius in Madurai. Share your startup idea, team, development stage and support needs through our online application.", sitemap: true, link: true },
+  { path: "/incubate/apply", parent: "/startup", label: "Apply for Incubation", title: "Apply for Startup Incubation in Madurai | ProJenius", description: "Apply for startup incubation at ProJenius in Madurai. Share your startup idea, team, development stage and support needs through our online application.", sitemap: true, link: true },
   { path: "/products", label: "Products", title: "IoT, Smart Cradle & Agri Machine Products | ProJenius", description: "ProJenius products: a groundnut-to-peanut processing machine, the IoT Learning Kit and an IoT smart baby cradle with cry detection and auto-rocking.", sitemap: true, link: true },
   { path: "/news-insights", label: "News & Insights", title: "News, Events & Technology Insights | ProJenius", description: "News and technology insights from ProJenius, Madurai: company updates, events, workshops, AI, IoT and product development stories from our team.", sitemap: true, link: true },
   { path: "/contact", label: "Contact Us", title: "Contact ProJenius | Technology Company in Madurai", description: "Contact ProJenius in Madurai for software, hardware, PCB, prototyping, courses, internships, workshops or partnerships. Send an enquiry, call or WhatsApp.", sitemap: true, link: true },
-  { path: "/services/courses/terms", label: "Live Training Refund Policy", title: "Live Training Refund Policy | ProJenius", description: "Course registration terms and refund policy for ProJenius live training: payments, schedules, cancellations and how refunds are handled.", sitemap: true, link: false },
+  { path: "/services/courses/terms", parent: "/services/courses", label: "Live Training Refund Policy", title: "Live Training Refund Policy | ProJenius", description: "Course registration terms and refund policy for ProJenius live training: payments, schedules, cancellations and how refunds are handled.", sitemap: true, link: false },
   { path: "/terms", label: "Terms & Conditions", title: "Terms & Conditions | ProJenius", description: "Terms and conditions for using the ProJenius Innovation Technology website, services, training programmes and payments.", sitemap: true, link: false },
   { path: "/privacy-policy", label: "Privacy Policy", title: "Privacy Policy | ProJenius", description: "How ProJenius Innovation Technology, Madurai, collects, uses, stores and protects personal information shared through our website and forms.", sitemap: true, link: false },
   { path: "/cookie-policy", label: "Cookie Policy", title: "Cookie Policy | ProJenius", description: "Cookie Policy for the ProJenius website: essential storage, optional analytics, and cookies set by Razorpay, Google Maps and YouTube.", sitemap: true, link: false },
@@ -82,8 +83,47 @@ export function buildSiteLinks() {
   };
 }
 
-export function buildSitemap(origin) {
+export function buildSitemap(origin, lastmod = new Date().toISOString().slice(0, 10)) {
   const base = origin.replace(/\/+$/, "");
-  const urls = SITE_PAGES.filter((page) => page.sitemap).map((page) => `  <url><loc>${base}${page.path}</loc></url>`);
+  const urls = SITE_PAGES.filter((page) => page.sitemap).map((page) => `  <url><loc>${base}${page.path}</loc><lastmod>${lastmod}</lastmod></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+}
+
+const escapeHtml = (value) => String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** Google breadcrumb for a page: Home › (parent ›) page. */
+export function buildBreadcrumb(page, origin) {
+  const base = origin.replace(/\/+$/, "");
+  const trail = [{ name: "ProJenius", path: "/" }];
+  const parent = page.parent && SITE_PAGES.find((entry) => entry.path === page.parent);
+  if (parent) trail.push({ name: parent.label, path: parent.path });
+  trail.push({ name: page.label, path: page.path });
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((step, index) => ({ "@type": "ListItem", position: index + 1, name: step.name, item: `${base}${step.path === "/" ? "/" : step.path}` })),
+  };
+}
+
+/** The built index.html, rewritten for one page: its own title, description,
+    canonical, share tags and breadcrumb, so search engines read them without
+    running JavaScript. The app itself is unchanged. */
+export function buildPageHtml(html, page, origin) {
+  const base = origin.replace(/\/+$/, "");
+  const url = `${base}${page.path}`;
+  const title = escapeHtml(page.title || `${page.label} | ProJenius`);
+  const description = escapeHtml(page.description || "");
+  const swap = (source, pattern, replacement) => source.replace(pattern, replacement);
+  let out = html;
+  out = swap(out, /<title>[\s\S]*?<\/title>/, `<title>${title}</title>`);
+  out = swap(out, /<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${description}" />`);
+  out = swap(out, /<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${url}" />`);
+  out = swap(out, /<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${title}" />`);
+  out = swap(out, /<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${description}" />`);
+  out = swap(out, /<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${url}" />`);
+  out = swap(out, /<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${title}" />`);
+  out = swap(out, /<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${description}" />`);
+  const breadcrumb = JSON.stringify(buildBreadcrumb(page, origin)).replace(/</g, "\u003c");
+  return out.replace("</head>", `    <script type="application/ld+json">${breadcrumb}</script>
+  </head>`);
 }

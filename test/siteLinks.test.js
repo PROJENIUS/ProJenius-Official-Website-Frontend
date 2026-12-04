@@ -62,3 +62,28 @@ test("every indexed page has a search-length title and description", () => {
     assert.ok(description && description.length >= 110 && description.length <= 160, `${page.path}: description (${description?.length}) must be 110–160 characters`);
   }
 });
+
+test("every sitemap page gets its own pre-built HTML: title, description, canonical, breadcrumb", async () => {
+  const { SITE_PAGES, buildPageHtml, buildBreadcrumb } = await import("../src/siteLinks.js");
+  const shell = `<html><head><title>Home</title>
+    <meta name="description" content="home" />
+    <link rel="canonical" href="https://projenius.in/" />
+    <meta property="og:title" content="Home" />
+    <meta property="og:description" content="home" />
+    <meta property="og:url" content="https://projenius.in/" />
+    <meta name="twitter:title" content="Home" />
+    <meta name="twitter:description" content="home" />
+  </head><body></body></html>`;
+  for (const page of SITE_PAGES.filter((entry) => entry.sitemap && entry.path !== "/")) {
+    const html = buildPageHtml(shell, page, "https://projenius.in");
+    assert.ok(!html.includes("<title>Home</title>"), `${page.path} has its own title`);
+    assert.ok(html.includes(`<link rel="canonical" href="https://projenius.in${page.path}" />`), `${page.path} canonical`);
+    assert.ok(!html.includes('content="home"'), `${page.path} has its own description`);
+    const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
+    const crumb = JSON.parse(json);
+    assert.equal(crumb["@type"], "BreadcrumbList");
+    assert.equal(crumb.itemListElement.at(-1).item, `https://projenius.in${page.path}`);
+  }
+  const apply = SITE_PAGES.find((entry) => entry.path === "/incubate/apply");
+  assert.deepEqual(buildBreadcrumb(apply, "https://projenius.in").itemListElement.map((item) => item.name), ["ProJenius", "Startup & Innovation", "Apply for Incubation"]);
+});

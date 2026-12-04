@@ -4,7 +4,7 @@
    - Built files (/assets/…, hashed by Vite): served from cache after first load.
    - API calls, payments and other websites are never cached. */
 
-const VERSION = "pj-v1";
+const VERSION = "pj-v2";
 const SHELL = `${VERSION}-shell`;
 const ASSETS = `${VERSION}-assets`;
 const OFFLINE_URL = "/offline.html";
@@ -31,10 +31,11 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok) caches.open(SHELL).then((cache) => cache.put("/", response.clone()));
+          // Each page has its own HTML (own title for search engines): keep it under its own address.
+          if (response.ok) { const copy = response.clone(); caches.open(SHELL).then((cache) => cache.put(url.pathname, copy)); }
           return response;
         })
-        .catch(async () => (await caches.match("/")) || (await caches.match(OFFLINE_URL))),
+        .catch(async () => (await caches.match(url.pathname)) || (await caches.match("/")) || (await caches.match(OFFLINE_URL))),
     );
     return;
   }
