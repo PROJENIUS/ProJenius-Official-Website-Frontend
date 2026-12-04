@@ -22,6 +22,7 @@ import { normalizeApiBase, resolveApiUrl } from "../../../../utils/apiUrl.js";
 import { loadRazorpayCheckout } from "../../Courses/ExploreOurCourses/razorpayCheckout.js";
 import "./OneToOneMentoringCall.css";
 import WheelTimePicker from "./WheelTimePicker.jsx";
+import BookingResultPopup from "./BookingResultPopup.jsx";
 import { clockLabel, isTimeAllowed } from "./clockTime.js";
 import "./ClockTimePicker.css";
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
@@ -62,6 +63,7 @@ const FIXED_TIME_SLOTS = [
 
 const WEEK_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+const OTHER_ROLE = "Other";
 const TARGET_ROLES = [
   "Full Stack Development",
   "Frontend / React Developer",
@@ -69,8 +71,11 @@ const TARGET_ROLES = [
   "AI & Data Science",
   "Cloud & DevOps Engineering",
   "College Student / Placement Prep",
-  "Career Transition / Other",
+  "Career Transition",
+  OTHER_ROLE,
 ];
+/* The role sent to the server: the typed text when "Other" is picked. */
+const roleFor = (form) => (form.targetRole === OTHER_ROLE ? `Other: ${form.otherRole.trim()}` : form.targetRole);
 
 /* =========================================================
    SESSION 2: DATE & TIME HELPERS
@@ -152,6 +157,7 @@ const OneToOneMentoringCall = () => {
     email: "",
     phone: "",
     targetRole: TARGET_ROLES[0],
+    otherRole: "",
     notes: "",
   });
   const [formErrors, setFormErrors] = useState({});
@@ -163,6 +169,8 @@ const OneToOneMentoringCall = () => {
   const [paid, setPaid] = useState(null);
   const [failure, setFailure] = useState(null);
   const idemRef = useRef(null);
+  const [popup, setPopup] = useState(null);
+  const failedRef = useRef(false);
   const fee = rupees(config.feeMinor);
   const isTaken = (date, hour, minute) => config.takenSlots.includes(slotKey(date, hour, minute));
 
@@ -303,6 +311,11 @@ const OneToOneMentoringCall = () => {
       // Same rule the booking API applies.
       errors.phone = PHONE_HINT;
     }
+    if (formData.targetRole === OTHER_ROLE) {
+      const typed = formData.otherRole.trim();
+      if (!typed) errors.otherRole = "Please type the role you are preparing for";
+      else if (typed.length < 2) errors.otherRole = "Please enter at least 2 characters";
+    }
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -337,7 +350,7 @@ const OneToOneMentoringCall = () => {
       name: formData.name.trim(),
       email: formData.email.trim(),
       phone: formData.phone.trim(),
-      targetRole: formData.targetRole,
+      targetRole: roleFor(formData),
       notes: formData.notes.trim(),
       slotStart: slotStart.toISOString(),
       slotLabel: `${formattedSelectedDate} at ${selectedTime}`,
@@ -348,10 +361,15 @@ const OneToOneMentoringCall = () => {
     if (idemRef.current?.fingerprint !== fingerprint) idemRef.current = { fingerprint, key: crypto.randomUUID() };
 
     setIsSubmitting(true);
+    setPopup(null);
+    failedRef.current = false;
     try {
       const Razorpay = await loadRazorpayCheckout();
       const order = await postJson("/orders", payload, { "Idempotency-Key": idemRef.current.key });
       setBookingId(order.booking.reference);
+      // Everything the result popup shows, whatever the outcome.
+      const base = { reference: order.booking.reference, slot: payload.slotLabel, amount: rupees(order.order.amount), name: payload.name, email: payload.email };
+      const fail = (details) => { setFailure(details); setPopup({ ...base, ...details }); };
       const checkout = new Razorpay({
         key: order.keyId, order_id: order.order.id, amount: order.order.amount, currency: order.order.currency,
         name: "ProJenius", description: "1:1 Career Guidance Call", prefill: order.checkout?.prefill,
@@ -359,25 +377,33 @@ const OneToOneMentoringCall = () => {
           try {
             const verified = await postJson("/payments/verify", result);
             if (verified.status === "confirmed") {
-              setPaid({ ...verified.booking, paymentId: result.razorpay_payment_id, receiptUrl: verified.receiptUrl });
+              setPaid({ ...verified.booking, paymentId: result.razorpay_payment_id, receiptUrl: verified.receiptUrl, emailStatus: verified.emailStatus });
               setCurrentStep(3);
+              setPopup({ ...base, type: "success", amount: rupees(verified.booking?.amountMinor || order.order.amount), paymentId: result.razorpay_payment_id, meetLink: verified.booking?.meetLink, receiptUrl: verified.receiptUrl, emailStatus: verified.emailStatus });
               loadConfig();
             } else {
-              setFailure({ title: "Payment being confirmed", reason: "We are checking this payment with the bank. Please do not pay again.", reference: order.booking.reference });
+              fail({ type: "pending", title: "Payment being confirmed", reason: "We are checking this payment with the bank. Please do not pay again.", reference: order.booking.reference, paymentId: result.razorpay_payment_id });
             }
           } catch (verifyError) {
-            setFailure({ title: verifyError.status === 409 ? "Slot no longer available" : "Payment being confirmed", reason: verifyError.message, reference: order.booking.reference, paymentId: result.razorpay_payment_id });
+            fail({ type: verifyError.status === 409 ? "slot_taken" : "pending", title: verifyError.status === 409 ? "Slot no longer available" : "Payment being confirmed", reason: verifyError.message, reference: order.booking.reference, paymentId: result.razorpay_payment_id });
           } finally {
             setIsSubmitting(false);
           }
         },
-        modal: { ondismiss: () => { setIsSubmitting(false); setFailure((current) => current || { title: "Payment not completed", reason: "You closed the payment window. No money has been taken.", reference: order.booking.reference, retry: true }); } },
+        modal: {
+          ondismiss: () => {
+            setIsSubmitting(false);
+            if (failedRef.current) return; // the failure popup is already showing
+            fail({ type: "closed", title: "Payment not completed", reason: "You closed the payment window. No money has been taken.", reference: order.booking.reference, retry: true });
+          },
+        },
       });
       checkout.on("payment.failed", (response) => {
         const reason = failureReason(response?.error);
         postJson("/payments/failure", { orderId: order.order.id, reason }).catch(() => {});
         idemRef.current = null;
-        setFailure({ title: "Payment failed", reason, reference: order.booking.reference, paymentId: response?.error?.metadata?.payment_id, retry: true });
+        failedRef.current = true;
+        fail({ type: "failed", title: "Payment failed", reason, reference: order.booking.reference, paymentId: response?.error?.metadata?.payment_id, retry: true });
         setIsSubmitting(false);
         loadConfig();
       });
@@ -405,6 +431,7 @@ const OneToOneMentoringCall = () => {
     setBookingId("");
     setPaid(null);
     setFailure(null);
+    setPopup(null);
     idemRef.current = null;
     const initialSlot =
       getFirstAvailableSlot(availableDates[0]) || FIXED_TIME_SLOTS[0];
@@ -435,7 +462,7 @@ const OneToOneMentoringCall = () => {
     const details = encodeURIComponent(
       `ProJenius 1:1 Career Guidance call (confirmed).\nCandidate: ${
         formData.name || "Student"
-      }\nRole: ${formData.targetRole}${paid?.meetLink ? `\nGoogle Meet: ${paid.meetLink}` : ""}`
+      }\nRole: ${roleFor(formData)}${paid?.meetLink ? `\nGoogle Meet: ${paid.meetLink}` : ""}`
     );
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}`;
   }, [selectedDate, selectedSlotDetails, formData, paid]);
@@ -879,6 +906,27 @@ const OneToOneMentoringCall = () => {
                   </select>
                 </div>
 
+                {formData.targetRole === OTHER_ROLE && (
+                  <div className="asf-form-group">
+                    <label htmlFor="asf-role-other">Type your role</label>
+                    <input
+                      id="asf-role-other"
+                      type="text"
+                      autoFocus
+                      maxLength={80}
+                      placeholder="e.g. Embedded Systems Engineer, UI/UX Designer"
+                      value={formData.otherRole}
+                      aria-invalid={Boolean(formErrors.otherRole)}
+                      aria-describedby={formErrors.otherRole ? "asf-role-other-error" : undefined}
+                      onChange={(e) => setFormData({ ...formData, otherRole: e.target.value })}
+                      className={formErrors.otherRole ? "asf-input-error" : ""}
+                    />
+                    {formErrors.otherRole && (
+                      <span id="asf-role-other-error" className="asf-error-msg">{formErrors.otherRole}</span>
+                    )}
+                  </div>
+                )}
+
                 <div className="asf-form-group">
                   <label htmlFor="asf-notes">Questions / Notes for Mentor (Optional)</label>
                   <textarea
@@ -947,8 +995,9 @@ const OneToOneMentoringCall = () => {
 
                 <h4 className="asf-confirmed-title">Payment successful · call booked</h4>
                 <p className="asf-confirmed-sub">
-                  Thank you, {formData.name || "there"}. Your slot is confirmed. The Google Meet link and your
-                  receipt have been sent to <strong>{formData.email}</strong>.
+                  Thank you, {formData.name || "there"}. Your slot is confirmed.{" "}
+                  {paid?.emailStatus === "sent" ? "The Google Meet link, receipt and invoice have been sent to " : "Your confirmation email with the Google Meet link and receipt is on its way to "}
+                  <strong>{formData.email}</strong>.
                 </p>
 
                 {bookingId && (
@@ -1016,6 +1065,15 @@ const OneToOneMentoringCall = () => {
           </div>
         </div>
       </div>
+
+      {popup && (
+        <BookingResultPopup
+          result={popup}
+          receiptHref={popup.receiptUrl ? resolveApiUrl(popup.receiptUrl, API_BASE, window.location.origin) : ""}
+          onClose={() => setPopup(null)}
+          onRetry={() => { setPopup(null); document.getElementById("book-call")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+        />
+      )}
     </section>
   );
 };
