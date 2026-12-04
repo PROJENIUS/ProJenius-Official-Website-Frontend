@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Calendar, Check, ChevronLeft, ChevronRight, Clock, Expand, Images, Link2, MessageCircle, Tag, UserRound, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, Check, ChevronLeft, ChevronRight, Clock, Expand, Link2, MessageCircle, Tag, UserRound, X } from "lucide-react";
 
 import { PREVIEW_ARTICLES, TYPE_LABEL, articleHref, assetUrl, coverOf, formatDate, getJson, readMinutes } from "./newsApi.js";
 import { ArticleBody, ArticleCard, Cover, TypeBadge } from "./NewsParts.jsx";
@@ -186,7 +186,6 @@ export default function NewsArticle({ contentType, slug }) {
   const [viewing, setViewing] = useState(null);
   const closeViewer = useCallback(() => setViewing(null), []);
   const coverOffset = coverOf(item) ? 1 : 0;
-  const workshopLike = /workshop|training|bootcamp|seminar|program/i.test(`${item?.category || ""} ${item?.title || ""}`);
 
   if (state.key !== key || state.status === "loading") {
     return (
@@ -233,8 +232,6 @@ export default function NewsArticle({ contentType, slug }) {
               </>
             )}
           </nav>
-          <div className="pjni-ahead__grid">
-          <div className="pjni-ahead__main">
           <p className="pjni-ahead__type" data-reveal="up"><TypeBadge type={item.contentType} />{item.category && <span>{item.category}</span>}</p>
           <h1 id="pjni-article-title" className="pjni-ahead__title" data-reveal="up" data-reveal-delay="1">{item.title}</h1>
           <p className="pjni-ahead__summary" data-reveal="up" data-reveal-delay="2">{item.summary}</p>
@@ -248,20 +245,6 @@ export default function NewsArticle({ contentType, slug }) {
               <span><Calendar size={15} aria-hidden="true" /> <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time></span>
               <span><Clock size={15} aria-hidden="true" /> {readMinutes(item)} min read</span>
             </span>
-          </div>
-          </div>
-
-          <aside className="pjni-glance" aria-label="Article details" data-reveal="up" data-reveal-delay="2">
-            <p className="pjni-glance__label">At a glance</p>
-            <dl>
-              <div><dt>Type</dt><dd>{TYPE_LABEL[item.contentType]}</dd></div>
-              {item.category && <div><dt>Topic</dt><dd><Link to={`/news-insights?topic=${encodeURIComponent(item.category)}`}>{item.category}</Link></dd></div>}
-              <div><dt>Published</dt><dd><time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time></dd></div>
-              <div><dt>Reading time</dt><dd>{readMinutes(item)} min</dd></div>
-              {photos.length > 0 && <div><dt>Photos</dt><dd><button type="button" className="pjni-glance__link" onClick={() => setViewing(0)}><Images size={15} aria-hidden="true" /> View all {photos.length}</button></dd></div>}
-              {item.videos?.length > 0 && <div><dt>Videos</dt><dd>{item.videos.length}</dd></div>}
-            </dl>
-          </aside>
           </div>
         </div>
       </section>
@@ -354,15 +337,6 @@ export default function NewsArticle({ contentType, slug }) {
                 <Link to="/news-insights" className="pjni-side__all">All News &amp; Insights <ArrowRight size={15} aria-hidden="true" /></Link>
               </nav>
             )}
-
-            <div className="pjni-side pjni-side__cta">
-              <p className="pjni-share__label">{workshopLike ? "For colleges" : "Work with us"}</p>
-              <h2>{workshopLike ? "Want a workshop like this at your college?" : "Have an idea you want to build?"}</h2>
-              <p>{workshopLike ? "Hands-on sessions in software, AI, IoT and product building, planned around your students." : "From idea to working product: prototyping, PCB, software and startup support in Madurai."}</p>
-              <Link to={workshopLike ? "/workshop" : "/contact?type=general&from=news-insights"} className="pjni-btn pjni-btn--primary">
-                {workshopLike ? "Plan a workshop" : "Talk to our team"} <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
           </aside>
         </div>
       </section>
