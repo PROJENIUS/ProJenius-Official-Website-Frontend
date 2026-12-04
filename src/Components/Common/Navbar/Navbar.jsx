@@ -587,10 +587,13 @@ export default function Navbar() {
                     />
                   </button>
 
-                  {servicesOpen && openDropdown === link.label && (
+                  {/* Always in the page (hidden while closed) so search engines
+                      can see every menu link; opens and closes as before. */}
+                  {(
                     <div
                       id={`nav-dropdown-${link.label.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}`}
                       className="glass-dropdown"
+                      hidden={!(servicesOpen && openDropdown === link.label)}
                       aria-label={`${link.label} links`}
                       onMouseEnter={() =>
                         setServicesOpen(true)
@@ -723,8 +726,8 @@ export default function Navbar() {
                       <ChevronDown size={16} />
                     </button>
 
-                    {servicesOpen && openDropdown === link.label && (
-                      <div id={`mobile-dropdown-${link.label.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}`} className="glass-mobile-sub">
+                    {(
+                      <div id={`mobile-dropdown-${link.label.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}`} className="glass-mobile-sub" hidden={!(servicesOpen && openDropdown === link.label)}>
                         {link.dropdown.map((item) => (
                           <Link
                             key={item.path}

@@ -1070,3 +1070,7 @@ body.nav-open {
     transition: none;
   }
 }
+
+/* Closed dropdowns stay in the page for search engines but are not shown. */
+.glass-dropdown[hidden],
+.glass-mobile-sub[hidden] { display: none !important; }
