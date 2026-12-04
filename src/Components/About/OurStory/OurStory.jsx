@@ -50,10 +50,10 @@ const JOURNEY_DATA = [
   {
     year: "2026",
     title: "Company Incorporation",
-    subtitle: "Establishing ProJenius as a Technology Company",
+    subtitle: "Establishing ProJenius as a Product Development Company",
     description:
-      "In 2026, ProJenius Innovation Technology Private Limited was formally incorporated as a company. This milestone established a structured foundation for our work across technology services, product engineering and innovation. Building on our early G-Nut project, product development, freelancing experience and industry achievements, incorporation marked our transition into a technology company focused on delivering practical solutions and supporting new ideas.",
-    tags: ["Company Incorporation", "Technology Company", "Growth"],
+      "In 2026, ProJenius Innovation Technology Private Limited was formally incorporated as a company. This milestone established a structured foundation for our work in product development, startup innovation, software and EdTech. Building on our early G-Nut project, client engineering projects and industry recognition, incorporation marked our growth into a product development company that turns ideas into working products and trains the next generation of engineers.",
+    tags: ["Company Incorporation", "Product Development", "Growth"],
     icon: Rocket,
   },
   {
