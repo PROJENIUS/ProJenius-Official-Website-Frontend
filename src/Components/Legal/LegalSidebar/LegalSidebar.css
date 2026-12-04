@@ -103,3 +103,16 @@
     transition: none;
   }
 }
+
+/* Tablets and desktops: the "Terms & Policies" menu stays in view while the
+   page scrolls, just below the floating navbar, so readers can switch
+   documents at any point. Phones keep the fold-out menu above the text. */
+@media (min-width: 761px) {
+  .pj-legal-sidebar {
+    position: sticky;
+    top: 120px;
+    align-self: start;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+  }
+}
