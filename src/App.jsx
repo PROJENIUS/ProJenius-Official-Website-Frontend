@@ -43,6 +43,12 @@ function LegacyBlogArticle() {
   return <Navigate replace to={`/news-insights/blog/${encodeURIComponent(slug || "")}`} />;
 }
 
+/* /startup moved to /startup-and-innovation (Vercel also redirects it). */
+function StartupRedirect() {
+  const { search, hash } = useLocation();
+  return <Navigate replace to={`/startup-and-innovation${search}${hash}`} />;
+}
+
 /* Page titles and descriptions live in siteLinks.js, the one list of public pages. */
 
 
@@ -119,7 +125,7 @@ function RouteLoadingFallback() {
   const { pathname } = useLocation();
   const usesDarkHero = pathname === "/"
     || pathname === "/about"
-    || pathname === "/startup"
+    || pathname === "/startup-and-innovation"
     || pathname.startsWith("/incubate")
     || pathname === "/products"
     || pathname === "/contact"
@@ -219,9 +225,11 @@ function App() {
 
           {/* OTHER PAGES */}
           <Route path="/workshop" element={<WorkshopsPage />} />
-          <Route path="/startup" element={<StartupInnovationPage />} />
+          <Route path="/startup-and-innovation" element={<StartupInnovationPage />} />
           {/* Incubation is a section of the Startup page */}
-          <Route path="/incubate" element={<Navigate replace to="/startup#startup-incubate" />} />
+          {/* Old address: keeps any #section the link carried. */}
+          <Route path="/startup" element={<StartupRedirect />} />
+          <Route path="/incubate" element={<Navigate replace to="/startup-and-innovation#startup-incubate" />} />
           <Route path="/incubate/apply" element={<IncubateApplyPage />} />
           <Route path="/join-our-team/*" element={<Navigate replace to="/contact?type=career#pj-contact-help" />} />
           <Route path="/products" element={<ProductsPage />} />

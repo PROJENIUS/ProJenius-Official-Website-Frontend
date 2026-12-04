@@ -11,9 +11,9 @@ export const SERVICE_ROUTES = {
   hardware: "/services/hardware-embedded-systems",
   pcb: "/services/pcb-design-fabrication",
   prototyping: "/services/rapid-prototyping",
-  startup: "/startup",
+  startup: "/startup-and-innovation",
   /* Incubation is a section of the Startup page (no separate page). */
-  incubate: "/startup#startup-incubate",
+  incubate: "/startup-and-innovation#startup-incubate",
 };
 
 export const contactLink = (type, from) => `/contact?type=${type}&from=${from}`;

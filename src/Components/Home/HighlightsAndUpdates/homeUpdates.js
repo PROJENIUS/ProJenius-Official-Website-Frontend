@@ -109,7 +109,7 @@ export const EXPLORE_FALLBACK = [
     id: "explore-startup",
     title: "Startup & Venture Support",
     summary: "From 0 to 1 MVP execution, rapid prototyping, and investment readiness for visionary founders.",
-    href: "/startup",
+    href: "/startup-and-innovation",
     cta: "Explore Venture Hub",
     icon: "startup",
     category: "Innovation",

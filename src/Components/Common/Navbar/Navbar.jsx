@@ -23,7 +23,7 @@ const navLinks = [
     ],
   },
   /* Incubation is a section of the Startup page (details at /incubate). */
-  { label: "Startup & Innovation", path: "/startup" },
+  { label: "Startup & Innovation", path: "/startup-and-innovation" },
   {
     label: "Learning & Development",
     path: "/services/courses",
@@ -381,7 +381,7 @@ export default function Navbar() {
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
-  /* Links like /startup#startup-incubate: after the page loads (pages are
+  /* Links like /startup-and-innovation#startup-incubate: after the page loads (pages are
      lazy-loaded), scroll to that section. Tries for up to ~3 s. */
   useEffect(() => {
     const id = location.hash ? decodeURIComponent(location.hash.slice(1)) : "";

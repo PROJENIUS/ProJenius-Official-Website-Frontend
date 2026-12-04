@@ -254,8 +254,8 @@ export default function Footer() {
             <ul className="pjh-footer__links">
               <li><Link to="/">Home</Link></li>
               <li><Link to="/about">About Us</Link></li>
-              <li><Link to="/startup">Startup &amp; Innovation</Link></li>
-              <li><Link to="/startup#startup-incubate">Incubate at ProJenius</Link></li>
+              <li><Link to="/startup-and-innovation">Startup &amp; Innovation</Link></li>
+              <li><Link to="/startup-and-innovation#startup-incubate">Incubate at ProJenius</Link></li>
               <li><Link to="/products">Products</Link></li>
               <li><Link to="/news-insights">News &amp; Insights</Link></li>
               <li><Link to="/contact">Contact Us</Link></li>

@@ -126,6 +126,6 @@ export const HERO_CAPABILITIES = [
   { label: "PCB Design", to: "/services/pcb-design-fabrication" },
   { label: "3D Prototyping", to: "/services/rapid-prototyping" },
   { label: "Courses", to: "/services/courses" },
-  { label: "Startup Support", to: "/startup" },
-  { label: "Patent Support", to: "/startup" },
+  { label: "Startup Support", to: "/startup-and-innovation" },
+  { label: "Patent Support", to: "/startup-and-innovation" },
 ];

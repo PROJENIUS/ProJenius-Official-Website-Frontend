@@ -32,8 +32,8 @@ export const SITE_PAGES = [
   { path: "/services/internship", label: "Internships", title: "Technology Internship in Madurai | ProJenius", description: "Guided 1, 3 or 6 month technology internships at ProJenius, Madurai, with mentor support and live projects in software, IoT, AI and embedded systems.", sitemap: true, link: true },
   { path: "/workshop", label: "Workshops", title: "Technology Workshops for Colleges | ProJenius", description: "Hands-on workshops for colleges and institutions in AI, IoT, robotics, software, electronics and rapid prototyping, designed around your students.", sitemap: true, link: true },
   { path: "/services/career-guidance", label: "Career Guidance", title: "1:1 Tech Career Guidance & Mentoring | ProJenius", description: "1:1 career guidance calls with ProJenius mentors: career roadmaps, resume building, interview preparation and LinkedIn optimization for students and freshers.", sitemap: true, link: true },
-  { path: "/startup", label: "Startup & Innovation", title: "Startup & Innovation | ProJenius", description: "From just an idea to one complete product: problem understanding, prototyping, PCB design, software building and incubation at ProJenius in Madurai.", sitemap: true, link: true },
-  { path: "/incubate/apply", parent: "/startup", label: "Apply for Incubation", title: "Apply for Startup Incubation in Madurai | ProJenius", description: "Apply for startup incubation at ProJenius in Madurai. Share your startup idea, team, development stage and support needs through our online application.", sitemap: true, link: true },
+  { path: "/startup-and-innovation", label: "Startup & Innovation", title: "Startup & Innovation | ProJenius", description: "From just an idea to one complete product: problem understanding, prototyping, PCB design, software building and incubation at ProJenius in Madurai.", sitemap: true, link: true },
+  { path: "/incubate/apply", parent: "/startup-and-innovation", label: "Apply for Incubation", title: "Apply for Startup Incubation in Madurai | ProJenius", description: "Apply for startup incubation at ProJenius in Madurai. Share your startup idea, team, development stage and support needs through our online application.", sitemap: true, link: true },
   { path: "/products", label: "Products", title: "IoT, Smart Cradle & Agri Machine Products | ProJenius", description: "ProJenius products: a groundnut-to-peanut processing machine, the IoT Learning Kit and an IoT smart baby cradle with cry detection and auto-rocking.", sitemap: true, link: true },
   { path: "/news-insights", label: "News & Insights", title: "News, Events & Technology Insights | ProJenius", description: "News and technology insights from ProJenius, Madurai: company updates, events, workshops, AI, IoT and product development stories from our team.", sitemap: true, link: true },
   { path: "/contact", label: "Contact Us", title: "Contact ProJenius | Technology Company in Madurai", description: "Contact ProJenius in Madurai for software, hardware, PCB, prototyping, courses, internships, workshops or partnerships. Send an enquiry, call or WhatsApp.", sitemap: true, link: true },
@@ -41,7 +41,9 @@ export const SITE_PAGES = [
   { path: "/terms", label: "Terms & Conditions", title: "Terms & Conditions | ProJenius", description: "Terms and conditions for using the ProJenius Innovation Technology website, services, training programmes and payments.", sitemap: true, link: false },
   { path: "/privacy-policy", label: "Privacy Policy", title: "Privacy Policy | ProJenius", description: "How ProJenius Innovation Technology, Madurai, collects, uses, stores and protects personal information shared through our website and forms.", sitemap: true, link: false },
   { path: "/cookie-policy", label: "Cookie Policy", title: "Cookie Policy | ProJenius", description: "Cookie Policy for the ProJenius website: essential storage, optional analytics, and cookies set by Razorpay, Google Maps and YouTube.", sitemap: true, link: false },
-  // Redirects to /startup#startup-incubate; kept for its title only.
+  // Old address of Startup & Innovation; redirects there (kept for its title only).
+  { path: "/startup", label: "Startup & Innovation", title: "Startup & Innovation | ProJenius", sitemap: false, link: false },
+  // Redirects to /startup-and-innovation#startup-incubate; kept for its title only.
   { path: "/incubate", label: "Startup Incubation", title: "Startup Incubation in Madurai | ProJenius", sitemap: false, link: false },
   { path: "/newsletter/confirm", label: "Newsletter Subscription", title: "Newsletter Subscription | ProJenius", sitemap: false, link: false },
 ];
@@ -56,7 +58,7 @@ export const SITE_SECTIONS = [
   { to: "#home-achievements", id: "home-achievements", label: "Home · Achievements & Recognition" },
   { to: "/services/courses#course-catalog", id: "course-catalog", label: "Courses · Course catalogue" },
   { to: "/services/internship#internship-domains", id: "internship-domains", label: "Internships · Domains" },
-  { to: "/startup#startup-incubate", id: "startup-incubate", label: "Startup · Incubate at ProJenius" },
+  { to: "/startup-and-innovation#startup-incubate", id: "startup-incubate", label: "Startup · Incubate at ProJenius" },
   { to: "/contact?type=incubation#pj-contact-help", id: "pj-contact-help", label: "Contact · Startup incubation" },
   { to: "/contact?type=general#pj-contact-help", id: "pj-contact-help", label: "Contact · General enquiry" },
   { to: "/contact?type=partnership#pj-contact-help", id: "pj-contact-help", label: "Contact · Partnership enquiry" },

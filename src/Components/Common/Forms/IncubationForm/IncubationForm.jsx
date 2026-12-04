@@ -285,7 +285,7 @@ export default function IncubationForm({ embedded = false, sourcePage = "incubat
                 </span>
               </div>
             )}
-            <Link className="pjds-btn pjds-btn--primary" to="/startup#startup-incubate">
+            <Link className="pjds-btn pjds-btn--primary" to="/startup-and-innovation#startup-incubate">
               Back to Incubate at ProJenius <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>

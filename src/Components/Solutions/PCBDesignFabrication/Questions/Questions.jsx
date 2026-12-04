@@ -23,7 +23,7 @@ const FAQ_ITEMS = [
     a: (
       <>
         Yes. Students, startups and businesses can all approach us. If you are building a startup product,
-        see <Link to="/startup">Startup &amp; Innovation</Link>.
+        see <Link to="/startup-and-innovation">Startup &amp; Innovation</Link>.
       </>
     ),
   },
