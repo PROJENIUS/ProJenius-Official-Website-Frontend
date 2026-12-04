@@ -132,3 +132,4 @@
   .pj-legal-document__num { min-width: 30px; height: 30px; margin-right: 10px; border-radius: 9px; font-size: 0.85rem; }
   .pj-legal-document__section { scroll-margin-top: 84px; }
 }
+.pj-legal-document { max-width: none; }

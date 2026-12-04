@@ -108,3 +108,7 @@
 @media (max-width: 760px) {
   .pj-legal-layout__header { padding: 20px; border-radius: 16px; }
 }
+
+/* Text uses the full column, out to the header band's right edge
+   (less scrolling on long legal pages). */
+.pj-legal-layout__content { max-width: none; }
