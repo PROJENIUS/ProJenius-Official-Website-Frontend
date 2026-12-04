@@ -29,9 +29,11 @@ export function isValidName(value) {
   return (name.match(/\p{L}/gu) || []).length >= 2;
 }
 
+/* Same rule as the backend (contactRules.js): only characters real addresses use. */
+const EMAIL_RE = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/;
 export function isValidEmail(value) {
   const email = String(value ?? "").trim();
-  return email.length <= 254 && /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(email);
+  return email.length <= 254 && email.indexOf("@") <= 64 && EMAIL_RE.test(email);
 }
 
 /* Short answers (organisation, city, department…): up to `max` characters and

@@ -203,6 +203,10 @@ main.pjl-page .pjni-card__title {
 .pjni-empty svg { color: var(--ni-blue); }
 main.pjl-page .pjni-empty h3 { margin: 6px 0 0; font-size: 1.2rem; color: var(--ni-ink); }
 .pjni-empty p { margin: 0 0 8px; }
+.pjni-suggest { margin: 0 3px; padding: 2px 10px; border: 1px solid var(--ni-blue); border-radius: 999px; background: #fff; color: var(--ni-blue); font: inherit; font-weight: 700; cursor: pointer; }
+.pjni-suggest:hover { background: var(--ni-blue); color: #fff; }
+.pjni-suggest:focus-visible { outline: 2px solid var(--ni-blue); outline-offset: 2px; }
+.pjni-try { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; align-items: center; }
 
 .pjni-more { display: flex; justify-content: center; margin-top: 32px; }
 

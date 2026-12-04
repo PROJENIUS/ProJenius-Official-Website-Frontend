@@ -1,4 +1,10 @@
 {
+  "redirects": [
+    { "source": "/join-our-team", "destination": "/contact?type=career", "permanent": true },
+    { "source": "/join-our-team/:path*", "destination": "/contact?type=career", "permanent": true },
+    { "source": "/incubate", "destination": "/startup#startup-incubate", "permanent": true },
+    { "source": "/blog", "destination": "/news-insights", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

@@ -32,6 +32,32 @@ const scrollToList = () => {
 };
 
 /* Same filters on the preview articles (development only). */
+/* Edit distance between two words (for "Did you mean …?"). */
+function distance(a, b) {
+  const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = row[0]; row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const keep = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = keep;
+    }
+  }
+  return row[b.length];
+}
+
+/* The topic closest to what was typed, if it is only a small typo away. */
+function closestWord(query, words) {
+  const typed = String(query || "").trim().toLowerCase();
+  if (typed.length < 3) return "";
+  let best = "", bestScore = Infinity;
+  for (const word of words) {
+    const score = distance(typed, String(word).toLowerCase());
+    if (score < bestScore) { best = word; bestScore = score; }
+  }
+  return bestScore > 0 && bestScore <= Math.max(1, Math.floor(typed.length / 4)) ? best : "";
+}
+
 function filterPreview({ type, topic, q }) {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   return PREVIEW_ARTICLES.filter((a) =>
@@ -53,6 +79,7 @@ export default function NewsList() {
   const [featured, setFeatured] = useState(undefined);
   const [state, setState] = useState({ key: "", items: [], page: 1, pages: 1, total: 0, status: "loading" });
   const [page, setPage] = useState(1);
+  const [attempt, setAttempt] = useState(0); // bumped by "Try again"
 
   const setFilter = (patch) => {
     setParams((current) => {
@@ -103,9 +130,11 @@ export default function NewsList() {
         setState({ key: filterKey, items, page: 1, pages: 1, total: items.length, status: PREVIEW_ARTICLES.length ? "ready" : "error" });
       });
     return () => { active = false; };
-  }, [type, topic, q, page, filterKey]);
+  }, [type, topic, q, page, filterKey, attempt]);
 
   const loading = state.key !== filterKey || (state.status === "loading");
+  // A likely typo fix for the search word, taken from the real topic names.
+  const suggestion = useMemo(() => closestWord(q, categories), [q, categories]);
   const filtered = Boolean(type || topic || q);
   /* The hero shows the latest story; leave it out of the unfiltered grid. */
   const items = useMemo(
@@ -233,16 +262,32 @@ export default function NewsList() {
           ) : state.status === "error" ? (
             <div className="pjni-empty">
               <Newspaper size={40} strokeWidth={1.5} aria-hidden="true" />
-              <h3>Articles are not available right now</h3>
-              <p>Please check back shortly.</p>
+              <h3>We couldn't load the articles</h3>
+              <p>
+                {typeof navigator !== "undefined" && navigator.onLine === false
+                  ? "You seem to be offline. Check your internet connection, then try again."
+                  : "This is a problem on our side, not yours. Please try again in a minute."}
+              </p>
+              <button type="button" className="pjni-btn pjni-btn--primary" onClick={() => { setState((prev) => ({ ...prev, status: "loading" })); setAttempt((n) => n + 1); }}>Try again</button>
             </div>
           ) : items.length ? (
             <div className="pjni-grid">{items.map((item, i) => <ArticleCard key={item._id || item.slug} item={item} index={i} />)}</div>
           ) : (
             <div className="pjni-empty">
               <Search size={40} strokeWidth={1.5} aria-hidden="true" />
-              <h3>{filtered ? "No articles match this filter" : "More stories are coming soon"}</h3>
-              <p>{filtered ? "Try another topic or clear the filters." : "Follow us to hear when we publish next."}</p>
+              <h3>{filtered ? (q ? `No articles found for “${q}”` : "No articles match this filter") : "More stories are coming soon"}</h3>
+              {q && suggestion ? (
+                <p>Did you mean <button type="button" className="pjni-suggest" onClick={() => { setSearchText(suggestion); setFilter({ q: suggestion }); }}>{suggestion}</button>?</p>
+              ) : (
+                <p>{filtered ? "Check the spelling, try a shorter word, or pick a topic below." : "Follow us to hear when we publish next."}</p>
+              )}
+              {filtered && categories.length > 0 && (
+                <p className="pjni-try">Try:{" "}
+                  {categories.slice(0, 4).map((cat) => (
+                    <button key={cat} type="button" className="pjni-suggest" onClick={() => { setSearchText(""); setFilter({ q: "", topic: cat }); }}>{cat}</button>
+                  ))}
+                </p>
+              )}
               {filtered && <button type="button" className="pjni-btn pjni-btn--primary" onClick={clearAll}>Clear filters</button>}
             </div>
           )}
