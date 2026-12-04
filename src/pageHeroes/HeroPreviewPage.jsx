@@ -30,9 +30,11 @@ const PAGES = {
   "news-insights": lazy(() => import("../Pages/NewsInsights/NewsInsightsPage.jsx")),
 };
 
-const DEFAULT_ADMIN_ORIGIN = "https://pro-jenius-admin-website-frontend.vercel.app";
+const DEFAULT_ADMIN_ORIGIN = "https://official-admin.projenius.in";
 const ADMIN_ORIGINS = new Set([
   (import.meta.env.VITE_ADMIN_ORIGIN || DEFAULT_ADMIN_ORIGIN).replace(/\/+$/, ""),
+  "https://official-admin.projenius.in",
+  "https://pro-jenius-admin-website-frontend.vercel.app", // old address, still works
   ...(import.meta.env.DEV ? ["http://localhost:5174", "http://localhost:5175"] : []),
 ]);
 

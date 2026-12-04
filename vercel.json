@@ -58,7 +58,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "frame-ancestors https://pro-jenius-admin-website-frontend.vercel.app"
+          "value": "frame-ancestors https://official-admin.projenius.in https://pro-jenius-admin-website-frontend.vercel.app"
         },
         {
           "key": "X-Robots-Tag",
