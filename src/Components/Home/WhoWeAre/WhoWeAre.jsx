@@ -26,9 +26,9 @@ const PAUSE_AFTER_DELETING = 450;
 const COUNT_DURATION = 1400;
 
 const FEATURES = [
-  { title: "Software Development", text: "Web, apps & software", to: "/services/development", Icon: BrainCircuit },
-  { title: "Smart IoT Solutions", text: "IoT & embedded systems", to: "/services/hardware-embedded-systems", Icon: RadioTower },
   { title: "Product Development", text: "Prototypes & 3D design", to: "/services/rapid-prototyping", Icon: Boxes },
+  { title: "Smart IoT Solutions", text: "IoT & embedded systems", to: "/services/hardware-embedded-systems", Icon: RadioTower },
+  { title: "Software Development", text: "Web, apps & software", to: "/services/development", Icon: BrainCircuit },
   { title: "Training & Mentorship", text: "Courses, internships & workshops", to: "/services/courses", Icon: GraduationCap },
 ];
 
