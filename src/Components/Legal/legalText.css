@@ -63,3 +63,25 @@
 }
 .pj-legal-document a:hover,
 .pj-course-terms a:not(.pj-course-terms__back):hover { text-decoration-color: currentColor; }
+
+/* Sub-headings inside a section, e.g. "3.1 Strictly Necessary Cookies". */
+.pj-legal-subhead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 22px 0 10px;
+  padding: 10px 14px;
+  border-left: 4px solid #20c8f5;
+  border-radius: 0 10px 10px 0;
+  background: #f2fafd;
+  color: #102846;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1rem);
+  font-weight: 750;
+  line-height: 1.35;
+  text-align: left;
+}
+.pj-legal-subhead__num {
+  flex: 0 0 auto;
+  color: #0b77a3;
+  font-variant-numeric: tabular-nums;
+}

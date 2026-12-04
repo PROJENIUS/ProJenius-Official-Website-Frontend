@@ -133,3 +133,27 @@
   .pj-legal-document__section { scroll-margin-top: 84px; }
 }
 .pj-legal-document { max-width: none; }
+
+/* Live Training Refund Policy extras. */
+.pj-legal-document__back {
+  display: inline-flex;
+  margin: 0 0 18px;
+  color: #0b77a3;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pj-legal-document__back:hover { text-decoration: underline; }
+.pj-legal-document__note {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fff8e1;
+  color: #6b4e00;
+}
+.pj-legal-document__footnote {
+  margin: 28px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #e6edf4;
+  color: #66758a;
+  font-size: 0.875rem;
+}

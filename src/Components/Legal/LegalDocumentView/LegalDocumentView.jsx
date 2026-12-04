@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import LegalLayout from "../LegalLayout/LegalLayout.jsx";
 import { renderLegalBody } from "../legalText.jsx";
 import { openCookieSettings } from "../../Common/CookieNotice/cookieConsent.js";
@@ -11,6 +12,7 @@ const DOCUMENT_TITLES = {
   terms: "Terms & Conditions",
   "privacy-policy": "Privacy Policy",
   "cookie-policy": "Cookie Policy",
+  "course-terms": "Live Training Refund Policy",
 };
 
 function LegalMessage({ title, message, onRetry }) {
@@ -89,9 +91,18 @@ export default function LegalDocumentView({ documentKey }) {
     <LegalLayout
       title={document.title}
       lastUpdated={formatLegalDate(document.lastUpdated)}
+      version={documentKey === "course-terms" ? document.version : ""}
       contents={contents}
     >
       <div className="pj-legal-document">
+        {documentKey === "course-terms" && (
+          <Link to="/services/courses" className="pj-legal-document__back">← Back to live training</Link>
+        )}
+        {document.isProvisional && (
+          <p className="pj-legal-document__note" role="note">
+            This is the initial copy. Its saved update date appears after an authorised ProJenius editor reviews and saves it.
+          </p>
+        )}
         {document.introduction && <div className="pj-legal-document__intro">{renderLegalBody(document.introduction, "intro")}</div>}
         {orderedSections.map((section, index) => (
           <section key={`${section.order}-${section.heading}`} id={`section-${index + 1}`} className="pj-legal-document__section" aria-labelledby={`section-${index + 1}-title`}>
@@ -103,6 +114,11 @@ export default function LegalDocumentView({ documentKey }) {
             {renderLegalBody(section.body, `s${index}`)}
           </section>
         ))}
+        {documentKey === "course-terms" && (
+          <p className="pj-legal-document__footnote">
+            These terms are provided for customer information and are not legal advice. Applicable non-waivable consumer rights continue to apply.
+          </p>
+        )}
         {documentKey === "cookie-policy" && (
           <p>
             <button type="button" className="pj-cookie-settings-btn" onClick={openCookieSettings}>Cookie settings</button>

@@ -112,3 +112,5 @@
 /* Text uses the full column, out to the header band's right edge
    (less scrolling on long legal pages). */
 .pj-legal-layout__content { max-width: none; }
+.pj-legal-layout__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pj-legal-layout__version { color: #b9e9f9; }

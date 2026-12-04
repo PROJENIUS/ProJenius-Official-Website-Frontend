@@ -61,7 +61,8 @@ export async function fetchLegalDocument(key, signal) {
   }
 
   if (key !== "course-terms" || data.item.key === key) {
-    return data.item;
+    // The course-terms endpoint names its date publishedAt.
+    return { ...data.item, lastUpdated: data.item.lastUpdated || data.item.publishedAt || null };
   }
 
   return normalizeCourseTerms(data);
