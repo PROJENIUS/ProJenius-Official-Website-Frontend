@@ -42,11 +42,11 @@ export const HERO_SLIDES = [
   {
     id: "company",
     caption: "Company Introduction",
-    eyebrow: "Technology Company in Madurai",
+    eyebrow: "Product Development in Madurai",
     title: "Ideas Into Innovation.",
     highlight: "Innovation Into Impact.",
     description:
-      "Software development, IoT and embedded systems, and product engineering for businesses, startups and institutions across India.",
+      "Product development, IoT and embedded systems, and software for businesses, startups and institutions across India.",
     image: heroSlide1,
     alt: "Developer workstation with code on two monitors",
     primary: { label: "Explore Services", to: "#home-services" },
