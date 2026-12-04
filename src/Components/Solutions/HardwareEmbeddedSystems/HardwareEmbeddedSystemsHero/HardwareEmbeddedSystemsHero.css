@@ -150,6 +150,7 @@
 /* Console ------------------------------------------------------------------ */
 .pjhw-hero2__console {
   position: relative;
+  box-sizing: border-box; /* padding stays inside the width on phones */
   justify-self: end;
   width: min(100%, 560px);
   margin: 0;

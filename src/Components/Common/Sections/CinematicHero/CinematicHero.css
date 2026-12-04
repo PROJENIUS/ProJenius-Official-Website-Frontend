@@ -465,6 +465,25 @@
     padding-top: calc(var(--pjds-nav-offset, 88px) + 16px);
   }
 
+  /* The typed line never wraps, so on phones the heading scales with the
+     screen: the longest phrase ("Real-World Impact") always fits a 320 px
+     screen and the hero stays centred. */
+  .pj-cine__header {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .pj-cine__title {
+    max-width: 100%;
+    font-size: min(2.45rem, 8.6vw);
+  }
+
+  .pj-cine__lead {
+    max-width: 100%;
+  }
+
   .pj-cine__carousel-wrap {
     perspective: none;
     height: 230px;
