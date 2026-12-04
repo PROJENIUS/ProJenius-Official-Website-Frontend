@@ -459,7 +459,8 @@ main.pjl-page .pjni-prose h2 { margin: 1.4em 0 0.5em; }
 /* The whole cover shows (event posters lose nothing at the top or bottom). */
 .pjni-article__cover { aspect-ratio: auto; margin-bottom: 28px; background: #e9eef5; }
 .pjni-article__cover .pjni-zoom { display: grid; place-items: center; }
-.pjni-article__cover .pjni-cover { width: 100%; height: auto; max-height: 560px; object-fit: contain; }
+/* Landscape covers fill the column edge to edge, lined up with the text; only very tall (portrait) images are capped. */
+.pjni-article__cover .pjni-cover { width: 100%; height: auto; max-height: 900px; object-fit: contain; }
 .pjni-article__cover .pjni-cover--empty { aspect-ratio: 16 / 9; height: auto; }
 .pjni-gallery, .pjni-videos { margin-top: 32px; }
 .pjni-gallery__grid { gap: 10px; }
