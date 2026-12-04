@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Calendar, Check, Clock, Link2, MessageCircle, Tag, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, Check, ChevronLeft, ChevronRight, Clock, Expand, Images, Link2, MessageCircle, Tag, UserRound, X } from "lucide-react";
 
 import { PREVIEW_ARTICLES, TYPE_LABEL, articleHref, assetUrl, coverOf, formatDate, getJson, readMinutes } from "./newsApi.js";
 import { ArticleBody, ArticleCard, Cover, TypeBadge } from "./NewsParts.jsx";
@@ -83,6 +84,53 @@ function ShareButtons({ item }) {
   );
 }
 
+/* Full-screen photo viewer: arrows, keyboard (← → Esc), swipe, thumbnails. */
+function PhotoViewer({ photos, index, onIndex, onClose }) {
+  const total = photos.length;
+  const photo = photos[index];
+  const next = useCallback(() => onIndex((index + 1) % total), [index, total, onIndex]);
+  const prev = useCallback(() => onIndex((index - 1 + total) % total), [index, total, onIndex]);
+  const touchX = useRef(null);
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key === "Escape") onClose();
+      if (event.key === "ArrowRight") next();
+      if (event.key === "ArrowLeft") prev();
+    };
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = previous; window.removeEventListener("keydown", onKey); };
+  }, [next, prev, onClose]);
+  if (!photo) return null;
+  return createPortal(
+    <div className="pjni-viewer" role="dialog" aria-modal="true" aria-label={`Photo ${index + 1} of ${total}`} onClick={onClose}>
+      <div className="pjni-viewer__top" onClick={(e) => e.stopPropagation()}>
+        <span className="pjni-viewer__count">{index + 1} / {total}</span>
+        <button type="button" className="pjni-viewer__btn" onClick={onClose} aria-label="Close photo viewer" autoFocus><X size={22} aria-hidden="true" /></button>
+      </div>
+      {total > 1 && <button type="button" className="pjni-viewer__btn pjni-viewer__prev" onClick={(e) => { e.stopPropagation(); prev(); }} aria-label="Previous photo"><ChevronLeft size={26} aria-hidden="true" /></button>}
+      <figure className="pjni-viewer__stage" onClick={(e) => e.stopPropagation()}
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+        onTouchEnd={(e) => { if (touchX.current === null) return; const d = e.changedTouches[0].clientX - touchX.current; touchX.current = null; if (Math.abs(d) > 50) (d < 0 ? next : prev)(); }}>
+        <img key={photo.src} src={photo.src} alt={photo.alt} draggable="false" />
+        {photo.alt && <figcaption>{photo.alt}</figcaption>}
+      </figure>
+      {total > 1 && <button type="button" className="pjni-viewer__btn pjni-viewer__next" onClick={(e) => { e.stopPropagation(); next(); }} aria-label="Next photo"><ChevronRight size={26} aria-hidden="true" /></button>}
+      {total > 1 && (
+        <div className="pjni-viewer__thumbs" onClick={(e) => e.stopPropagation()}>
+          {photos.map((p, i) => (
+            <button key={p.src} type="button" className={i === index ? "is-on" : undefined} aria-label={`Show photo ${i + 1}`} aria-current={i === index ? "true" : undefined} onClick={() => onIndex(i)}>
+              <img src={p.src} alt="" loading="lazy" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>,
+    document.body,
+  );
+}
+
 export default function NewsArticle({ contentType, slug }) {
   const [state, setState] = useState({ key: "", item: null, status: "loading" });
   const [related, setRelated] = useState([]);
@@ -127,6 +175,18 @@ export default function NewsArticle({ contentType, slug }) {
   const blocks = useMemo(() => parseBody(item?.body || item?.summary || ""), [item]);
   const headings = blocks.filter((b) => b.kind === "h2");
   const gallery = (item?.images || []).filter((img) => img.filename !== item?.thumbnailFilename);
+  /* Cover first, then the gallery: one set for the photo viewer. */
+  const photos = useMemo(() => {
+    if (!item) return [];
+    const list = [];
+    if (coverOf(item)) list.push({ src: assetUrl(coverOf(item)), alt: item.images?.find((img) => img.filename === item.thumbnailFilename)?.alt || item.title });
+    for (const img of gallery) list.push({ src: assetUrl(img.url || img.filename), alt: img.alt || "" });
+    return list;
+  }, [item, gallery]);
+  const [viewing, setViewing] = useState(null);
+  const closeViewer = useCallback(() => setViewing(null), []);
+  const coverOffset = coverOf(item) ? 1 : 0;
+  const workshopLike = /workshop|training|bootcamp|seminar|program/i.test(`${item?.category || ""} ${item?.title || ""}`);
 
   if (state.key !== key || state.status === "loading") {
     return (
@@ -161,7 +221,7 @@ export default function NewsArticle({ contentType, slug }) {
 
       {/* ================= HEADER ================= */}
       <section className="pjni-ahead" aria-labelledby="pjni-article-title">
-        <div className="pjds-container pjni-ahead__inner">
+        <div className="pjds-container pjni-ahead__inner pjni-ahead__inner--wide">
           <nav className="pjni-crumbs" aria-label="Breadcrumb">
             <Link to="/news-insights" className="pjni-crumb-back"><ArrowLeft size={16} aria-hidden="true" /> News &amp; Insights</Link>
             <span aria-hidden="true">/</span>
@@ -173,6 +233,8 @@ export default function NewsArticle({ contentType, slug }) {
               </>
             )}
           </nav>
+          <div className="pjni-ahead__grid">
+          <div className="pjni-ahead__main">
           <p className="pjni-ahead__type" data-reveal="up"><TypeBadge type={item.contentType} />{item.category && <span>{item.category}</span>}</p>
           <h1 id="pjni-article-title" className="pjni-ahead__title" data-reveal="up" data-reveal-delay="1">{item.title}</h1>
           <p className="pjni-ahead__summary" data-reveal="up" data-reveal-delay="2">{item.summary}</p>
@@ -187,6 +249,20 @@ export default function NewsArticle({ contentType, slug }) {
               <span><Clock size={15} aria-hidden="true" /> {readMinutes(item)} min read</span>
             </span>
           </div>
+          </div>
+
+          <aside className="pjni-glance" aria-label="Article details" data-reveal="up" data-reveal-delay="2">
+            <p className="pjni-glance__label">At a glance</p>
+            <dl>
+              <div><dt>Type</dt><dd>{TYPE_LABEL[item.contentType]}</dd></div>
+              {item.category && <div><dt>Topic</dt><dd><Link to={`/news-insights?topic=${encodeURIComponent(item.category)}`}>{item.category}</Link></dd></div>}
+              <div><dt>Published</dt><dd><time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time></dd></div>
+              <div><dt>Reading time</dt><dd>{readMinutes(item)} min</dd></div>
+              {photos.length > 0 && <div><dt>Photos</dt><dd><button type="button" className="pjni-glance__link" onClick={() => setViewing(0)}><Images size={15} aria-hidden="true" /> View all {photos.length}</button></dd></div>}
+              {item.videos?.length > 0 && <div><dt>Videos</dt><dd>{item.videos.length}</dd></div>}
+            </dl>
+          </aside>
+          </div>
         </div>
       </section>
 
@@ -195,19 +271,28 @@ export default function NewsArticle({ contentType, slug }) {
         <div className="pjds-container pjni-article__grid" ref={articleRef}>
           <div className="pjni-article__main">
             {coverOf(item) && (
-              <figure className="pjni-article__cover" data-reveal="up"><Cover item={item} loading="eager" /></figure>
+              <figure className="pjni-article__cover" data-reveal="up">
+                <button type="button" className="pjni-zoom" onClick={() => setViewing(0)} aria-label="Open the cover photo full screen">
+                  <Cover item={item} loading="eager" />
+                  <span className="pjni-zoom__hint" aria-hidden="true"><Expand size={15} /> View full screen</span>
+                </button>
+              </figure>
             )}
 
             <ArticleBody blocks={blocks} />
 
             {gallery.length > 0 && (
               <section className="pjni-gallery" aria-label="Gallery">
-                <h2>Gallery</h2>
+                <div className="pjni-gallery__head">
+                  <h2>Gallery</h2>
+                  <span>{gallery.length} {gallery.length === 1 ? "photo" : "photos"} · tap to view</span>
+                </div>
                 <div className="pjni-gallery__grid">
-                  {gallery.map((img) => (
-                    <a key={img.filename} href={assetUrl(img.url || img.filename)} target="_blank" rel="noopener noreferrer">
-                      <img src={assetUrl(img.url || img.filename)} alt={img.alt || ""} loading="eager" />
-                    </a>
+                  {gallery.map((img, i) => (
+                    <button key={img.filename} type="button" className="pjni-zoom" onClick={() => setViewing(i + coverOffset)} aria-label={`Open photo ${i + 1} of ${gallery.length} full screen`}>
+                      <img src={assetUrl(img.url || img.filename)} alt={img.alt || ""} loading="lazy" />
+                      <span className="pjni-zoom__hint" aria-hidden="true"><Expand size={15} /></span>
+                    </button>
                   ))}
                 </div>
               </section>
@@ -252,13 +337,39 @@ export default function NewsArticle({ contentType, slug }) {
                 </nav>
               )}
             </div>
+
+            {related.length > 0 && (
+              <nav className="pjni-side pjni-side__more" aria-label="More to read">
+                <p className="pjni-share__label">Keep reading</p>
+                <ul>
+                  {related.map((a) => (
+                    <li key={a._id || a.slug}>
+                      <Link to={articleHref(a)}>
+                        <span className="pjni-side__thumb"><Cover item={a} loading="lazy" /></span>
+                        <span><strong>{a.title}</strong><small>{formatDate(a.publishedAt)}</small></span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link to="/news-insights" className="pjni-side__all">All News &amp; Insights <ArrowRight size={15} aria-hidden="true" /></Link>
+              </nav>
+            )}
+
+            <div className="pjni-side pjni-side__cta">
+              <p className="pjni-share__label">{workshopLike ? "For colleges" : "Work with us"}</p>
+              <h2>{workshopLike ? "Want a workshop like this at your college?" : "Have an idea you want to build?"}</h2>
+              <p>{workshopLike ? "Hands-on sessions in software, AI, IoT and product building, planned around your students." : "From idea to working product: prototyping, PCB, software and startup support in Madurai."}</p>
+              <Link to={workshopLike ? "/workshop" : "/contact?type=general&from=news-insights"} className="pjni-btn pjni-btn--primary">
+                {workshopLike ? "Plan a workshop" : "Talk to our team"} <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
           </aside>
         </div>
       </section>
 
       {/* ================= RELATED ================= */}
       {related.length > 0 && (
-        <section className="pjni-related" aria-labelledby="pjni-related-title">
+        <section className="pjni-related pjni-related--narrow" aria-labelledby="pjni-related-title">
           <div className="pjds-container">
             <header className="pjni-related__head">
               <div>
@@ -273,6 +384,7 @@ export default function NewsArticle({ contentType, slug }) {
       )}
 
       <NewsEnquiry />
+      {viewing !== null && <PhotoViewer photos={photos} index={viewing} onIndex={setViewing} onClose={closeViewer} />}
     </>
   );
 }

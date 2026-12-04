@@ -63,7 +63,7 @@ function filterPreview({ type, topic, q }) {
   return PREVIEW_ARTICLES.filter((a) =>
     (!type || a.contentType === type) &&
     (!topic || a.category === topic) &&
-    words.every((w) => `${a.title} ${a.summary} ${(a.tags || []).join(" ")}`.toLowerCase().includes(w)));
+    words.every((w) => `${a.title} ${a.summary} ${a.category || ""} ${(a.tags || []).join(" ")}`.toLowerCase().includes(w)));
 }
 
 export default function NewsList() {
@@ -136,11 +136,8 @@ export default function NewsList() {
   // A likely typo fix for the search word, taken from the real topic names.
   const suggestion = useMemo(() => closestWord(q, categories), [q, categories]);
   const filtered = Boolean(type || topic || q);
-  /* The hero shows the latest story; leave it out of the unfiltered grid. */
-  const items = useMemo(
-    () => (!filtered && featured ? state.items.filter((a) => a.slug !== featured.slug || a.contentType !== featured.contentType) : state.items),
-    [state.items, featured, filtered],
-  );
+  /* Every article is listed under "All", including the latest one shown in the hero. */
+  const items = state.items;
 
   const submitSearch = (event) => {
     event.preventDefault();
@@ -205,12 +202,16 @@ export default function NewsList() {
       <section id="news-list" className="pjni-list" aria-labelledby="pjni-list-title">
         <div className="pjds-container">
           <header className="pjni-list__head">
-            <div>
+            <div className="pjni-list__head-main">
               <p className="pjds-eyebrow" data-reveal="up">Latest</p>
               <h2 id="pjni-list-title" className="pjni-list__title" data-reveal="up" data-reveal-delay="1">
                 Browse All <TypedPhrase phrases={["Articles.", "Updates.", "Stories."]} />
               </h2>
               <SectionTitleLine />
+            </div>
+            <div className="pjni-list__intro" data-reveal="up" data-reveal-delay="2">
+              <p>Workshops, events, project updates and practical insights from the ProJenius team.</p>
+              <p className="pjni-list__how">Pick <strong>News</strong> or <strong>Insights</strong>, choose a topic, or search by title, category or tag.</p>
             </div>
           </header>
 
@@ -225,7 +226,8 @@ export default function NewsList() {
             <form className="pjni-search" role="search" onSubmit={submitSearch}>
               <Search size={17} aria-hidden="true" />
               <label htmlFor="pjni-q" className="pjds-sr-only">Search articles</label>
-              <input id="pjni-q" type="search" placeholder="Search by title, topic or tag" value={searchText} onChange={(e) => setSearchText(e.target.value)} maxLength={100} />
+              <input id="pjni-q" type="search" list="pjni-q-categories" placeholder="Search by title, category or tag" value={searchText} onChange={(e) => setSearchText(e.target.value)} maxLength={100} />
+              <datalist id="pjni-q-categories">{categories.map((cat) => <option key={cat} value={cat} />)}</datalist>
               {searchText && (
                 <button type="button" className="pjni-search__clear" aria-label="Clear search" onClick={() => { setSearchText(""); setFilter({ q: "" }); }}>
                   <X size={15} />
@@ -271,7 +273,7 @@ export default function NewsList() {
               <button type="button" className="pjni-btn pjni-btn--primary" onClick={() => { setState((prev) => ({ ...prev, status: "loading" })); setAttempt((n) => n + 1); }}>Try again</button>
             </div>
           ) : items.length ? (
-            <div className="pjni-grid">{items.map((item, i) => <ArticleCard key={item._id || item.slug} item={item} index={i} />)}</div>
+            <div className={`pjni-grid${items.length === 1 ? " pjni-grid--single" : ""}`}>{items.map((item, i) => <ArticleCard key={item._id || item.slug} item={item} index={i} />)}</div>
           ) : (
             <div className="pjni-empty">
               <Search size={40} strokeWidth={1.5} aria-hidden="true" />
