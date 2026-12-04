@@ -4,6 +4,9 @@
     { "source": "/join-our-team/:path*", "destination": "/contact?type=career", "permanent": true },
     { "source": "/startup", "destination": "/startup-and-innovation", "permanent": true },
     { "source": "/incubate", "destination": "/startup-and-innovation#startup-incubate", "permanent": true },
+    { "source": "/services", "destination": "/#home-services", "permanent": true },
+    { "source": "/service", "destination": "/#home-services", "permanent": true },
+    { "source": "/solutions", "destination": "/#home-services", "permanent": true },
     { "source": "/blog", "destination": "/news-insights", "permanent": true }
   ],
   "rewrites": [
