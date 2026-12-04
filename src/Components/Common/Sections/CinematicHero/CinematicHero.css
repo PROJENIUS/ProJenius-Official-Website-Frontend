@@ -489,14 +489,45 @@
     height: 230px;
   }
 
+  /* One card at a time on phones. The others stay rendered (only faded out),
+     so their photos are already drawn when they slide in: no blank card. */
   .pj-cine__card.is-left,
   .pj-cine__card.is-right,
   .pj-cine__card.is-far-left,
-  .pj-cine__card.is-far-right {
-    display: none;
+  .pj-cine__card.is-far-right,
+  .pj-cine__card.is-hidden {
+    transform: translate3d(0, 0, 0) scale(0.97);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 1;
   }
 
   .pj-cine__card.is-center {
     transform: translate3d(0, 0, 0) scale(1);
+    visibility: visible;
+  }
+
+  .pj-cine__card-inner {
+    background: #0e2a48; /* shown only while a photo is still loading */
+  }
+
+  /* Height follows the content on phones: no empty band under the card. */
+  .pj-cine {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding-bottom: 36px;
+  }
+
+  .pj-cine__container {
+    height: auto;
+  }
+
+  .pj-cine__carousel-wrap {
+    flex: none;
+    min-height: 0;
+    height: 240px;
+    margin-top: 20px;
   }
 }
