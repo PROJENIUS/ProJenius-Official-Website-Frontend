@@ -20,7 +20,7 @@ export const INTERN_VIDEOS = [
   { youtube: "NN4fOY1sTAg", domain: "Cyber Security", label: "Practical cyber security learning" },
   { youtube: "TbGZqS0pyIk", domain: "Web Development", label: "Why I chose ProJenius after 12th" },
   { youtube: "tdvfRwJGshI", domain: "Student Testimonial", label: "Building real-world skills" },
-  { youtube: "aoaUdqAZ5bk", domain: "Cyber Security", label: "Middleware and my own project" },
+  { youtube: "aoaUdqAZ5bk", domain: "Robotics & IoT", label: "Middleware and my own project" },
   { youtube: "aDISzUVPIj4", wide: true, domain: "Web Development Course", label: "Real student feedback" },
   { youtube: "wKDNNJn4-BQ", domain: "Web Development", label: "HTML5, CSS3, JS and a portfolio" },
   { youtube: "ffAJU0D37tI", domain: "Internship & Training", label: "My tech training experience" },
