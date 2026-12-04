@@ -51,7 +51,7 @@ test("sitemap and titles come from the same list", () => {
   assert.match(sitemap, /<loc>https:\/\/example\.test\/incubate\/apply<\/loc>/);
   assert.doesNotMatch(sitemap, /newsletter/);
   assert.equal(ROUTE_TITLES["/about"], "About ProJenius | Technology Company in Madurai");
-  assert.equal(ROUTE_TITLES["/"], "Software, IoT & Embedded Company in Madurai | ProJenius");
+  assert.equal(ROUTE_TITLES["/"], "Product Development, IoT & Software in Madurai | ProJenius");
 });
 
 test("every indexed page has a search-length title and description", () => {
