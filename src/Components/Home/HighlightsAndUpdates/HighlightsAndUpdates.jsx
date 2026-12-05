@@ -142,14 +142,21 @@ export default function HighlightsAndUpdates() {
     const controller = new AbortController();
     fetchHomeUpdates(controller.signal)
       .then((data) => {
-        if (data && data.length >= 3) {
-          // Merge API items with fallback images so every card has high-res visuals
-          const merged = data.map((d, i) => ({
+        if (data && data.length > 0) {
+          // Every published article shows, newest first. A card without its
+          // own photo borrows a built-in one.
+          const articles = data.map((d, i) => ({
             ...d,
             image: d.image || EXPLORE_FALLBACK[i % EXPLORE_FALLBACK.length].image,
             cta: d.ctaLabel || "Read Update",
           }));
-          setItems(merged);
+          // With fewer articles than visible cards, the built-in Courses /
+          // Workshops / Startup cards fill the row (the News card is left out:
+          // the articles already cover it).
+          const fill = articles.length < VISIBLE_CARDS
+            ? EXPLORE_FALLBACK.filter((card) => card.id !== "explore-news").slice(0, VISIBLE_CARDS - articles.length)
+            : [];
+          setItems([...articles, ...fill]);
           setPosition(0);
         }
       })
