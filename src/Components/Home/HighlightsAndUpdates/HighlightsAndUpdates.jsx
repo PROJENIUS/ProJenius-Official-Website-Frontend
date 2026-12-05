@@ -86,6 +86,8 @@ export default function HighlightsAndUpdates() {
   const [position, setPosition] = useState(0);
   const touchStart = useRef(null);
   const [isPaused, setIsPaused] = useState(false);
+  /* Cards whose cover is taller than wide-ish (posters), by item id. */
+  const [tallCovers, setTallCovers] = useState({});
 
   const total = items.length;
   const slides = total > VISIBLE_CARDS;
@@ -224,7 +226,7 @@ export default function HighlightsAndUpdates() {
               return (
                 <div
                   key={`${cardPosition}-${item.id}`}
-                  className={`pjh-updates__card${isActive ? " is-active" : ""}${isOff ? " is-off" : ""}`}
+                  className={`pjh-updates__card${isActive ? " is-active" : ""}${isOff ? " is-off" : ""}${item.fullImage ? " has-full" : ""}${tallCovers[item.id] ? " is-tall" : ""}`}
                   style={{ "--slot": slot, "--offset": offset, "--after": offset > 0 ? 1 : 0 }}
                   onClick={isActive ? undefined : open}
                   onKeyDown={(event) => {
@@ -244,6 +246,22 @@ export default function HighlightsAndUpdates() {
                     loading="eager"
                     decoding="async"
                   />
+
+                  {/* Open card: the whole cover, uncropped, over a blurred copy.
+                      Tall covers (posters) sit on the right, beside the text. */}
+                  {item.fullImage && (
+                    <img
+                      src={item.image}
+                      alt=""
+                      aria-hidden="true"
+                      className="pjh-updates__card-full"
+                      decoding="async"
+                      onLoad={(event) => {
+                        const { naturalWidth: w, naturalHeight: h } = event.currentTarget;
+                        if (w && h && w / h < 1.2) setTallCovers((current) => (current[item.id] ? current : { ...current, [item.id]: true }));
+                      }}
+                    />
+                  )}
 
                   <div className="pjh-updates__card-overlay" />
 

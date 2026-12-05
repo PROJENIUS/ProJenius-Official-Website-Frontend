@@ -45,3 +45,25 @@ test("article embeds use privacy-enhanced YouTube and sandboxed external video p
   assert.match(article, /player\.vimeo\.com\/video/);
   assert.match(article, /loading="lazy"/);
 });
+
+test("article body: facts panel, tags, bold and highlight", async () => {
+  const { parseBody, inlineRuns } = await import("../src/Components/NewsInsights/newsBody.js");
+  const blocks = parseBody([
+    "We were **delighted** to run ==a 2-day program==.",
+    "",
+    "📍 Venue: GTN Engineering College, Dindigul",
+    "🗓️ Duration: 2 Days",
+    "🔮 Focus: • Java Fundamentals",
+    "• Object-Oriented Programming",
+    "",
+    "• One",
+    "• Two",
+  ].join("\n"));
+  assert.deepEqual(blocks.map((b) => b.kind), ["p", "facts", "ul"]);
+  assert.deepEqual(blocks[1].items.map((f) => [f.icon, f.label, f.value]), [["📍", "Venue", "GTN Engineering College, Dindigul"], ["🗓️", "Duration", "2 Days"], ["🔮", "Focus", ""]]);
+  assert.deepEqual(blocks[1].items[2].subs, ["Java Fundamentals", "Object-Oriented Programming"]);
+  assert.deepEqual(inlineRuns(blocks[0].text), [{ text: "We were " }, { text: "delighted", bold: true }, { text: " to run " }, { text: "a 2-day program", mark: true }, { text: "." }]);
+  // A single "Label: value" line, or prose with a link, stays a paragraph.
+  assert.deepEqual(parseBody("Note: we start at 10.").map((b) => b.kind), ["p"]);
+  assert.deepEqual(parseBody("See https://projenius.in\nfor more: details here").map((b) => b.kind), ["p"]);
+});

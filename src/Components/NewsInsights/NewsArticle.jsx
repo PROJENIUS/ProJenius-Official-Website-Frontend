@@ -213,6 +213,55 @@ export default function NewsArticle({ contentType, slug }) {
     );
   }
 
+  const rest = (
+    <>
+    <ArticleBody blocks={blocks} />
+
+    {gallery.length > 0 && (
+      <section className="pjni-gallery" aria-label="Gallery">
+        <div className="pjni-gallery__head">
+          <h2>Gallery</h2>
+          <span>{gallery.length} {gallery.length === 1 ? "photo" : "photos"} · tap to view</span>
+        </div>
+        <div className="pjni-gallery__grid">
+          {gallery.map((img, i) => (
+            <button key={img.filename} type="button" className="pjni-zoom" onClick={() => setViewing(i + coverOffset)} aria-label={`Open photo ${i + 1} of ${gallery.length} full screen`}>
+              <img src={assetUrl(img.url || img.filename)} alt={img.alt || ""} loading="lazy" />
+              <span className="pjni-zoom__hint" aria-hidden="true"><Expand size={15} /></span>
+            </button>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {item.videos?.length > 0 && (
+      <section className="pjni-videos" aria-label="Videos">
+        <h2>Watch</h2>
+        {item.videos.map((video) => (
+          <figure key={`${video.provider}-${video.videoId}`} className="pjni-video">
+            <iframe src={videoEmbed(video)} title={video.title || item.title} loading="lazy" allowFullScreen />
+            {video.title && <figcaption>{video.title}</figcaption>}
+          </figure>
+        ))}
+      </section>
+    )}
+
+    {item.tags?.length > 0 && (
+      <div className="pjni-tags">
+        <Tag size={16} aria-hidden="true" />
+        {item.tags.map((tag) => (
+          <Link key={tag} to={`/news-insights?q=${encodeURIComponent(tag)}`}>{tag}</Link>
+        ))}
+      </div>
+    )}
+
+    <div className="pjni-article__end">
+      <ShareButtons item={item} />
+      <Link to="/news-insights" className="pjni-btn pjni-btn--ghost"><ArrowLeft size={17} aria-hidden="true" /> All articles</Link>
+    </div>
+    </>
+  );
+
   return (
     <>
       <ArticleMetadata item={item} />
@@ -262,50 +311,7 @@ export default function NewsArticle({ contentType, slug }) {
               </figure>
             )}
 
-            <ArticleBody blocks={blocks} />
-
-            {gallery.length > 0 && (
-              <section className="pjni-gallery" aria-label="Gallery">
-                <div className="pjni-gallery__head">
-                  <h2>Gallery</h2>
-                  <span>{gallery.length} {gallery.length === 1 ? "photo" : "photos"} · tap to view</span>
-                </div>
-                <div className="pjni-gallery__grid">
-                  {gallery.map((img, i) => (
-                    <button key={img.filename} type="button" className="pjni-zoom" onClick={() => setViewing(i + coverOffset)} aria-label={`Open photo ${i + 1} of ${gallery.length} full screen`}>
-                      <img src={assetUrl(img.url || img.filename)} alt={img.alt || ""} loading="lazy" />
-                      <span className="pjni-zoom__hint" aria-hidden="true"><Expand size={15} /></span>
-                    </button>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {item.videos?.length > 0 && (
-              <section className="pjni-videos" aria-label="Videos">
-                <h2>Watch</h2>
-                {item.videos.map((video) => (
-                  <figure key={`${video.provider}-${video.videoId}`} className="pjni-video">
-                    <iframe src={videoEmbed(video)} title={video.title || item.title} loading="lazy" allowFullScreen />
-                    {video.title && <figcaption>{video.title}</figcaption>}
-                  </figure>
-                ))}
-              </section>
-            )}
-
-            {item.tags?.length > 0 && (
-              <div className="pjni-tags">
-                <Tag size={16} aria-hidden="true" />
-                {item.tags.map((tag) => (
-                  <Link key={tag} to={`/news-insights?q=${encodeURIComponent(tag)}`}>{tag}</Link>
-                ))}
-              </div>
-            )}
-
-            <div className="pjni-article__end">
-              <ShareButtons item={item} />
-              <Link to="/news-insights" className="pjni-btn pjni-btn--ghost"><ArrowLeft size={17} aria-hidden="true" /> All articles</Link>
-            </div>
+            {!coverOf(item) && rest}
           </div>
 
           <aside className="pjni-article__side">
@@ -338,6 +344,10 @@ export default function NewsArticle({ contentType, slug }) {
               </nav>
             )}
           </aside>
+
+          {/* With a cover, the cover sits beside the side column and the
+             article itself runs the full width underneath. */}
+          {coverOf(item) && <div className="pjni-article__full">{rest}</div>}
         </div>
       </section>
 

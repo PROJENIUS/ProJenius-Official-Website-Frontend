@@ -36,6 +36,8 @@ function normalizeItem(item) {
     href: `/news-insights/${item.contentType}/${encodeURIComponent(item.slug)}`,
     image: imageReference ? assetUrl(imageReference) : "",
     imageAlt,
+    /* Article covers are often posters with text: the open card shows them whole. */
+    fullImage: Boolean(imageReference),
   };
 }
 

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
 import { TYPE_LABEL, articleHref, assetUrl, coverAlt, coverOf, formatDate } from "./newsApi.js";
+import { inlineRuns } from "./newsBody.js";
 
 /* =============================================================================
    NEWS & INSIGHTS — shared parts: cover image, article card, body renderer.
@@ -75,19 +76,54 @@ export function CardSkeleton() {
      ### text     sub-heading          - / *     bullet list
      1. text      numbered list        > text    quote
    ----------------------------------------------------------------------------- */
+/* Text with **bold** and ==highlight== marks; React escapes the text itself. */
+function Inline({ text }) {
+  return inlineRuns(text).map((run, i) => {
+    if (run.bold) return <strong key={i}>{run.text}</strong>;
+    if (run.mark) return <mark key={i}>{run.text}</mark>;
+    return <span key={i}>{run.text}</span>;
+  });
+}
+
+/* "Label: value" lines as a panel of key facts; "• item" lines become tags. */
+function Facts({ items }) {
+  return (
+    <dl className="pjni-facts">
+      {items.map((fact, i) => (
+        <div key={i} className={`pjni-facts__item${fact.subs.length ? " pjni-facts__item--wide" : ""}`}>
+          <dt>
+            {fact.icon && <span className="pjni-facts__icon" aria-hidden="true">{fact.icon}</span>}
+            <Inline text={fact.label} />
+          </dt>
+          <dd>
+            {fact.value && <Inline text={fact.value} />}
+            {fact.subs.length > 0 && (
+              <ul className="pjni-facts__tags">
+                {fact.subs.map((sub, j) => <li key={j}><Inline text={sub} /></li>)}
+              </ul>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export function ArticleBody({ blocks }) {
+  const firstParagraph = blocks.findIndex((block) => block.kind === "p");
   return (
     <div className="pjni-prose">
       {blocks.map((block, i) => {
         if (block.kind === "h2") return <h2 key={i} id={block.id}>{block.text}</h2>;
         if (block.kind === "h3") return <h3 key={i}>{block.text}</h3>;
-        if (block.kind === "ul") return <ul key={i}>{block.items.map((t) => <li key={t}>{t}</li>)}</ul>;
-        if (block.kind === "ol") return <ol key={i}>{block.items.map((t) => <li key={t}>{t}</li>)}</ol>;
-        if (block.kind === "quote") return <blockquote key={i}>{block.text}</blockquote>;
+        if (block.kind === "ul") return <ul key={i}>{block.items.map((t, j) => <li key={j}><Inline text={t} /></li>)}</ul>;
+        if (block.kind === "ol") return <ol key={i}>{block.items.map((t, j) => <li key={j}><Inline text={t} /></li>)}</ol>;
+        if (block.kind === "quote") return <blockquote key={i}><Inline text={block.text} /></blockquote>;
+        if (block.kind === "facts") return <Facts key={i} items={block.items} />;
         return (
-          <p key={i}>
+          <p key={i} className={i === firstParagraph ? "pjni-prose__lead" : undefined}>
             {block.text.split("\n").map((line, j, all) => (
-              <span key={j}>{line}{j < all.length - 1 && <br />}</span>
+              <span key={j}><Inline text={line} />{j < all.length - 1 && <br />}</span>
             ))}
           </p>
         );
