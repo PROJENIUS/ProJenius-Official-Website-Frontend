@@ -150,12 +150,16 @@ export default function HighlightsAndUpdates() {
             image: d.image || EXPLORE_FALLBACK[i % EXPLORE_FALLBACK.length].image,
             cta: d.ctaLabel || "Read Update",
           }));
-          // With fewer articles than visible cards, the built-in Courses /
-          // Workshops / Startup cards fill the row (the News card is left out:
-          // the articles already cover it).
-          const fill = articles.length < VISIBLE_CARDS
-            ? EXPLORE_FALLBACK.filter((card) => card.id !== "explore-news").slice(0, VISIBLE_CARDS - articles.length)
-            : [];
+          // The row is a moving queue (1-2-3-4, then 2-3-4-5 ...), which needs
+          // at least one card more than fits on screen. With too few articles
+          // the built-in Courses / Workshops / Startup cards join the queue
+          // (the News card comes last: the articles already cover it).
+          const needed = VISIBLE_CARDS + 1 - articles.length;
+          const builtIn = [
+            ...EXPLORE_FALLBACK.filter((card) => card.id !== "explore-news"),
+            ...EXPLORE_FALLBACK.filter((card) => card.id === "explore-news"),
+          ];
+          const fill = needed > 0 ? builtIn.slice(0, needed) : [];
           setItems([...articles, ...fill]);
           setPosition(0);
         }
