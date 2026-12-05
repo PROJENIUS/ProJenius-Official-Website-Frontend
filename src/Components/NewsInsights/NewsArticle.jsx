@@ -54,6 +54,7 @@ function ReadingProgress({ targetRef }) {
 /* Share links. compact: icons only (by the byline); otherwise icon + name (end of article). */
 function ShareButtons({ item, compact = false }) {
   const [copied, setCopied] = useState(false);
+  const [note, setNote] = useState("");
   const url = typeof window !== "undefined" ? `${window.location.origin}${articleHref(item)}` : "";
   const text = encodeURIComponent(item.title);
   const link = encodeURIComponent(url);
@@ -63,6 +64,18 @@ function ShareButtons({ item, compact = false }) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch { /* clipboard blocked: nothing to do */ }
+  };
+  /* Instagram has no "share a link" web address. Phones open the share
+     sheet (Instagram is listed there); elsewhere the link is copied and
+     Instagram opens, ready to paste into a story, post or message. */
+  const shareInstagram = async () => {
+    if (typeof navigator.share === "function" && window.matchMedia?.("(pointer: coarse)").matches) {
+      try { await navigator.share({ title: item.title, url }); return; } catch (error) { if (error?.name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(url); } catch { /* clipboard blocked */ }
+    setNote("Link copied. Paste it in Instagram.");
+    window.setTimeout(() => setNote(""), 3500);
+    window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
   };
   return (
     <div className={`pjni-share${compact ? " pjni-share--compact" : ""}`}>
@@ -75,16 +88,16 @@ function ShareButtons({ item, compact = false }) {
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.6 8.65 22 11.3 22 14.5V21h-4v-5.8c0-1.38-.03-3.16-1.93-3.16-1.93 0-2.22 1.5-2.22 3.06V21H10V9Z" /></svg>
           {!compact && <span>LinkedIn</span>}
         </a>
-        <a href={`https://twitter.com/intent/tweet?url=${link}&text=${text}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">
-          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.34l4.37 5.78L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z" /></svg>
-          {!compact && <span>X</span>}
-        </a>
+        <button type="button" onClick={shareInstagram} aria-label="Share on Instagram">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+          {!compact && <span>Instagram</span>}
+        </button>
         <a href={`https://wa.me/?text=${text}%20${link}`} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">
           <MessageCircle size={17} />
           {!compact && <span>WhatsApp</span>}
         </a>
       </div>
-      {copied && compact && <p className="pjni-share__done" role="status">Link copied</p>}
+      {(note || (copied && compact)) && <p className="pjni-share__done" role="status">{note || "Link copied"}</p>}
     </div>
   );
 }
