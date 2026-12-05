@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Lightbulb, Newspaper, Rocket, Trophy, Users } from "lucide-react";
 
 import "./HighlightsAndUpdates.css";
-import { EXPLORE_FALLBACK, fetchHomeUpdates } from "./homeUpdates.js";
+import { EXPLORE_FALLBACK, arrangeHomeCards, fetchHomeUpdates } from "./homeUpdates.js";
 
 /* Icon shown on the collapsed card, chosen from what the card is about
    (its category and title), so a news story never gets a course icon. */
@@ -141,20 +141,12 @@ export default function HighlightsAndUpdates() {
   useEffect(() => {
     const controller = new AbortController();
     fetchHomeUpdates(controller.signal)
-      .then((data) => {
-        if (data && data.length > 0) {
-          // Every published article shows, newest first. A card without its
-          // own photo borrows a built-in one.
-          const articles = data.map((d, i) => ({
-            ...d,
-            image: d.image || EXPLORE_FALLBACK[i % EXPLORE_FALLBACK.length].image,
-            cta: d.ctaLabel || "Read Update",
-          }));
-          // Newest articles first (up to 10), then the four built-in cards
-          // (Milestones, Courses, Workshops, Startup), which always stay.
-          // The row is a moving queue: 1-2-3-4, then 2-3-4-5 ...
-          // Keep in step with the admin "Home page Highlights" panel.
-          setItems([...articles, ...EXPLORE_FALLBACK]);
+      .then(({ articles, layout }) => {
+        // The order set in Admin › News & Insights › "What visitors see now".
+        // Without one: newest articles first (up to 10), then the four
+        // built-in cards. The row is a moving queue: 1-2-3-4, then 2-3-4-5 ...
+        if (articles.length > 0 || layout) {
+          setItems(arrangeHomeCards(articles, layout, EXPLORE_FALLBACK));
           setPosition(0);
         }
       })

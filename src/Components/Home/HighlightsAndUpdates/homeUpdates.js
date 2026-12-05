@@ -41,7 +41,24 @@ function normalizeItem(item) {
   };
 }
 
+const usable = (item) => item?.title && item?.slug && ["news", "blog"].includes(item.contentType);
+
+/* The home row in the order the admin chose (Admin › News & Insights ›
+   "What visitors see now"). Returns { articles, layout }: layout lists
+   "article:<id>" and "builtin:<card id>" keys; null means "newest
+   articles, then the built-in cards" (older backends). */
 export async function fetchHomeUpdates(signal) {
+  const response = await fetch(apiUrl("/api/home-highlights"), { signal, headers: { Accept: "application/json" } });
+  const body = await response.json().catch(() => null);
+  if (response.ok && body && Array.isArray(body.items) && Array.isArray(body.layout)) {
+    const articles = body.items.filter(usable).map((item) => ({ ...normalizeItem(item), key: item.key || `article:${item._id}` }));
+    return { articles, layout: body.layout };
+  }
+  if (signal?.aborted) throw new Error("Updates are unavailable.");
+  return { articles: await fetchNewestUpdates(signal), layout: null };
+}
+
+async function fetchNewestUpdates(signal) {
   const query = new URLSearchParams({ page: "1", limit: String(HOME_UPDATES_LIMIT) });
   const response = await fetch(`${apiUrl("/api/news")}?${query}`, {
     signal,
@@ -54,9 +71,27 @@ export async function fetchHomeUpdates(signal) {
   }
 
   return body.items
-    .filter((item) => item?.title && item?.slug && ["news", "blog"].includes(item.contentType))
+    .filter(usable)
     .slice(0, HOME_UPDATES_LIMIT)
-    .map(normalizeItem);
+    .map((item) => ({ ...normalizeItem(item), key: `article:${item._id}` }));
+}
+
+/* Cards in display order. Built-in cards keep their own photos; an article
+   without a cover borrows one. Anything the layout misses is added at the end. */
+export function arrangeHomeCards(articles, layout, builtIns) {
+  const prepared = articles.map((article, i) => ({
+    ...article,
+    image: article.image || builtIns[i % builtIns.length].image,
+    cta: article.ctaLabel || "Read Update",
+  }));
+  if (!Array.isArray(layout)) return [...prepared, ...builtIns];
+  const byKey = new Map([
+    ...prepared.map((article) => [article.key, article]),
+    ...builtIns.map((card) => [`builtin:${card.id}`, card]),
+  ]);
+  const ordered = layout.map((key) => byKey.get(key)).filter(Boolean);
+  const placed = new Set(ordered);
+  return [...ordered, ...[...prepared, ...builtIns].filter((card) => !placed.has(card))];
 }
 
 export function formatUpdateDate(value) {
