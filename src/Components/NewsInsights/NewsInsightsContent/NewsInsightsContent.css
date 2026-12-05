@@ -569,3 +569,12 @@ main.pjl-page .pjni-prose h3 { color: var(--ni-blue); }
   .pjni-article__end { padding: 20px; }
   .pjni-article__end .pjni-share__row a, .pjni-article__end .pjni-share__row button { flex: 1 1 calc(50% - 10px); justify-content: center; }
 }
+/* Article cover: one fixed frame for every photo. The whole photo fits
+   inside (nothing cut off); a blurred copy fills the empty sides. */
+.pjni-article__cover { position: relative; isolation: isolate; height: clamp(230px, 46vw, 520px); aspect-ratio: auto; background: #0a1a30; }
+.pjni-article__cover-bg { position: absolute; inset: -40px; z-index: 0; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(28px) saturate(1.1) brightness(0.72); transform: scale(1.05); pointer-events: none; }
+.pjni-article__cover .pjni-zoom { position: relative; z-index: 1; width: 100%; height: 100%; }
+.pjni-article__cover .pjni-zoom { display: block; }
+.pjni-article__cover .pjni-cover { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; }
+.pjni-article__cover .pjni-cover--empty { height: 100%; aspect-ratio: auto; }
+@media (max-width: 640px) { .pjni-article__cover { height: clamp(210px, 62vw, 340px); border-radius: 14px; } }

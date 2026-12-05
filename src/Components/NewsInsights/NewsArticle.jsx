@@ -336,6 +336,9 @@ export default function NewsArticle({ contentType, slug }) {
           <div className="pjni-article__main">
             {coverOf(item) && (
               <figure className="pjni-article__cover" data-reveal="up">
+                {/* Fixed-size frame: the whole photo fits inside, and a blurred
+                    copy fills the sides, so every cover takes the same space. */}
+                <img className="pjni-article__cover-bg" src={assetUrl(coverOf(item))} alt="" aria-hidden="true" decoding="async" />
                 <button type="button" className="pjni-zoom" onClick={() => setViewing(0)} aria-label="Open the cover photo full screen">
                   <Cover item={item} loading="eager" />
                   <span className="pjni-zoom__hint" aria-hidden="true"><Expand size={15} /> View full screen</span>
