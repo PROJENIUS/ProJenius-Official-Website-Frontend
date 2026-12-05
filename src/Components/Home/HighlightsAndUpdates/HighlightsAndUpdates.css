@@ -458,19 +458,3 @@
   filter: blur(22px) brightness(0.5);
   transform: scale(1.15);
 }
-
-/* Tall covers on wide screens: picture on the right, text on the left. */
-@media (min-width: 901px) {
-  .pjh-updates__card.is-tall .pjh-updates__card-full {
-    left: auto;
-    width: 52%;
-    padding: 18px 18px 18px 0;
-    object-position: right center;
-  }
-
-  .pjh-updates__card.is-tall.is-active .pjh-updates__card-overlay {
-    background: linear-gradient(90deg, rgba(7, 20, 38, 0.92) 0%, rgba(7, 20, 38, 0.7) 45%, rgba(7, 20, 38, 0) 60%);
-  }
-
-  .pjh-updates__card.is-tall .pjh-updates__card-body { max-width: calc(var(--open) * 0.46); }
-}
