@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Calendar, Check, ChevronLeft, ChevronRight, Clock, Expand, Link2, MessageCircle, Tag, UserRound, X } from "lucide-react";
+import { ArrowLeft, Calendar, Check, ChevronLeft, ChevronRight, Clock, Expand, Link2, MessageCircle, Tag, UserRound, X } from "lucide-react";
 
 import { PREVIEW_ARTICLES, TYPE_LABEL, articleHref, assetUrl, coverOf, formatDate, getJson, readMinutes } from "./newsApi.js";
 import { ArticleBody, ArticleCard, Cover, TypeBadge } from "./NewsParts.jsx";
@@ -11,9 +11,10 @@ import ArticleMetadata from "./ArticleMetadata.jsx";
 
 /* =============================================================================
    NEWS & INSIGHTS — ARTICLE
-   header (navy: breadcrumb, type, title, summary, author, date, read time)
-   → article (light: cover, body, gallery, videos, tags; side column with
-   share buttons and contents) → related articles (navy) → enquiry (white).
+   header (navy: breadcrumb, type, title, summary, author, date, read time,
+   share icons) → article (light, one column: cover, contents, body, gallery,
+   videos, tags, "Share this article" bar) → Keep reading cards (navy)
+   → enquiry (white).
    A thin cyan bar at the top shows reading progress.
    ============================================================================= */
 
@@ -50,7 +51,8 @@ function ReadingProgress({ targetRef }) {
   return <div className="pjni-progress" aria-hidden="true"><span ref={barRef} /></div>;
 }
 
-function ShareButtons({ item }) {
+/* Share links. compact: icons only (by the byline); otherwise icon + name (end of article). */
+function ShareButtons({ item, compact = false }) {
   const [copied, setCopied] = useState(false);
   const url = typeof window !== "undefined" ? `${window.location.origin}${articleHref(item)}` : "";
   const text = encodeURIComponent(item.title);
@@ -63,23 +65,26 @@ function ShareButtons({ item }) {
     } catch { /* clipboard blocked: nothing to do */ }
   };
   return (
-    <div className="pjni-share">
-      <p className="pjni-share__label">Share</p>
+    <div className={`pjni-share${compact ? " pjni-share--compact" : ""}`}>
       <div className="pjni-share__row">
         <button type="button" onClick={copy} aria-label={copied ? "Link copied" : "Copy link"}>
           {copied ? <Check size={17} /> : <Link2 size={17} />}
+          {!compact && <span>{copied ? "Copied" : "Copy link"}</span>}
         </button>
         <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${link}`} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.6 8.65 22 11.3 22 14.5V21h-4v-5.8c0-1.38-.03-3.16-1.93-3.16-1.93 0-2.22 1.5-2.22 3.06V21H10V9Z" /></svg>
+          {!compact && <span>LinkedIn</span>}
         </a>
         <a href={`https://twitter.com/intent/tweet?url=${link}&text=${text}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">
           <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.34l4.37 5.78L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z" /></svg>
+          {!compact && <span>X</span>}
         </a>
         <a href={`https://wa.me/?text=${text}%20${link}`} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">
           <MessageCircle size={17} />
+          {!compact && <span>WhatsApp</span>}
         </a>
       </div>
-      {copied && <p className="pjni-share__done" role="status">Link copied</p>}
+      {copied && compact && <p className="pjni-share__done" role="status">Link copied</p>}
     </div>
   );
 }
@@ -215,6 +220,15 @@ export default function NewsArticle({ contentType, slug }) {
 
   const rest = (
     <>
+    {headings.length > 1 && (
+      <nav className="pjni-toc pjni-toc--inline" aria-label="On this page">
+        <p className="pjni-toc__label">On this page</p>
+        <ol>
+          {headings.map((h) => <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>)}
+        </ol>
+      </nav>
+    )}
+
     <ArticleBody blocks={blocks} />
 
     {gallery.length > 0 && (
@@ -255,10 +269,14 @@ export default function NewsArticle({ contentType, slug }) {
       </div>
     )}
 
-    <div className="pjni-article__end">
+    <section className="pjni-article__end" aria-label="Share this article">
+      <div className="pjni-article__end-text">
+        <strong className="pjni-article__end-title">Share this article</strong>
+        <p>Found it useful? Pass it on to your team, classmates or network.</p>
+      </div>
       <ShareButtons item={item} />
-      <Link to="/news-insights" className="pjni-btn pjni-btn--ghost"><ArrowLeft size={17} aria-hidden="true" /> All articles</Link>
-    </div>
+    </section>
+    <Link to="/news-insights" className="pjni-article__back"><ArrowLeft size={17} aria-hidden="true" /> Back to all News &amp; Insights</Link>
     </>
   );
 
@@ -294,6 +312,7 @@ export default function NewsArticle({ contentType, slug }) {
               <span><Calendar size={15} aria-hidden="true" /> <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time></span>
               <span><Clock size={15} aria-hidden="true" /> {readMinutes(item)} min read</span>
             </span>
+            <ShareButtons item={item} compact />
           </div>
         </div>
       </section>
@@ -311,49 +330,14 @@ export default function NewsArticle({ contentType, slug }) {
               </figure>
             )}
 
-            {!coverOf(item) && rest}
+            {rest}
           </div>
-
-          <aside className="pjni-article__side">
-            <div className="pjni-side">
-              <ShareButtons item={item} />
-              {headings.length > 1 && (
-                <nav className="pjni-toc" aria-label="On this page">
-                  <p className="pjni-share__label">On this page</p>
-                  <ol>
-                    {headings.map((h) => <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>)}
-                  </ol>
-                </nav>
-              )}
-            </div>
-
-            {related.length > 0 && (
-              <nav className="pjni-side pjni-side__more" aria-label="More to read">
-                <p className="pjni-share__label">Keep reading</p>
-                <ul>
-                  {related.map((a) => (
-                    <li key={a._id || a.slug}>
-                      <Link to={articleHref(a)}>
-                        <span className="pjni-side__thumb"><Cover item={a} loading="lazy" /></span>
-                        <span><strong>{a.title}</strong><small>{formatDate(a.publishedAt)}</small></span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <Link to="/news-insights" className="pjni-side__all">All News &amp; Insights <ArrowRight size={15} aria-hidden="true" /></Link>
-              </nav>
-            )}
-          </aside>
-
-          {/* With a cover, the cover sits beside the side column and the
-             article itself runs the full width underneath. */}
-          {coverOf(item) && <div className="pjni-article__full">{rest}</div>}
         </div>
       </section>
 
       {/* ================= RELATED ================= */}
       {related.length > 0 && (
-        <section className="pjni-related pjni-related--narrow" aria-labelledby="pjni-related-title">
+        <section className="pjni-related pjni-related--all" aria-labelledby="pjni-related-title">
           <div className="pjds-container">
             <header className="pjni-related__head">
               <div>
@@ -362,7 +346,7 @@ export default function NewsArticle({ contentType, slug }) {
               </div>
               <Link to="/news-insights" className="pjni-related__all">View all</Link>
             </header>
-            <div className="pjni-grid">{related.map((a, i) => <ArticleCard key={a._id || a.slug} item={a} index={i} />)}</div>
+            <div className={`pjni-grid${related.length === 1 ? " pjni-grid--single" : related.length === 2 ? " pjni-grid--two" : ""}`}>{related.map((a, i) => <ArticleCard key={a._id || a.slug} item={a} index={i} />)}</div>
           </div>
         </section>
       )}
