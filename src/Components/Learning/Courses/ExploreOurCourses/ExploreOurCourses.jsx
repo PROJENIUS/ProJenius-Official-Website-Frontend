@@ -202,7 +202,7 @@ export default function ExploreOurCourses() {
         id="course-faq"
         items={COURSE_FAQ}
         askTo="/contact?type=course&from=courses-faq"
-        lead="Not sure which course fits you, or have a doubt before you enrol? Ask us directly."
+        lead="Not sure which course fits you, or have a doubt before you enroll? Ask us directly."
       />
       <Reviews courses={courses} />
     </>

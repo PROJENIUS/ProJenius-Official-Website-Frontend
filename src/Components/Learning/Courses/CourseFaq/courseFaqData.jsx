@@ -20,7 +20,7 @@ export const COURSE_FAQ = [
     a: "It depends on the course. Each course page lists its level and what you need before joining under “Audience and outcomes”.",
   },
   {
-    q: "How do I enrol in a course?",
+    q: "How do I enroll in a course?",
     a: "Open the course, enter your name, email and phone, accept the terms and continue to the secure Razorpay checkout to pay.",
   },
   {

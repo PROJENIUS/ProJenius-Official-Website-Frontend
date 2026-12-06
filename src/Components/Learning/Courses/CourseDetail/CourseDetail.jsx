@@ -133,7 +133,7 @@ const scrollToId = (event, id) => {
 
 /* Included with every course (confirmed as common for all courses). */
 const CAREER_SUPPORT = [
-  { kind: "interview", title: "Mock interviews", text: "Practise technical and HR interviews and get feedback from our team." },
+  { kind: "interview", title: "Mock interviews", text: "Practice technical and HR interviews and get feedback from our team." },
   { kind: "resume", title: "Resume review", text: "Build a clear resume around your skills and course projects." },
   { kind: "linkedin", title: "LinkedIn profile", text: "Set up a profile that shows your skills, projects and certificate." },
   { kind: "placement", title: "Placement guidance & tips", text: "Know which roles to aim for and how to prepare for them." },
@@ -220,9 +220,9 @@ function AutoCarousel({ label, className = "", children }) {
 
 /* How a student moves through any course. */
 const JOURNEY = [
-  { Icon: GraduationCap, title: "Enrol", text: "Register and confirm your batch with our team." },
+  { Icon: GraduationCap, title: "Enroll", text: "Register and confirm your batch with our team." },
   { Icon: Video, title: "Attend classes", text: "Learn online or at the ProJenius centre." },
-  { Icon: Hammer, title: "Practise", text: "Hands-on activities in every module." },
+  { Icon: Hammer, title: "Practice", text: "Hands-on activities in every module." },
   { Icon: Presentation, title: "Build your project", text: "Apply what you learnt and present it." },
   { Icon: Award, title: "Get certified", text: "Earn your certificate on completion." },
   { Icon: Briefcase, title: "Career support", text: "Placement tips, resume and LinkedIn help." },
@@ -474,7 +474,7 @@ export default function CourseDetail({ course, related = [], onBack }) {
   }, []);
 
   const cover = course.coverImage?.url ? mediaUrl(course.coverImage.url) : "";
-  const enrolLabel = open ? `Enrol now · ${inr(course.priceMinor)}` : "Registration closed";
+  const enrolLabel = open ? `Enroll now · ${inr(course.priceMinor)}` : "Registration closed";
 
   return (
     <div className="pjcd" ref={rootRef}>
@@ -556,7 +556,7 @@ export default function CourseDetail({ course, related = [], onBack }) {
             ))}
           </ul>
           <a className="pjcd-nav__cta" href="#course-purchase" onClick={(e) => scrollToId(e, "course-purchase")} tabIndex={navStuck ? 0 : -1} aria-hidden={!navStuck}>
-            <span>{inr(course.priceMinor)}</span> Enrol now
+            <span>{inr(course.priceMinor)}</span> Enroll now
           </a>
         </div>
       </nav>
@@ -1030,7 +1030,7 @@ export default function CourseDetail({ course, related = [], onBack }) {
                 {hasDiscount && <del>{inr(course.listPriceMinor)}</del>}
               </div>
               <a className="pjcd-btn pjcd-btn--primary" href="#course-purchase" onClick={(e) => scrollToId(e, "course-purchase")}>
-                {open ? "Enrol now" : "Registration closed"} <ArrowRight size={18} aria-hidden="true" />
+                {open ? "Enroll now" : "Registration closed"} <ArrowRight size={18} aria-hidden="true" />
               </a>
               <a className="pjcd-btn pjcd-btn--ghost-dark" href={whatsappHref(`Hi ProJenius, I have a question about the ${course.title} course.`)} target="_blank" rel="noopener noreferrer">
                 <MessageCircle size={17} aria-hidden="true" /> Ask a question
