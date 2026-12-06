@@ -1038,3 +1038,9 @@ main.pjl-page .pjcd-result__lead, .pjcd-result__lead { margin: 0 auto; max-width
 .pjcd-mode strong { font-size: 0.95rem; color: #0b1a2e; }
 .pjcd-mode small { font-size: 0.78rem; line-height: 1.35; color: #5b6b80; }
 .pjcd-mode label:focus-within { outline: 2px solid #0478a8; outline-offset: 2px; }
+
+/* Course overview: justified text, bold and highlight from the admin toolbar. */
+.pjcd-rich p, .pjcd-rich li, .pjcd-rich + .pjcd-text { text-align: justify; text-justify: inter-word; hyphens: auto; }
+.pjcd-rich p { margin: 0 0 1em; }
+.pjcd-rich strong { color: var(--pjcd-ink, #0f172a); font-weight: 700; }
+.pjcd-rich mark { padding: 0.05em 0.3em; border-radius: 4px; background: #fff0a3; color: #3a2e00; box-decoration-break: clone; -webkit-box-decoration-break: clone; }

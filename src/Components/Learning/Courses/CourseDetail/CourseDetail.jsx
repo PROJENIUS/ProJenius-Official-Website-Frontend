@@ -62,13 +62,32 @@ const RICH_TEXT_DROP_TAGS = new Set([
 
 /* Course descriptions can come from the publishing API. Parse them into React
    nodes from a small allow-list; never insert server-provided HTML directly. */
+/* **bold** and ==highlight== marks typed with the admin toolbar. */
+function inlineMarks(text, prefix) {
+  return String(text || "").split(/(\*\*[^*\n]+?\*\*|==[^=\n]+?==)/g).filter((part) => part !== "").map((part, index) => {
+    if (/^\*\*[^*\n]+?\*\*$/.test(part)) return createElement("strong", { key: `${prefix}-b${index}` }, part.slice(2, -2));
+    if (/^==[^=\n]+?==$/.test(part)) return createElement("mark", { key: `${prefix}-m${index}` }, part.slice(2, -2));
+    return part;
+  });
+}
+
 function renderSafeCourseHtml(html) {
   if (!html || typeof DOMParser === "undefined") return html || null;
   const document = new DOMParser().parseFromString(String(html), "text/html");
   let key = 0;
 
+  // Plain text (typed in the admin): a blank line starts a paragraph, a single line break stays.
+  const nodes = [...document.body.childNodes];
+  if (nodes.every((node) => node.nodeType === Node.TEXT_NODE)) {
+    return String(document.body.textContent || "").split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean)
+      .map((part, index) => createElement("p", { key: `course-para-${index}` }, ...part.split("\n").flatMap((line, lineIndex) => [
+        lineIndex ? createElement("br", { key: `course-br-${index}-${lineIndex}` }) : null,
+        ...inlineMarks(line, `course-p${index}-${lineIndex}`),
+      ]).filter(Boolean)));
+  }
+
   const renderNode = (node) => {
-    if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+    if (node.nodeType === Node.TEXT_NODE) return inlineMarks(node.textContent, `course-t${key++}`);
     if (node.nodeType !== Node.ELEMENT_NODE) return null;
 
     const tag = node.tagName.toUpperCase();
