@@ -7,7 +7,7 @@ import { ArrowUp, ArrowUpRight, Check, Mail, MapPin, MessageCircle, Navigation, 
 import { normalizeApiBase, resolveApiUrl } from "../../../utils/apiUrl.js";
 
 import "./Footer.css";
-import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "../../../utils/googleRating.js";
+import useGoogleRating from "../../../utils/useGoogleRating.js";
 import { openCookieSettings } from "../CookieNotice/cookieConsent.js";
 import { isValidEmail } from "../../../utils/validation.js";
 
@@ -27,7 +27,7 @@ const PHONE_HREF = "tel:+918925450473";
 const EMAIL = "teamprojenius@gmail.com";
 const WHATSAPP_HREF = "https://wa.me/918925450473";
 const GOOGLE_REVIEWS_HREF = "https://g.page/r/CZjzujTb9EXCEBM/review";
-/* Google rating and review count: src/utils/googleRating.js (shared). */
+/* Google rating and review count: live from /api/reviews (utils/useGoogleRating.js), same as the About reviews. */
 /* Office map links: Common/OfficeMap/officeLocation.js (shared with Contact). */
 
 /* Same order as the navbar Solutions menu. */
@@ -124,6 +124,7 @@ function LinkList({ items }) {
 }
 
 export default function Footer() {
+  const googleRating = useGoogleRating();
   const [newsletterState, setNewsletterState] = useState({ busy: false, message: "", error: false, warning: false });
   const newsletterSubmitting = useRef(false);
 
@@ -330,11 +331,11 @@ export default function Footer() {
               <span
                 className="pjh-footer__rating"
                 role="img"
-                aria-label={`Rated ${GOOGLE_RATING} out of 5 from ${GOOGLE_REVIEW_COUNT} Google reviews`}
+                aria-label={`Rated ${googleRating.rating} out of 5 from ${googleRating.count} Google reviews`}
               >
-                <b aria-hidden="true">{GOOGLE_RATING}</b>
+                <b aria-hidden="true">{googleRating.rating}</b>
                 <span className="pjh-footer__stars" aria-hidden="true">★★★★★</span>
-                <span aria-hidden="true">{GOOGLE_REVIEW_COUNT} Reviews</span>
+                <span aria-hidden="true">{googleRating.count} Reviews</span>
               </span>
               <span className="pjh-footer__card-text">See what our clients and learners say about ProJenius.</span>
             </span>

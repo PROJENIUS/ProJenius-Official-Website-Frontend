@@ -1,6 +1,6 @@
-/* ProJenius Google Business rating, as Google reported it on 28 Nov 2026
-   (4.8 from 80 reviews). The About and Courses review sections show the live
-   figures from /api/reviews; these are the fallback until Google answers, and
-   what the footer shows. Update them when the count changes a lot. */
+/* ProJenius Google Business rating, as Google reported it on 7 Dec 2026
+   (4.8 from 86 reviews). Every review figure on the site shows the live
+   numbers from /api/reviews (see useGoogleRating); these are only the
+   fallback for a first visit before the backend answers. */
 export const GOOGLE_RATING = "4.8";
-export const GOOGLE_REVIEW_COUNT = "80";
+export const GOOGLE_REVIEW_COUNT = "86";

@@ -1,7 +1,7 @@
 import { Search, Star, Wrench } from "lucide-react";
 
 import { GOOGLE_PROFILE_URL } from "../../../About/Testimonials/googleReviews.js";
-import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "../../../../utils/googleRating.js";
+import useGoogleRating from "../../../../utils/useGoogleRating.js";
 
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
 import usePageHero from "../../../../pageHeroes/usePageHero.js";
@@ -24,6 +24,7 @@ import "./CoursesHero.css";
    ============================================================================= */
 
 export default function CoursesHero({ query = "", onQueryChange, onSearch }) {
+  const googleRating = useGoogleRating();
   const hero = usePageHero("courses", HERO_DEFAULTS.courses);
   const PHOTOS = [1, 2, 3].map((n) => ({ image: hero[`photo${n}`], alt: hero[`photo${n}Alt`] }));
   const STEPS = hero.steps;
@@ -78,12 +79,12 @@ export default function CoursesHero({ query = "", onQueryChange, onSearch }) {
               <span><strong>Live classes</strong><small>With the ProJenius team</small></span>
             </p>
             <a className="pjch__float pjch__float--rating" href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer">
-              <strong className="pjch__rating-num">{GOOGLE_RATING}</strong>
+              <strong className="pjch__rating-num">{googleRating.rating}</strong>
               <span>
                 <span className="pjch__rating-stars" aria-hidden="true">
                   {Array.from({ length: 5 }, (_, i) => <Star key={i} size={13} />)}
                 </span>
-                <small>{GOOGLE_REVIEW_COUNT} Google reviews</small>
+                <small>{googleRating.count} Google reviews</small>
               </span>
               <span className="pjch__sr"> (opens Google reviews in a new tab)</span>
             </a>
