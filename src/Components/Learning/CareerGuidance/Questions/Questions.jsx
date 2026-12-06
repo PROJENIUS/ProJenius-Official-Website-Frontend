@@ -1,4 +1,5 @@
 import ServiceFaq from "../../../Common/Sections/ServiceFaq/ServiceFaq.jsx";
+import { useMentoringFee, withLiveFee } from "../../../../utils/mentoringFee.js";
 
 /* =========================================================
    CAREER GUIDANCE FAQ — the shared FAQ layout (sticky left
@@ -13,16 +14,16 @@ const CAREER_FAQS = [
       "It is a 30-minute call with a mentor. You get a real assessment of your resume or profile against your target role, a personalized first-draft roadmap, direct feedback on your biggest current gap and a clear recommendation on next steps.",
   },
   {
-    question: "Why does the call cost ₹99 instead of being free?",
+    question: "Why does the call cost ₹199 instead of being free?",
     answer:
       "A nominal fee brings in students who are genuinely serious, so mentors can give each call their full, undistracted attention instead of rushing through many low-commitment calls.",
   },
   {
-    question: "Is the ₹99 refundable?",
+    question: "Is the ₹199 refundable?",
     answer: "Yes. The fee is fully refundable if you are not satisfied with the call.",
   },
   {
-    question: "Will the ₹99 be adjusted if I join a ProJenius program?",
+    question: "Will the ₹199 be adjusted if I join a ProJenius program?",
     answer: "Yes. The call fee is credited toward the program fee if you enroll.",
   },
   {
@@ -48,10 +49,11 @@ const CAREER_FAQS = [
 ];
 
 export default function Questions() {
+  const { fee } = useMentoringFee();
   return (
     <ServiceFaq
       id="cgfaq-faq"
-      items={CAREER_FAQS.map(({ question, answer }) => ({ q: question, a: answer }))}
+      items={CAREER_FAQS.map(({ question, answer }) => ({ q: withLiveFee(question, fee), a: withLiveFee(answer, fee) }))}
       askTo="/contact?type=general"
       secondary={{ label: "Book a Call", to: "#book-call" }}
       lead="Can’t find your answer? Ask us directly and a mentor will help you."

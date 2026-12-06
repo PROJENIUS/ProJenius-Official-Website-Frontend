@@ -12,12 +12,14 @@ const contactHref = (from) => `/contact?type=development&from=${from}`;
 const NEW_TAGS = [
   "New digital products", "New websites", "New applications", "SaaS ideas",
   "Business platforms", "AI-powered products", "Automation systems",
+  "Mobile apps", "Startup MVPs",
 ];
 const IMPROVE_TAGS = [
   "Existing websites", "Existing applications", "UI/UX problems", "Performance issues",
   "Feature improvements", "Digital transformation", "Product modernization",
 ];
 const STEPS = ["Existing interface", "Audit", "Improvement", "Optimized interface"];
+const NEW_STEPS = ["Idea", "Plan & design", "Build", "Launch"];
 
 /* =========================================================
    WHEREVER YOU ARE — HELPERS
@@ -154,16 +156,25 @@ function MockNewProduct() {
           <span className="pj-development-wherever-app-avatar" />
         </div>
         <div className="pj-development-wherever-app-kpis">
-          <div className="pj-development-wherever-app-kpi"><span>Users</span><b /><em style={{ width: "62%" }} /></div>
-          <div className="pj-development-wherever-app-kpi"><span>Orders</span><b /><em style={{ width: "48%" }} /></div>
-          <div className="pj-development-wherever-app-kpi"><span>Revenue</span><b /><em style={{ width: "74%" }} /></div>
+          <div className="pj-development-wherever-app-kpi"><span>Users</span><p className="pj-development-wherever-app-kpi-row"><b>2,480</b><small>▲ 12%</small></p></div>
+          <div className="pj-development-wherever-app-kpi"><span>Orders</span><p className="pj-development-wherever-app-kpi-row"><b>356</b><small>▲ 8%</small></p></div>
+          <div className="pj-development-wherever-app-kpi"><span>Revenue</span><p className="pj-development-wherever-app-kpi-row"><b>₹4.8L</b><small>▲ 21%</small></p></div>
         </div>
         <div className="pj-development-wherever-app-chart">
-          <span className="pj-development-wherever-app-chart-label">This week</span>
-          <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path className="pj-development-wherever-app-area" d="M0 52 L28 44 L56 47 L84 32 L112 36 L140 20 L168 24 L200 8 V60 H0Z" />
-            <path className="pj-development-wherever-app-line" d="M0 52 L28 44 L56 47 L84 32 L112 36 L140 20 L168 24 L200 8" />
-          </svg>
+          <div className="pj-development-wherever-app-chart-head">
+            <span className="pj-development-wherever-app-chart-label">This week</span>
+            <span className="pj-development-wherever-app-chart-trend">+18%</span>
+          </div>
+          <div className="pj-development-wherever-app-chart-plot">
+            <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path className="pj-development-wherever-app-area" d="M0 52 L33 44 L66 47 L100 32 L133 36 L166 20 L200 8 V60 H0Z" />
+              <path className="pj-development-wherever-app-line" d="M0 52 L33 44 L66 47 L100 32 L133 36 L166 20 L200 8" />
+            </svg>
+            <i className="pj-development-wherever-app-dot" />
+          </div>
+          <div className="pj-development-wherever-app-days">
+            {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => <span key={day}>{day}</span>)}
+          </div>
         </div>
       </div>
     </div>
@@ -246,6 +257,21 @@ export default function WhereYouStart() {
   const [newRun, onNewHover] = useReplay(newInView);
   const [improveRun, onImproveHover] = useReplay(improveInView);
   const [litSteps, setLitSteps] = useState(0);
+  const [litNewSteps, setLitNewSteps] = useState(0);
+
+  /* Build chips light up one by one, like the improvement chips */
+  useEffect(() => {
+    if (!newRun) return undefined;
+    if (reduced) {
+      setLitNewSteps(NEW_STEPS.length);
+      return undefined;
+    }
+    setLitNewSteps(0);
+    const timers = NEW_STEPS.map((_, index) =>
+      window.setTimeout(() => setLitNewSteps(index + 1), 350 + index * 700)
+    );
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [newRun, reduced]);
 
   /* Improvement chips light up one by one */
   useEffect(() => {
@@ -298,6 +324,20 @@ export default function WhereYouStart() {
                 <MockNewProduct />
               </MockScreen>
             </div>
+            <ol className="pj-development-wherever-steps" aria-label="How a new build works">
+              {NEW_STEPS.map((step, index) => {
+                const isLit = index < litNewSteps;
+                const isLast = index === NEW_STEPS.length - 1;
+                return (
+                  <li
+                    key={step}
+                    className={`pj-development-wherever-step${isLit ? " pj-development-wherever-step--lit" : ""}${isLit && isLast ? " pj-development-wherever-step--complete" : ""}`}
+                  >
+                    {step}
+                  </li>
+                );
+              })}
+            </ol>
             <div>
               <p className="pj-development-wherever-kicker">Starting from scratch</p>
               <h3 className="pj-development-wherever-card-title">Build Something New</h3>

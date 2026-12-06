@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import {
     ArrowUpRight,
-    Building2,
-    Code2,
+    FolderCheck,
+    GraduationCap,
+    Handshake,
     MessageCircle,
     PlayCircle,
-    Smile,
     Star,
+    ThumbsUp,
     Trophy,
-    Users,
 } from "lucide-react";
 
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
@@ -27,17 +27,18 @@ const GOOGLE_REVIEWS_URL =
     "https://www.google.com/maps/place/data=!4m2!3m1!1s0x3b00cfb5c8f13bb3:0xc245f4db34baf398";
 
 const storyHighlights = [
-    { title: "Intern Testimonials", Icon: MessageCircle, href: "/about#testimonials-section" },
-    { title: "Student Reviews", Icon: Star, href: GOOGLE_REVIEWS_URL, external: true },
+    // Row 1: information cards. Row 2: cards that open something.
+    { title: "Intern Testimonials", Icon: MessageCircle },
     { title: "Placement Achievements", Icon: Trophy },
+    { title: "Student Reviews", Icon: Star, href: GOOGLE_REVIEWS_URL, external: true },
     { title: "Student Videos", Icon: PlayCircle, href: INTERN_VIDEOS.length ? "#intern-videos" : undefined },
 ];
 
 const successStats = [
-    { value: 500, suffix: "+", label: "Interns Trained", Icon: Users },
-    { value: 100, suffix: "+", label: "Projects Completed", Icon: Code2 },
-    { value: 50, suffix: "+", label: "Hiring Partners", Icon: Building2 },
-    { value: 90, suffix: "%", label: "Student Satisfaction", Icon: Smile },
+    { value: 800, suffix: "", label: "Interns Trained", Icon: GraduationCap },
+    { value: 500, suffix: "+", label: "Projects Completed", Icon: FolderCheck },
+    { value: 50, suffix: "+", label: "Hiring Partners", Icon: Handshake },
+    { value: 98, suffix: "%", label: "Student Satisfaction", Icon: ThumbsUp },
 ];
 
 const COUNTER_DURATION = 1400;

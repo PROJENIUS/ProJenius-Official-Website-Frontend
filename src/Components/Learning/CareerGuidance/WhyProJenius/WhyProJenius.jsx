@@ -13,6 +13,7 @@ import {
 
 import TypedPhrase from "../../../Common/TypedPhrase/TypedPhrase.jsx";
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
+import { useMentoringFee } from "../../../../utils/mentoringFee.js";
 import "./WhyProJenius.css";
 
 /* =========================================================
@@ -61,6 +62,7 @@ function Status({ value }) {
 }
 
 export default function WhyProJenius() {
+  const { fee } = useMentoringFee();
   return (
     <section id="not-just-another" className="njac-section" aria-labelledby="njac-title">
       <div className="njac-container">
@@ -122,7 +124,7 @@ export default function WhyProJenius() {
 
         <div className="njac-footer" data-reveal="up" data-reveal-delay="3">
           <p>
-            <strong>Start with one 1:1 call.</strong> 30 minutes with a mentor, ₹99, fully refundable if
+            <strong>Start with one 1:1 call.</strong> 30 minutes with a mentor, {fee}, fully refundable if
             you are not satisfied.
           </p>
           <a href="#book-call" className="njac-cta">

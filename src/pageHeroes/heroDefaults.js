@@ -85,7 +85,7 @@ export const HERO_DEFAULTS = {
     secondary: { label: "Explore Capabilities", to: "#pcb-build" },
     tags: ["PCB Design", "Prototyping", "Fabrication"],
     photo: pcbHero1,
-    photoAlt: "A ProJenius hardware build on the bench: a circuit board wired to sensors",
+    photoAlt: "PCB layouts for an ESP32 board beside a finished, assembled circuit board",
     badgeKicker: "Engineering the next generation",
     badgeTitle: "Hardware Innovation by ProJenius",
     steps: [
@@ -115,7 +115,7 @@ export const HERO_DEFAULTS = {
     title: "Build Your Tech Career",
     phrases: ["With a Clear Roadmap.", "With a Mentor.", "With Confidence."],
     lead: "Get practical guidance, skill recommendations and career preparation from a mentor, so you move confidently toward your technology career.",
-    primaryLabel: "Book a ₹99 Mentor Call",
+    primaryLabel: "Book a ₹199 Mentor Call",
     facts: ["30-minute 1:1 call", "Fully refundable", "For students & freshers"],
   },
 

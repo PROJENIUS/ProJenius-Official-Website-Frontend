@@ -10,19 +10,18 @@
 .pjiv__lead { margin: 16px 0 0; max-width: 58ch; color: #a9bfd4; line-height: 1.6; }
 
 /* Row: endless right → left glide (like the course reviews). */
-.pjiv__rail { position: relative; padding: 6px 0 10px; }
-.pjiv__rail.is-moving {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
-          mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+.pjiv__rail {
+  position: relative;
+  overflow-x: auto;
+  padding: 6px 0 10px;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
 }
-.pjiv__track { display: flex; margin: 0; padding: 0; list-style: none; }
-.pjiv__rail:not(.is-moving) .pjiv__track { flex-wrap: wrap; justify-content: center; gap: 18px; padding-inline: 16px; }
-.pjiv__rail.is-moving .pjiv__track { width: max-content; animation: pjiv-glide var(--pjiv-duration, 60s) linear infinite; }
-.pjiv__rail.is-moving .pjiv__track > li { margin-right: 18px; }
-.pjiv__rail.is-moving:hover .pjiv__track,
-.pjiv__rail.is-moving:focus-within .pjiv__track,
-.pjiv__rail.is-paused .pjiv__track { animation-play-state: paused; }
-@keyframes pjiv-glide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.pjiv__rail::-webkit-scrollbar { display: none; }
+.pjiv__rail:focus-visible { outline: 2px solid #20c8f5; outline-offset: -2px; }
+.pjiv__track { display: flex; gap: 18px; width: max-content; margin: 0; padding: 0 16px; list-style: none; }
+.pjiv__track > li { flex: 0 0 auto; }
 
 /* Card: the video fills a 9:16 frame. Same size for every video. */
 .pjiv__card {
@@ -40,16 +39,33 @@
 .pjiv__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .pjiv__shade { position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(180deg, transparent, rgba(7, 20, 38, 0.92)); pointer-events: none; }
 
-.pjiv__controls { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
-.pjiv__controls button {
-  display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0;
-  border: 0; border-radius: 50%; background: rgba(7, 20, 38, 0.65); color: #ffffff; cursor: pointer;
-  backdrop-filter: blur(4px);
-  transition: background-color 160ms, color 160ms;
+.pjiv__navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: max-content;
+  margin: 18px auto 0;
+  color: #ffffff;
+  font: 700 1rem/1 var(--pjds-font-heading);
+  font-variant-numeric: tabular-nums;
 }
-.pjiv__controls button:hover { background: #20c8f5; color: #071426; }
-.pjiv__controls button[aria-pressed="true"] { background: #20c8f5; color: #071426; }
-.pjiv__controls button:focus-visible { outline: 2px solid #20c8f5; outline-offset: 2px; }
+.pjiv__navigation button {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid rgba(32, 200, 245, 0.55);
+  border-radius: 50%;
+  background: rgba(13, 35, 58, 0.8);
+  color: #20c8f5;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.pjiv__navigation button:hover:not(:disabled) { background: #20c8f5; color: #071426; transform: translateY(-1px); }
+.pjiv__navigation button:disabled { opacity: 0.42; cursor: not-allowed; }
+.pjiv__navigation button:focus-visible { outline: 2px solid #20c8f5; outline-offset: 3px; }
 
 .pjiv__info { position: absolute; inset: auto 0 0; display: grid; gap: 4px; padding: 12px 14px 14px; }
 .pjiv__domain {
@@ -63,11 +79,13 @@
 
 @media (max-width: 640px) {
   .pjiv__card { width: 58vw; }
-  .pjiv__rail.is-moving .pjiv__track > li { margin-right: 12px; }
+  .pjiv__track { gap: 12px; }
+  .pjiv__navigation { gap: 20px; margin-top: 14px; }
+  .pjiv__navigation button { width: 48px; height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pjiv__rail.is-moving .pjiv__track { animation: none; }
-  .pjiv__card, .pjiv__controls button { transition: none; }
+  .pjiv__rail { scroll-behavior: auto; }
+  .pjiv__card, .pjiv__navigation button { transition: none; }
 }
 
 /* ---- YouTube cards: thumbnail → plays in the card when tapped ---------- */

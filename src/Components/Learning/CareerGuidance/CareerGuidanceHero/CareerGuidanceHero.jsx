@@ -9,6 +9,7 @@ import usePageHero from "../../../../pageHeroes/usePageHero.js";
 import { HERO_DEFAULTS } from "../../../../pageHeroes/heroDefaults.js";
 import SectionTitleLine from "../../../Common/SectionTitleLine/SectionTitleLine.jsx";
 import { whatsappHref } from "../../../../utils/whatsapp.js";
+import { useMentoringFee, withLiveFee } from "../../../../utils/mentoringFee.js";
 import storyVideo from "../../../../assets/Learning/CareerGuidancePage/CareerGuidanceHero/CareerGuidanceHero_1.mp4";
 import storyPoster from "../../../../assets/Learning/CareerGuidancePage/CareerGuidanceHero/CareerGuidanceHero_2.webp";
 import "./CareerGuidanceHero.css";
@@ -265,6 +266,7 @@ export default function CareerGuidanceHero() {
   ].filter(Boolean).join(" ");
 
   const hero = usePageHero("career-guidance", HERO_DEFAULTS["career-guidance"]);
+  const { fee } = useMentoringFee();
   const FACT_ICONS = [Clock, RotateCcw, UserRound];
 
   return (
@@ -282,7 +284,7 @@ export default function CareerGuidanceHero() {
           </p>
           <div className="pjcgh__actions" data-reveal="up" data-reveal-delay="3">
             <a className="pjcgh__btn pjcgh__btn--primary" href="#book-call" onClick={scrollToBooking}>
-              {hero.primaryLabel} <ArrowRight size={18} aria-hidden="true" />
+              {withLiveFee(hero.primaryLabel, fee)} <ArrowRight size={18} aria-hidden="true" />
             </a>
             <a
               className="pjcgh__btn pjcgh__btn--ghost"

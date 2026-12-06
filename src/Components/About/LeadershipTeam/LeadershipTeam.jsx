@@ -1,10 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './LeadershipTeam.css';
+import { WHATSAPP_NUMBER } from '../../../utils/whatsapp.js';
 
 /* IMAGES */
 import karthickImg from '../../../assets/AboutPage/LeadershipTeam/LeadershipTeam_1.webp';
 import harshiniImg from '../../../assets/AboutPage/LeadershipTeam/LeadershipTeam_2.webp';
 import karthikaImg from '../../../assets/AboutPage/LeadershipTeam/LeadershipTeam_3.webp';
+
+/* Official ProJenius pages, in this order on every card. */
+const TEAM_SOCIALS = [
+  { key: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/share/1DMJDDqupb/' },
+  { key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/projenius/' },
+  { key: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/${WHATSAPP_NUMBER}` },
+  { key: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/projenius_?stkn=OXEwaXF4Z3g4d3Zw' },
+];
 
 const founders = [
   {
@@ -12,24 +21,14 @@ const founders = [
     role: 'Founder & CEO',
     image: karthickImg,
     bio: 'Leads the vision and strategy of the incubator, helping student entrepreneurs turn ideas into launch-ready startups.',
-    socials: {
-      facebook: '#',
-      x: '#',
-      linkedin: '#',
-      instagram: '#',
-    },
+    socials: TEAM_SOCIALS,
   },
   {
     name: 'Harshini M',
     role: 'Co-Founder & CTO',
     image: harshiniImg,
     bio: 'Oversees technology and product development, guiding student teams to build scalable, real-world solutions and products.',
-    socials: {
-      facebook: '#',
-      x: '#',
-      linkedin: '#',
-      instagram: '#',
-    },
+    socials: TEAM_SOCIALS,
   },
 ];
 
@@ -39,12 +38,7 @@ const leaders = [
     role: 'Strategic Advisor & Mentor',
     image: karthikaImg,
     bio: 'Provides strategic guidance and mentorship to student startups, supporting business planning, innovation, and sustainable growth.',
-    socials: {
-      facebook: '#',
-      x: '#',
-      linkedin: '#',
-      instagram: '#',
-    },
+    socials: TEAM_SOCIALS,
   },
 ];
 
@@ -57,8 +51,8 @@ const icons = {
     <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z" />
   ),
 
-  x: (
-    <path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.2 4.7H5.4l11.3 14.5z" />
+  whatsapp: (
+    <path d="M12 2.2a9.8 9.8 0 00-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1012 2.2zm0 17.8a8 8 0 01-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3 2.8 2.8 0 00-.9 2.1 4.9 4.9 0 001 2.6 11.2 11.2 0 004.3 3.8c1.6.7 2.2.7 3 .6a2.5 2.5 0 001.7-1.2 2 2 0 00.1-1.2c0-.1-.2-.2-.5-.3z" />
   ),
 
   linkedin: (
@@ -74,18 +68,19 @@ const icons = {
    SOCIAL LINKS
 ========================================================= */
 
-function SocialLinks({ socials, name }) {
+function SocialLinks({ socials }) {
   if (!socials) return null;
 
   return (
     <div className="person-socials">
-      {Object.entries(socials).map(([key, href]) => (
+      {socials.map(({ key, label, href }) => (
         <a
           key={key}
           href={href}
           target="_blank"
-          rel="noreferrer"
-          aria-label={`${name} on ${key}`}
+          rel="noopener noreferrer"
+          aria-label={`ProJenius on ${label} (opens in a new tab)`}
+          title={`ProJenius on ${label}`}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             {icons[key]}

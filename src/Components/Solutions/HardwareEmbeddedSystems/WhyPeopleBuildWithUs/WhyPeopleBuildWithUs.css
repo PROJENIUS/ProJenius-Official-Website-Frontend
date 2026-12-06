@@ -487,3 +487,35 @@ main > section:nth-of-type(odd) .pjhw-pitch__receipt::before {
 @media (max-width: 480px) {
   .pjhw-pitch__builds ul { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Recent builds now span the full width: five columns on wide screens. */
+.pjhw-pitch__builds { margin-top: clamp(32px, 4vw, 48px); }
+.pjhw-pitch__builds ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 28px; }
+@media (max-width: 1180px) { .pjhw-pitch__builds ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .pjhw-pitch__builds ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .pjhw-pitch__builds ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* The two intro paragraphs read as one pair: same width, same font,
+   the first slightly stronger; the text block sits centred beside the cards. */
+.pjhw-pitch .pjhw-pitch__lede,
+.pjhw-pitch .pjhw-pitch__body {
+  max-width: none;
+  font-family: var(--pjds-font-body);
+  text-align: left;
+  text-wrap: pretty;
+}
+.pjhw-pitch .pjhw-pitch__lede {
+  margin-top: 18px;
+  font-size: clamp(1.05rem, 1rem + 0.25vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+.pjhw-pitch .pjhw-pitch__body {
+  margin-top: 12px;
+  font-size: clamp(1rem, 0.96rem + 0.15vw, 1.05rem);
+  line-height: 1.7;
+}
+@media (min-width: 1024px) {
+  .pjhw-pitch__top { align-items: center; }
+}

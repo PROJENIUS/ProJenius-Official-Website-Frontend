@@ -72,7 +72,7 @@ export default function WorkshopGallery() {
   ];
 
   return (
-    <section className="wg-section" aria-labelledby="wg-title">
+    <section id="workshop-gallery" className="wg-section" aria-labelledby="wg-title">
       <div className="pjds-container">
         <header className="wg-head">
           <p className="pjds-eyebrow pjds-eyebrow--on-dark" data-reveal="up">Workshop Gallery</p>

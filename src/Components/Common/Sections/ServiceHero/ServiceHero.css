@@ -194,3 +194,16 @@
     flex: 1 1 100%;
   }
 }
+
+/* Software Development: the backdrop is a collage of sites we built. Keep the
+   copy side calm and let the work show through more on the right. */
+.pjsv-hero--software.pjsv-hero--photo .pjsv-hero__backdrop::after {
+  background:
+    linear-gradient(90deg, rgba(7, 20, 38, 0.97) 0%, rgba(7, 20, 38, 0.94) 48%, rgba(7, 20, 38, 0.74) 100%),
+    linear-gradient(0deg, rgba(7, 20, 38, 0.9) 0%, rgba(7, 20, 38, 0) 40%);
+}
+@media (max-width: 1023px) {
+  .pjsv-hero--software.pjsv-hero--photo .pjsv-hero__backdrop::after {
+    background: linear-gradient(180deg, rgba(7, 20, 38, 0.93) 0%, rgba(7, 20, 38, 0.9) 55%, rgba(7, 20, 38, 0.96) 100%);
+  }
+}

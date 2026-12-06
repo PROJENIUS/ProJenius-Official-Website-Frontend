@@ -16,9 +16,12 @@ import {
   User,
   AlertCircle,
   RefreshCw,
+  ShieldCheck,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { normalizeApiBase, resolveApiUrl } from "../../../../utils/apiUrl.js";
+import { DEFAULT_MENTORING_FEE_MINOR } from "../../../../utils/mentoringFee.js";
+import useJsonLd from "../../../../hooks/useJsonLd.js";
 import { loadRazorpayCheckout } from "../../Courses/ExploreOurCourses/razorpayCheckout.js";
 import "./OneToOneMentoringCall.css";
 import WheelTimePicker from "./WheelTimePicker.jsx";
@@ -165,13 +168,31 @@ const OneToOneMentoringCall = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [bookingId, setBookingId] = useState("");
   const [submitError, setSubmitError] = useState("");
-  const [config, setConfig] = useState({ feeMinor: 9900, takenSlots: [], bookingOpen: true, loaded: false });
+  const [config, setConfig] = useState({ feeMinor: DEFAULT_MENTORING_FEE_MINOR, takenSlots: [], bookingOpen: true, loaded: false });
   const [paid, setPaid] = useState(null);
   const [failure, setFailure] = useState(null);
   const idemRef = useRef(null);
   const [popup, setPopup] = useState(null);
   const failedRef = useRef(false);
   const fee = rupees(config.feeMinor);
+
+  // Search engines read the call and its price from this block.
+  useJsonLd({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "1:1 Career Mentoring Call",
+    serviceType: "Career guidance",
+    description: "A 30-minute one-to-one video call with a ProJenius mentor to plan your career, skills and next steps.",
+    provider: { "@type": "Organization", name: "ProJenius", url: "https://projenius.in" },
+    areaServed: { "@type": "Country", name: "India" },
+    offers: {
+      "@type": "Offer",
+      price: (config.feeMinor / 100).toFixed(2),
+      priceCurrency: "INR",
+      availability: config.bookingOpen === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+      url: "https://projenius.in/services/career-guidance#book-call",
+    },
+  });
   const isTaken = (date, hour, minute) => config.takenSlots.includes(slotKey(date, hour, minute));
 
   // Fee, open/closed and already-booked slots come from the server.
@@ -559,7 +580,19 @@ const OneToOneMentoringCall = () => {
               {currentStep === 2 && "Attendee Details"}
               {currentStep === 3 && "Call Booked"}
             </h3>
+            {currentStep < 3 && (
+              <div className="asf-price-chip" aria-label={`Fee ${fee} for a 30 minute call, fully refundable`}>
+                <strong>{fee}</strong>
+                <span>30-min call</span>
+              </div>
+            )}
           </div>
+          {currentStep < 3 && (
+            <p className="asf-price-note">
+              <ShieldCheck size={14} aria-hidden="true" />
+              <span>One-time fee of <strong>{fee}</strong> per call, paid securely via Razorpay. Fully refundable if you're not satisfied.</span>
+            </p>
+          )}
 
           {/* STEP BAR */}
           <div className="asf-steps-bar">
@@ -727,6 +760,8 @@ const OneToOneMentoringCall = () => {
                             <span className="asf-tag-passed">Passed</span>
                           ) : taken ? (
                             <span className="asf-tag-passed">Booked</span>
+                          ) : isSelected ? (
+                            <span className="asf-tag-price">{fee}</span>
                           ) : isNext ? (
                             <span className="asf-tag-next">Next Slot</span>
                           ) : (
@@ -759,6 +794,7 @@ const OneToOneMentoringCall = () => {
                       Selected: <strong>{selectedTime}</strong> (
                       {formattedSelectedDate} • 30 mins)
                     </span>
+                    <span className="asf-selected-fee">Fee <strong>{fee}</strong></span>
                   </div>
                 )}
 
@@ -770,6 +806,7 @@ const OneToOneMentoringCall = () => {
                   onClick={handleProceedToDetails}
                 >
                   <span>Proceed to Booking Details</span>
+                  <span className="asf-btn-price">{fee}</span>
                   <ArrowRight size={18} />
                 </button>
 

@@ -15,7 +15,7 @@ const PROGRAMS = [
   {
     title: "Career Guidance",
     label: "Future Ready",
-    to: "/services/career-guidance",
+    to: "/services/career-guidance#book-call",
     shape: "tall",
     image: trainingImage1,
     alt: "A ProJenius mentor speaking to a full classroom of students",
@@ -29,9 +29,9 @@ const PROGRAMS = [
     alt: "Students listening to a ProJenius session in a classroom",
   },
   {
-    title: "IoT Workshop",
+    title: "IoT Training",
     label: "Smart Innovation",
-    to: "/workshop",
+    to: "/workshop#workshop-gallery",
     shape: "standard",
     image: trainingImage3,
     alt: "A learner joining an online ProJenius session on a laptop",
@@ -39,7 +39,7 @@ const PROGRAMS = [
   {
     title: "Industry Internships",
     label: "Real Experience",
-    to: "/services/internship",
+    to: "/services/internship#internship-domains",
     shape: "standard",
     image: trainingImage4,
     alt: "Interns working on laptops and hardware with ProJenius mentors",
@@ -47,7 +47,7 @@ const PROGRAMS = [
   {
     title: "Programming Workshop",
     label: "Coding Skills",
-    to: "/workshop",
+    to: "/workshop#workshop-areas",
     shape: "wide",
     image: trainingImage5,
     alt: "Students coding together on laptops during a workshop",
@@ -55,7 +55,7 @@ const PROGRAMS = [
   {
     title: "Placement Support",
     label: "Career Launch",
-    to: "/services/career-guidance",
+    to: "/services/career-guidance#not-just-another",
     shape: "standard",
     image: trainingImage6,
     alt: "A speaker at a one-week skill development training programme",

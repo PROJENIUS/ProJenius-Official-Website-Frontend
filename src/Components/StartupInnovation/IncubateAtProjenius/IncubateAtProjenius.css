@@ -202,3 +202,10 @@ main > section.pjsuI > .pjsuI__layout {
   }
 }
 
+
+/* Text starts level with the top of the photo cards (not centred), and
+   stays in view while the cards scroll past on large screens. */
+.pjsuI__layout { align-items: start; }
+@media (min-width: 1024px) {
+  .pjsuI__copy { position: sticky; top: calc(var(--pjds-nav-offset, 112px) + 24px); }
+}

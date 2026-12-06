@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 
@@ -72,6 +72,27 @@ const BUILDS = [...new Set([...PROJECT_BUILDS, ...MORE_BUILDS])];
 export default function WhyPeopleBuildWithUs() {
   /* Which card of the deck is in front: "get" or "need" */
   const [front, setFront] = useState("get");
+  /* The deck flips on its own every 3 seconds while it is on screen. It pauses
+     while the visitor hovers or tabs into it, stops for good once they pick a
+     card themselves, and never runs for visitors who prefer reduced motion. */
+  const deckRef = useRef(null);
+  const [paused, setPaused] = useState(false);
+  const [chosen, setChosen] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
+  const choose = (side) => { setChosen(true); setFront(side); };
+  useEffect(() => {
+    const deck = deckRef.current;
+    if (!deck || typeof IntersectionObserver === "undefined") return undefined;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.4 });
+    observer.observe(deck);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (chosen || paused || !onScreen) return undefined;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const timer = window.setInterval(() => setFront((side) => (side === "get" ? "need" : "get")), 3000);
+    return () => window.clearInterval(timer);
+  }, [chosen, paused, onScreen]);
 
   return (
     <section id="hardware-pitch" className="pjhw-pitch" aria-labelledby="hardware-pitch-title">
@@ -95,23 +116,25 @@ export default function WhyPeopleBuildWithUs() {
               One team, from the first conversation to the device in your hands.
             </p>
 
-            {BUILDS.length > 0 && (
-              <div className="pjhw-pitch__builds" data-reveal="up" data-reveal-delay="4">
-                <span className="pjhw-pitch__builds-label">Recent builds</span>
-                <ul>
-                  {BUILDS.map((name) => <li key={name}>{name}</li>)}
-                </ul>
-              </div>
-            )}
           </div>
 
           {/* Two-card deck: "what you get" in front, "what we need" peeking
               behind. Hover fans the back card out; clicking it (or the
               buttons above) brings it to the front. */}
-          <div className="pjhw-pitch__deck" data-front={front} data-reveal="up" data-reveal-delay="2">
+          <div
+            ref={deckRef}
+            className="pjhw-pitch__deck"
+            data-front={front}
+            data-reveal="up"
+            data-reveal-delay="2"
+            onPointerEnter={() => setPaused(true)}
+            onPointerLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={() => setPaused(false)}
+          >
             <div className="pjhw-pitch__switch" role="group" aria-label="Choose a card">
-              <button type="button" aria-pressed={front === "get"} onClick={() => setFront("get")}>You get</button>
-              <button type="button" aria-pressed={front === "need"} onClick={() => setFront("need")}>You bring</button>
+              <button type="button" aria-pressed={front === "get"} onClick={() => choose("get")}>You get</button>
+              <button type="button" aria-pressed={front === "need"} onClick={() => choose("need")}>You bring</button>
             </div>
 
             <div className="pjhw-pitch__stack">
@@ -134,7 +157,7 @@ export default function WhyPeopleBuildWithUs() {
                 </ul>
                 <p className="pjhw-pitch__receipt-foot">Checked together with you, before handover.</p>
                 {front !== "get" && (
-                  <button type="button" className="pjhw-pitch__peek" tabIndex={-1} aria-hidden="true" onClick={() => setFront("get")} />
+                  <button type="button" className="pjhw-pitch__peek" tabIndex={-1} aria-hidden="true" onClick={() => choose("get")} />
                 )}
               </aside>
 
@@ -157,12 +180,22 @@ export default function WhyPeopleBuildWithUs() {
                 </ol>
                 <p className="pjhw-pitch__receipt-foot">A rough idea is enough to begin.</p>
                 {front !== "need" && (
-                  <button type="button" className="pjhw-pitch__peek" tabIndex={-1} aria-hidden="true" onClick={() => setFront("need")} />
+                  <button type="button" className="pjhw-pitch__peek" tabIndex={-1} aria-hidden="true" onClick={() => choose("need")} />
                 )}
               </aside>
             </div>
           </div>
         </div>
+
+        {/* Recent builds: a full-width strip under the pitch and the card deck */}
+        {BUILDS.length > 0 && (
+          <div className="pjhw-pitch__builds" data-reveal="up">
+            <span className="pjhw-pitch__builds-label">Recent builds</span>
+            <ul>
+              {BUILDS.map((name) => <li key={name}>{name}</li>)}
+            </ul>
+          </div>
+        )}
 
         {/* ---------- 3: where you might be today ---------- */}
         <div className="pjhw-pitch__where">

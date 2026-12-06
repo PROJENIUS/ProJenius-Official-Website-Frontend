@@ -25,7 +25,7 @@ const TILES = [
     tag: "Electronics",
     title: "Custom Electronics Development",
     text: "Circuit design and hardware integration, built and tested with the team in our lab.",
-    alt: "Students and the ProJenius team working on a hardware build in the lab",
+    alt: "PCB layouts for an ESP32 board beside a finished, assembled circuit board",
   },
   {
     id: "hardware-engineering",
@@ -46,21 +46,21 @@ const TILES = [
     tag: "Embedded",
     title: "Embedded Prototyping",
     text: "Controllers, sensors and firmware wired up and running on the bench.",
-    alt: "A circuit board wired to sensors and a display on the bench, with a laptop",
+    alt: "A load cell setup wired to a controller and an LCD display, connected to a laptop on the bench",
   },
   {
     id: "testing-validation",
     tag: "Validation",
     title: "Testing & Validation",
     text: "Boards are tested and shown working before they are handed over.",
-    alt: "The ProJenius team in the lab",
+    alt: "Two ProJenius engineers soldering and checking a board under a magnifier",
   },
   {
     id: "engineering-lab",
     tag: "Our Lab",
     title: "Hands-On Engineering Lab",
     text: "A lab where ideas are built, tested and improved together.",
-    alt: "Students in the ProJenius lab",
+    alt: "Two students wiring an Arduino Uno on a breadboard in the ProJenius lab",
   },
 ].map((tile, index) => ({ ...tile, image: TILE_PHOTOS[index] }));
 

@@ -204,6 +204,10 @@ a.pj-internship-success-highlight:hover .pj-internship-success-highlight-arrow {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .pj-internship-success-stats {
+        gap: 12px;
+    }
+
     .pj-internship-success-stat {
         min-height: 170px;
         padding: 20px;

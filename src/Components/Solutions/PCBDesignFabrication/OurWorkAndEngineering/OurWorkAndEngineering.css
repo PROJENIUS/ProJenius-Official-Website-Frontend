@@ -172,3 +172,5 @@
     transform: none;
   }
 }
+/* Lab photo: keep the hands and breadboard in view above the title. */
+.pjpcb-work__tile--6 .pjpcb-work__img { object-position: center 78%; }
