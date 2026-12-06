@@ -250,7 +250,7 @@ export default function CourseDetail({ course, related = [], onBack }) {
   const idempotencyRef = useRef(null);
 
   /* ---- Page state ---- */
-  const [openModules, setOpenModules] = useState([0]);
+  const [openModules, setOpenModules] = useState([]); // all modules closed until the visitor opens one
   const [openFaq, setOpenFaq] = useState(0);
   const [showAllFaqs, setShowAllFaqs] = useState(false);
   const [activeSection, setActiveSection] = useState("overview");
