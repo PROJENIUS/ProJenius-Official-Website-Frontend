@@ -1044,3 +1044,23 @@ main.pjl-page .pjcd-result__lead, .pjcd-result__lead { margin: 0 auto; max-width
 .pjcd-rich p { margin: 0 0 1em; }
 .pjcd-rich strong { color: var(--pjcd-ink, #0f172a); font-weight: 700; }
 .pjcd-rich mark { padding: 0.05em 0.3em; border-radius: 4px; background: #fff0a3; color: #3a2e00; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Module contents: numbered rows (like the admin editor) instead of tiles */
+.pjcd-items + .pjcd-items { margin-top: 22px; }
+.pjcd-items__head { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font: 800 1rem/1.2 var(--pjds-font-heading); color: #071426; }
+.pjcd-items__head span { display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: #e3f3fb; color: #0478a8; font-size: 0.75rem; font-weight: 800; }
+.pjcd-items__list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pjcd-item { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 12px; }
+.pjcd-item__num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #e3f3fb; color: #0478a8; font: 800 0.82rem/1 var(--pjds-font-heading); }
+.pjcd-item__box { display: grid; gap: 3px; padding: 12px 16px; border: 1px solid #d5e3ee; border-radius: 10px; background: #ffffff; box-shadow: 0 1px 2px rgba(7, 20, 38, 0.04); transition: border-color 180ms ease, box-shadow 180ms ease; }
+.pjcd-item__box strong { font-size: 0.97rem; font-weight: 600; line-height: 1.4; color: #071426; }
+.pjcd-item__box small { font-size: 0.85rem; line-height: 1.5; color: #5b6b7d; }
+.pjcd-item:hover .pjcd-item__box { border-color: #9fd8f0; box-shadow: 0 4px 12px rgba(21, 153, 214, 0.1); }
+.pjcd-items--practical .pjcd-item__num { background: #e6f6ee; color: #0f7a4a; }
+.pjcd-items--practical .pjcd-items__head span { background: #e6f6ee; color: #0f7a4a; }
+@media (max-width: 560px) {
+  .pjcd-item { grid-template-columns: 28px minmax(0, 1fr); gap: 10px; }
+  .pjcd-item__num { width: 26px; height: 26px; font-size: 0.75rem; }
+  .pjcd-item__box { padding: 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .pjcd-item__box { transition: none; } }

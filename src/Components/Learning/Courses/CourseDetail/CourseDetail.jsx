@@ -670,20 +670,23 @@ export default function CourseDetail({ course, related = [], onBack }) {
                         <div id={panelId} className="pjcd-module__panel" role="region" aria-label={module.title}>
                           <div className="pjcd-module__inner">
                             {module.description && <p className="pjcd-module__desc">{module.description}</p>}
-                            {tiles.length > 0 && (
-                              <ul className="pjcd-tiles">
-                                {tiles.map(({ Icon: TileIcon, kind, title, description, duration }, i) => (
-                                  <li key={`${kind}-${i}-${title}`} className={`pjcd-tile pjcd-tile--${kind.toLowerCase()}`}>
-                                    <span className="pjcd-tile__icon" aria-hidden="true"><TileIcon size={16} /></span>
-                                    <span className="pjcd-tile__body">
-                                      <small>{kind} {index + 1}.{i + 1}{duration ? ` · ${duration}` : ""}</small>
-                                      <strong>{title}</strong>
-                                      {description && <em>{description}</em>}
-                                    </span>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
+                            {/* Numbered rows, grouped like the admin editor: Topics, Lessons, Practical activities */}
+                            {[["Topics", "topic", tiles.filter((t) => t.kind === "Topic")], ["Lessons", "lesson", tiles.filter((t) => t.kind === "Lesson")], ["Practical activities", "practical", tiles.filter((t) => t.kind === "Practical")]].filter(([, , items]) => items.length).map(([heading, kind, items]) => (
+                              <div key={kind} className={`pjcd-items pjcd-items--${kind}`}>
+                                <h4 className="pjcd-items__head">{heading} <span>{items.length}</span></h4>
+                                <ol className="pjcd-items__list">
+                                  {items.map(({ title, description, duration }, i) => (
+                                    <li key={`${kind}-${i}-${title}`} className="pjcd-item">
+                                      <span className="pjcd-item__num" aria-hidden="true">{i + 1}</span>
+                                      <span className="pjcd-item__box">
+                                        <strong>{title}</strong>
+                                        {(description || duration) && <small>{[description, duration].filter(Boolean).join(" · ")}</small>}
+                                      </span>
+                                    </li>
+                                  ))}
+                                </ol>
+                              </div>
+                            ))}
                           </div>
                         </div>
                       </li>
