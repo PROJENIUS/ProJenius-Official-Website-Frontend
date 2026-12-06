@@ -63,3 +63,7 @@ main.pjl-page .pjcgc__title { font-size: clamp(1.4rem, 2.2vw, 1.9rem) !important
 main.pjl-page .pjcgc__eyebrow { color: #20c8f5 !important; }
 main.pjl-page .pjcgc__meta { color: rgba(255, 255, 255, 0.78) !important; }
 main.pjl-page .pjcgc__price span { color: rgba(255, 255, 255, 0.65) !important; }
+
+/* The navy card sits on the light page (like the Internship "Get Started" card),
+   not inside a dark band from the alternating-section colours. */
+main > section.pjcgc.pjcgc, article > section.pjcgc.pjcgc { background-color: var(--pjds-bg-b, #f4f7fb) !important; background-image: none !important; }

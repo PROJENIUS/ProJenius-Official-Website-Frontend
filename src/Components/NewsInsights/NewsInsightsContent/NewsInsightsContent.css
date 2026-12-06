@@ -578,3 +578,7 @@ main.pjl-page .pjni-prose h3 { color: var(--ni-blue); }
 .pjni-article__cover .pjni-cover { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; }
 .pjni-article__cover .pjni-cover--empty { height: 100%; aspect-ratio: auto; }
 @media (max-width: 640px) { .pjni-article__cover { height: clamp(210px, 62vw, 340px); border-radius: 14px; } }
+
+/* The navy enquiry card sits on the light page (like the Internship "Get Started" card),
+   not inside a dark band from the alternating-section colours. */
+main > section.pjni-enquiry.pjni-enquiry, article > section.pjni-enquiry.pjni-enquiry { background-color: var(--pjds-bg-b, #f4f7fb) !important; background-image: none !important; }
