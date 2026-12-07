@@ -4,7 +4,9 @@
  * No inline styles, no CSS modules, no CSS imports in this file.
  */
 import { memo, useCallback, useEffect, useId, useRef, useState } from "react";
+import { MessageCircle } from "lucide-react";
 import "./WhoWeSupport.css";
+import { whatsappHref } from "../../../utils/whatsapp.js";
 import TypedPhrase from "../../Common/TypedPhrase/TypedPhrase.jsx";
 import SectionTitleLine from "../../Common/SectionTitleLine/SectionTitleLine.jsx";
 
@@ -44,11 +46,11 @@ const STAGES = Object.freeze([
   },
 ]);
 
-/* ============ 2. SAFETY HELPERS ============ */
-// Allow only http(s), mailto, tel, hash and single-slash relative links (blocks javascript: / data:).
-const SAFE_HREF = /^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i;
-const toSafeHref = (href) =>
-  typeof href === "string" && SAFE_HREF.test(href.trim()) ? href.trim() : "#contact";
+/* WhatsApp message for "Talk about this stage", e.g.
+   "Hi ProJenius team, I'm at the Idea-Stage Innovators stage: I have an idea but need clarity. ..." */
+const stageWhatsappHref = (stage) => whatsappHref(
+  `Hi ProJenius team, I'm at the ${stage.title} stage: ${stage.quote.replace(/[“”"]/g, "")} I'd like to talk about how you can help (${stage.tags.slice(0, 3).join(", ")}).`
+);
 
 /* ============ 3. PROGRESS DOTS (one map, no repeated markup) ============ */
 const ProgressDots = memo(function ProgressDots({ activeIndex }) {
@@ -89,7 +91,7 @@ const StageTab = memo(function StageTab({ stage, isActive, baseId, onSelect }) {
 });
 
 /* ============ 5. DETAIL PANEL (remounts per stage to replay the fade) ============ */
-const StagePanel = memo(function StagePanel({ stage, activeIndex, baseId, ctaHref }) {
+const StagePanel = memo(function StagePanel({ stage, activeIndex, baseId }) {
   return (
     <div
       className="pjs-stage__panel"
@@ -108,7 +110,7 @@ const StagePanel = memo(function StagePanel({ stage, activeIndex, baseId, ctaHre
           <ul className="pjs-stage__tags">
             {s.tags.map((tag) => <li key={tag} className="pjs-stage__tag">{tag}</li>)}
           </ul>
-          <span className="pjs-stage__cta">Talk about this stage</span>
+          <span className="pjs-stage__cta"><MessageCircle size={18} />Talk about this stage →</span>
         </div>
       ))}
       <div className="pjs-stage__panel-body" key={stage.id}>
@@ -124,8 +126,11 @@ const StagePanel = memo(function StagePanel({ stage, activeIndex, baseId, ctaHre
             <li key={tag} className="pjs-stage__tag">{tag}</li>
           ))}
         </ul>
-        <a className="pjs-stage__cta" href={ctaHref} rel="noopener noreferrer">
+        {/* Opens a WhatsApp chat with the team, the message already written for this stage. */}
+        <a className="pjs-stage__cta" href={stageWhatsappHref(stage)} target="_blank" rel="noopener noreferrer">
+          <MessageCircle size={18} aria-hidden="true" />
           Talk about this stage <span className="pjs-stage__cta-arrow" aria-hidden="true">→</span>
+          <span className="pjs-stage__sr-only"> on WhatsApp (opens in a new tab)</span>
         </a>
       </div>
     </div>
@@ -133,11 +138,10 @@ const StagePanel = memo(function StagePanel({ stage, activeIndex, baseId, ctaHre
 });
 
 /* ============ 6. MAIN SECTION ============ */
-function StageSupport({ ctaHref = "#submit-idea" }) {
+function StageSupport() {
   const baseId = useId(); // unique ids even if the component is used twice
   const [activeId, setActiveId] = useState(STAGES[0].id);
   const activeIndex = STAGES.findIndex((s) => s.id === activeId);
-  const safeHref = toSafeHref(ctaHref);
 
   /* Auto-advance every 3 s while the board is on screen. It pauses while
      the pointer or keyboard focus is on the board, and stops for good once
@@ -225,7 +229,7 @@ function StageSupport({ ctaHref = "#submit-idea" }) {
             />
           ))}
         </div>
-        <StagePanel stage={STAGES[activeIndex]} activeIndex={activeIndex} baseId={baseId} ctaHref={safeHref} />
+        <StagePanel stage={STAGES[activeIndex]} activeIndex={activeIndex} baseId={baseId} />
       </div>
     </section>
   );

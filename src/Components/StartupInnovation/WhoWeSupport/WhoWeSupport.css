@@ -532,3 +532,10 @@ main.pjsv-startup .pjs-stage__tab::after {
   pointer-events: none;
   animation: none !important;
 }
+
+/* Stage number: light blue outline, matching the "Talk about this stage" button */
+.pjs-stage .pjs-stage__watermark {
+  color: rgba(32, 200, 245, 0.07);
+  -webkit-text-stroke: 2px rgba(32, 200, 245, 0.55);
+}
+.pjs-stage .pjs-stage__cta svg { flex: none; }

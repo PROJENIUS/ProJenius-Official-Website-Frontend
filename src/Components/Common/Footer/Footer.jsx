@@ -1,6 +1,6 @@
 import OfficeMapArt from "../OfficeMap/OfficeMapArt.jsx";
 import { MAPS_DIRECTIONS_HREF, MAPS_VIEW_HREF } from "../OfficeMap/officeLocation.js";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUp, ArrowUpRight, Check, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 
@@ -127,6 +127,8 @@ export default function Footer() {
   const googleRating = useGoogleRating();
   const [newsletterState, setNewsletterState] = useState({ busy: false, message: "", error: false, warning: false });
   const newsletterSubmitting = useRef(false);
+  const newsletterReset = useRef(0);
+  useEffect(() => () => window.clearTimeout(newsletterReset.current), []);
 
   const handleNewsletter = async (e) => {
     e.preventDefault();
@@ -152,8 +154,11 @@ export default function Footer() {
       const body = await response.json().catch(() => null);
       if (!response.ok) throw new Error(body?.error || "We could not process your request. Please try again.");
       if (!body || !["subscribed", "already_subscribed"].includes(body.status) || typeof body.message !== "string" || !body.message.trim()) throw new Error("We could not confirm your subscription. Please try again.");
-      setNewsletterState({ busy: false, message: body.message, error: false, warning: ["queued", "failed"].includes(body.emailStatus) });
+      setNewsletterState({ busy: false, message: body.message, error: false, done: true, warning: ["queued", "failed"].includes(body.emailStatus) });
       form.reset();
+      // The thank-you shows in place of the email box, then the form is ready again.
+      window.clearTimeout(newsletterReset.current);
+      newsletterReset.current = window.setTimeout(() => setNewsletterState({ busy: false, message: "", error: false, warning: false }), 3000);
     } catch (error) {
       setNewsletterState({ busy: false, message: error instanceof TypeError ? "We could not connect right now. Please try again." : error.message, error: true });
     } finally {
@@ -174,6 +179,12 @@ export default function Footer() {
 
           <div className="pjh-footer__news-form">
             <form id="footer-newsletter-form" onSubmit={handleNewsletter}>
+              {newsletterState.done ? (
+                <div className={`pjh-footer__news-row pjh-footer__news-done${newsletterState.warning ? " is-warning" : ""}`} role="status" aria-live="polite">
+                  <Check size={18} strokeWidth={3} aria-hidden="true" />
+                  <span>{newsletterState.message}</span>
+                </div>
+              ) : (
               <div className="pjh-footer__news-row">
                 <input
                   type="email"
@@ -189,6 +200,7 @@ export default function Footer() {
                   {newsletterState.busy ? "Please wait" : "Subscribe"}
                 </button>
               </div>
+              )}
             </form>
 
             <label className="pjh-footer__consent">
@@ -207,7 +219,7 @@ export default function Footer() {
               role={newsletterState.error ? "alert" : "status"}
               aria-live="polite"
             >
-              {newsletterState.message}
+              {newsletterState.done ? "" : newsletterState.message}
             </p>
           </div>
         </section>
